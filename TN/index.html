@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TN Lab · 从零开发张量网络与一维强关联引擎</title>
+  <link rel="stylesheet" href="styles.css?v=20260922">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body>
+  <main class="home-shell">
+    <header class="home-hero">
+      <div class="sister-nav"><div class="sister-nav"><a href="../index.html">← 物理引擎实验室</a><span> · <a href="../learning-path.html">零基础导读（按依赖排的路线）</a></span><span>姊妹课程：<a href="../QM/index.html">QM Lab 电子结构</a> · <a href="../AIMD/index.html">AIMD Lab 反应动力学</a> · <a href="../MD/index.html">MD Lab 分子模拟</a> · <a href="../ML/index.html">ML Lab 科学机器学习</a> · <a href="../CFD/index.html">CFD Lab 数值流体</a> · <a href="../MC/index.html">MC Lab 蒙特卡洛与统计物理</a>。本站负责"Hilbert 空间装不下"这一维。</span></div></div>
+      <div class="eyebrow">TN LAB · TENSOR NETWORKS FROM SCRATCH</div>
+      <h1>从零开发一个张量网络引擎：一维强关联的 2^L 困境</h1>
+      <p>L 个自旋有 2^L 个基矢，第 30 个自旋就让精确对角化失效。这一站在浏览器里自建另一条路：用纠缠谱决定要留多少信息，然后自己实现 SVD、Lanczos/Krylov、虚时与实时间演化——不用任何张量库，每个数字都撞一个解析锚：面积律、c=1/2 的对数系数、Eckart–Young 等式、单磁子色散 2(h−J)。</p>
+    </header>
+    <section class="course-roadmap" aria-label="课程开发路线">
+      <div class="roadmap-heading"><div><div class="eyebrow">COURSE PIPELINE</div><h2>一条从存储表到临界指数的开发路线</h2></div><p>每一阶段把前一阶段的输出用起来：纠缠谱给出压缩的价签，MPS 把它变成数据结构，截断误差由定理担保，实时间演化显示这套结构贵在哪里，虚时演化最后长成一个能用的基态求解器。</p></div>
+      <div class="roadmap-grid">
+        <a class="roadmap-stage" href="chapter-00.html"><span>A · 第 0 章</span><strong>为什么需要张量网络</strong><small>2^L vs L·2χ²；积态、GHZ 猫态与临界基态的三种存储命运</small></a>
+        <a class="roadmap-stage" href="chapter-01.html"><span>B · 第 1 章</span><strong>纠缠谱与面积律</strong><small>精确基态的 Schmidt 分解：S 有界（有隙）、S∝ln L（临界），边界拓扑改系数</small></a>
+        <a class="roadmap-stage" href="chapter-02.html"><span>C · 第 2 章</span><strong>MPS 与截断</strong><small>逐键 SVD 展开；Eckart–Young：截断误差恰等于丢掉的纠缠</small></a>
+        <a class="roadmap-stage" href="chapter-03.html"><span>D · 第 3 章</span><strong>实时间淬火</strong><small>Krylov 精确演化：J=0 对照 cos(2ht)，纠缠弹道增长 ⇒ 键维指数膨胀</small></a>
+        <a class="roadmap-stage active" href="chapter-04.html"><span>E · 第 4 章</span><strong>虚时 TEBD：基态求解器</strong><small>dτ 与 χ 是两台独立误差机器；变分上界与 e^{−τΔ} 收敛窗</small></a>
+        <span class="roadmap-stage planned"><span>F · 第 5-6 章 在建</span><strong>对称性与真实模型</strong><small>U(1) 分块与守恒粒子数、fermion 的 Jordan-Wigner、Hubbard 链与量子化学活性空间</small></span>
+        <span class="roadmap-stage planned"><span>G · 第 7 章 在建</span><strong>毕业桥：对接真实库</strong><small>ITensor / TeNPy / TenPy 生态地图，DMRG 与 tDMRG 的模块级对照</small></span>
+      </div>
+      <div class="advanced-roadmap"><span>七站一条链路：QM 给能量与力，AIMD 给轨迹与速率，ML 给学会的模型怎么验收，CFD 给连续介质，MC 给用随机数造出来的系综，本站给"多体波函数怎么存下来"。所有数值逐条记在课程账本里。</span><span><a href="anchor-board.html">课程账本·数值锚点 →</a> <a href="../QM/chapter-09.html">量子站：CI 与活性空间 →</a> <a href="../AIMD/anchor-board.html">AIMD 站账本 →</a> <a href="../MD/index.html">MD Lab →</a></span></div>
+    </section>
+    <section class="course-grid" aria-label="课程章节">
+      <a class="course-card featured" href="chapter-00.html"><span>第 0 章</span><h2>2 的 L 次方：存储表就是第一性问题</h2><p>积态 χ=1、猫态 χ=2、临界基态 χ∝√L——同一句话的三种命运。</p><b>开始学习 →</b></a>
+      <a class="course-card" href="chapter-01.html"><span>第 1 章</span><h2>纠缠谱：压缩需求的价签</h2><p>面积律 vs 对数律；实测 S∝ln L 的系数，并把共形场论当仪器用。</p><b>进入纠缠实验室 →</b></a>
+      <a class="course-card" href="chapter-02.html"><span>第 2 章</span><h2>MPS 与截断定理</h2><p>逐键 Schmidt 展开；Eckart–Young 说误差就是丢掉的权重——当场验证。</p><b>进入张量台 →</b></a>
+      <a class="course-card" href="chapter-03.html"><span>第 3 章</span><h2>淬火之后：纠缠会长起来</h2><p>Krylov 精确实时间演化；J=0 有解析解可撞，J≠0 看键维指数膨胀。</p><b>进入动力学台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-04.html"><span>第 4 章</span><h2>虚时 TEBD：两个误差旋钮</h2><p>不用对角化的基态求解器；dτ 与 χ 各自的账单，用三条曲线分开量。</p><b>进入求解器 →</b></a>
+      <span class="course-card planned"><span>第 5 章 · 在建</span><h2>对称性与守恒粒子数</h2><p>U(1) 分块把 χ 摊到各扇区：免费拿到更大键维，并显式追踪总粒子数。</p><b>下一章开工 →</b></span>
+    </section>
+  </main>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script><script src="../_visuals.js?v=20261220E"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

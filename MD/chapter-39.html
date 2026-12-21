@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MD Lab · 研究级采样协议</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="39">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">研究级扩展实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：chapter.js</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行协议</button><button id="stepBtn">单块</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" role="img" aria-label="各副本 Ê 误差棒图、P 加倍对照与 block SE 平台"></canvas></div>
+        <div class="controls">
+          <div class="control"><label>PIMD 时间步 <output id="dtValue">0.004</output></label><input id="dt" type="range" min="0.0005" max="0.012" step="0.0005" value="0.004"></div>
+          <div class="control"><label>目标温度 T <output id="temperatureValue">0.15</output></label><input id="temperature" type="range" min="0.10" max="2.00" step="0.05" value="0.15"></div>
+          <div class="control"><label>bead 数 P <output id="cutoffValue">4</output></label><input id="cutoff" type="range" min="2" max="16" step="1" value="4"></div>
+          <div class="control"><label>产出步数 N <output id="nprodValue">3000</output></label><input id="nprod" type="range" min="1000" max="8000" step="500" value="3000"></div>
+          <div class="control"><label>重复次数 R <output id="repsValue">4</output></label><input id="reps" type="range" min="2" max="8" step="1" value="4"></div>
+        </div>
+        <details id="ckptPanel" class="params-panel">
+          <summary>Checkpoint（保存 / 恢复）</summary>
+          <textarea id="ckptText" rows="6" spellcheck="false" aria-label="协议 checkpoint JSON"></textarea>
+          <div class="params-actions"><button type="button" id="ckptSave">保存 checkpoint</button><button type="button" id="ckptRestore">恢复并继续</button><span id="ckptStatus"></span></div>
+        </details>
+        <div id="metrics" class="metrics"><div class="metric"><span>协议阶段</span><strong id="stepMetric">平衡</strong></div><div class="metric"><span>&lt;U&gt; 合并</span><strong id="energyMetric">—</strong></div><div class="metric"><span>重复间 SEM</span><strong id="tempMetric">—</strong></div><div class="metric"><span>τ_int (步)</span><strong id="speedMetric">—</strong></div></div>
+        <canvas id="chartCanvas" role="img" aria-label="采样协议的 Ê 瞬时值与运行均值历史曲线"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="../_graphics.js?v=20261220B"></script>
+<script src="chapter.js?v=20261220D"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

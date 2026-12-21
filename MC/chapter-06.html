@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MC Lab · 同一个 β 给两个 ⟨E⟩：精确系综说 50/50，链条说只有一相</title>
+  <link rel="stylesheet" href="styles.css?v=20261006F"><link rel="stylesheet" href="lesson.css?v=20261006F">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="6">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">一阶相变 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（MC.rng / MC.Lattice / MC.Ring / MC.markovRing / MC.wangLandau）
+本章实验：平均场 Potts、精确态密度、闭式共存点与平行回火：engine.js（MC.mfPottsDos / MC.mfCoex / MC.mfBarrier / MC.mfPotts / MC.twoWell）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="平均场 Potts 的双峰直方图、两条种子的能量分布与回火相位时间轴"></canvas></div>
+        <div class="controls"><div class="control"><label>自旋数 N（完全图；能谱枚举的代价由划分数决定） <output id="NValue"></output></label><input id="N" type="range" min="32" max="96" step="4" value="60"></div><div class="control"><label>颜色数 q（q>4 才有一阶共存；q=2 退回 Curie–Weiss） <output id="qValue"></output></label><input id="q" type="range" min="5" max="30" step="1" value="26"></div><div class="control"><label>β 相对闭式共存点的偏移（0 = 精确等权重附近） <output id="dbetaValue"></output></label><input id="dbeta" type="range" min="-0.15" max="0.15" step="0.005" value="0"></div><div class="control"><label>回火链数（1 = 普通 Metropolis） <output id="nTValue"></output></label><input id="nT" type="range" min="1" max="15" step="2" value="9"></div><div class="control"><label>回火 β 窗口半宽（比例） <output id="winValue"></output></label><input id="win" type="range" min="0.01" max="0.25" step="0.01" value="0.08"></div><div class="control"><label>每步扫描数 <output id="nswValue"></output></label><input id="nsw" type="range" min="1" max="10" step="1" value="2"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>共存点：闭式 vs 等权重</span><strong id="m1">—</strong></div><div class="metric"><span>精确双峰与滞后区</span><strong id="m2">—</strong></div><div class="metric"><span>两条种子的 ⟨u⟩</span><strong id="m3">—</strong></div><div class="metric"><span>序占比与回火穿隧</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="170" role="img" aria-label="辅助曲线"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261220A"></script><script src="chapters-c.js?v=20261220A"></script><script src="chapters-d.js?v=20261220A"></script><script src="chapters-e.js?v=20261220A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

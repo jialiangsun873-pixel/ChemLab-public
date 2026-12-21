@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+.studio{margin:0;background:#080f1c;color:#edf6ff;color-scheme:dark;font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+.scene-book{width:min(1220px,90%);margin:32px auto 60px}
+.scene-book button,.scene-book select{cursor:pointer;font:inherit;color:inherit;border:1px solid #314560;border-radius:8px;padding:7px 14px;background:#122136}
+.scene-book a{color:#6be5d6;text-decoration:none}
+.scene-book>header,.scene-stage>header,.scene-tools,.scene-observation,.scene-tools label,.scene-legend,.scene-legend span,#scene-list button{display:flex;align-items:center;gap:12px}
+.scene-book>header{justify-content:space-between;margin-bottom:20px}
+.scene-book>header a{border:1px solid #2b5462;border-radius:9px;background:#112531;padding:9px 15px;font-size:14px}
+.studio-tag,#scene-list b{font:600 12px/1.4 "Segoe UI",sans-serif;letter-spacing:.18em;color:#56e4cf}
+.scene-book h1{font-size:34px;line-height:1.3;margin:6px 0 0}
+.scene-layout{display:grid;grid-template-columns:215px minmax(0,1fr);gap:25px}
+.scene-layout aside{padding-right:16px;border-right:1px solid #24374d}
+#scene-list b{display:block;padding:14px 10px 8px;color:#809dbd;letter-spacing:.08em}
+#scene-list b:first-child{padding-top:3px}
+#scene-list button{padding:7px 10px;border-color:transparent;background:none;width:100%;font-size:15px;color:#c1d2e8;justify-content:space-between}
+#scene-list button small{color:#839cb5}
+#scene-list button[aria-pressed=true],.scene-tools button[aria-pressed=true]{color:#72f4df;background:#13323c;border-color:#275b65}
+.scene-book button:hover,#scene-list button:hover{background:#1a3045}
+.scene-layout article{min-width:0}
+.scene-stage{position:relative;border-radius:18px 18px 0 0;overflow:hidden;border:1px solid #2a435d;background:radial-gradient(ellipse at 50% 44%,#183950,#0c1e33 55%,#081321 95%)}
+.scene-stage:before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#89bac938 .8px,transparent 1px);background-size:21px 21px;mask-image:linear-gradient(110deg,black,transparent 48%,black)}
+.scene-stage>header,.scene-legend{position:absolute;left:24px;top:18px;pointer-events:none;text-shadow:0 2px 6px #071321}
+.scene-stage h2{margin:0;font-size:23px}
+#scene-formula{color:#adc5dc;font-size:18px;letter-spacing:.04em}
+.scene-legend{top:auto;bottom:18px;font-size:14px;color:#cbdced;gap:19px}
+.scene-legend span{gap:7px}
+.scene-legend i{width:11px;height:11px;box-shadow:inset 1px 1px 3px #ffffff60;display:inline-block;border-radius:50%}
+#scene-canvas{position:relative;width:100%;height:clamp(380px,50vh,600px);display:block;cursor:grab;touch-action:none}
+#scene-canvas:active{cursor:grabbing}
+.scene-tools{flex-wrap:wrap;padding:14px 20px;border:1px solid #2a435d;border-top:0;border-radius:0 0 18px 18px;background:#0f1c2e;font-size:14px;gap:8px}
+.scene-tools label{margin-left:auto;color:#bfd4ec}
+.scene-tools input{width:120px;accent-color:#53e4cf}
+.scene-style{margin-left:12px}
+.scene-tools #move{background:#57e4d1;color:#071923;font-weight:600}
+.scene-observation{justify-content:space-between;margin:22px 0 12px}
+.scene-observation h3,.scene-observation p{margin:0 0 4px;font-size:18px}
+.scene-observation p,#measure{color:#afc4db;font-size:15px}
+.scene-observation a{white-space:nowrap;font-size:14px}
+#measure{padding:12px 0;border-top:1px solid #24374d;color:#ffd197;font-variant-numeric:tabular-nums}
+#scene-select{display:none}
+@media(max-width:950px){
+.scene-layout{grid-template-columns:1fr;gap:12px}.scene-layout aside{padding:0;border:none}
+#scene-select{display:block;width:100%}#scene-list{display:none}
+}
+@media(max-width:650px){
+.scene-book{margin:18px auto;width:93%}.scene-book h1{font-size:24px}.scene-book>header{margin-bottom:12px}.scene-book>header a{font-size:12px;padding:7px}
+#scene-canvas{height:360px}.scene-stage>header,.scene-legend{left:14px}.scene-stage h2{font-size:19px}.scene-legend{gap:12px;font-size:13px}
+.scene-tools{padding:11px;gap:6px;font-size:13px}.scene-tools button{padding:7px 9px}.scene-style{margin-left:auto}.scene-tools label{width:100%;margin:5px 0 0}.scene-tools input{flex:1}.scene-observation{display:block;margin-top:15px}.scene-observation a{display:inline-block;margin-top:6px}
+}

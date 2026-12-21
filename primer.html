@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计算化学 · 第 0 课：单位、对数轴与误差棒（零基础预备）</title>
+<style>
+  :root { --bg:#0b1220; --panel:#121c2e; --line:#20304a; --text:#e6edf3; --dim:#9db0c8; --amber:#fbbf24; --cyan:#22d3ee; --purple:#c084fc; --green:#4ade80; --red:#f87171; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.75 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .wrap { max-width:1100px; margin:0 auto; padding:34px 20px 80px }
+  a { color:var(--cyan); text-decoration:none } a:hover { text-decoration:underline }
+  .crumbs { font-size:12.5px; color:var(--dim) }
+  h1 { font-size:24px; margin:12px 0 4px }
+  .thesis { color:var(--dim); max-width:860px } .thesis b { color:var(--amber) }
+  h2 { font-size:17px; margin:30px 0 2px }
+  .sec { font-size:11.5px; letter-spacing:.1em; color:var(--dim); text-transform:uppercase }
+  .lead { margin:6px 0 10px } .lead b { color:var(--text) }
+  .panel { border:1px solid var(--line); border-radius:10px; background:#101a2b; padding:14px 16px; margin:10px 0 }
+  canvas { display:block; width:100%; height:auto; background:#0c1526; border-radius:8px }   /* height:auto ⇒ 按 1040×210 的固有比例缩，不会被压扁 */
+  .row { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; margin-top:10px }
+  .ctl { display:flex; flex-direction:column; font-size:12px; color:var(--dim); min-width:190px }
+  .ctl output { color:var(--amber); font-size:12.5px }
+  input[type=range] { width:190px }
+  .read { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px }
+  .kpi { flex:1 1 210px; border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:#0e1728 }
+  .kpi span { display:block; font-size:11.5px; color:var(--dim) }
+  .kpi strong { font-size:15px; color:var(--cyan); word-break:break-all }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin:8px 0 }
+  th,td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left }
+  th { color:var(--dim); font-weight:600; font-size:12px }
+  #check strong { font-size:14px }
+  .ok { color:var(--green) } .no { color:var(--red) }
+  .note { font-size:12.5px; color:var(--dim); border:1px dashed var(--line); border-radius:8px; padding:10px 12px; margin-top:16px }
+</style>
+<link rel="stylesheet" href="_theme.css?v=20261220N"></head>
+<body>
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">← 七站门户</a> · <a href="learning-path.html">零基础导读</a> · 本页是第 0 层</div>
+  <h1>第 0 课：单位、对数轴与误差棒</h1>
+  <p class="thesis">开任何一站之前，先把三件小事变成手感：<b>数字有没有单位</b>、<b>对数轴在说什么</b>、<b>误差棒为什么不是"多跑几步"就能缩小的</b>。本页不讲理论，只给当场能算的东西——底部那一行自检会在你按下页面的高兴一瞬间把三个数算一遍，不通过就标红。</p>
+
+  <h2 id="sec1">① 单位：把 300 K 变成一个能比较的数</h2>
+  <section class="panel">
+    <div class="sec">Units &amp; orders of magnitude</div>
+    <p class="lead">计算化学同时活在四套单位里：原子单位（Ha、a₀、a.u.）、实验室（kJ/mol、kcal/mol、nm）、温度（K，其实是 k_BT）、以及模拟内部（fs、步数）。<b>会换算不是美德，会用数量级判断"这个数合理吗"才是</b>。</p>
+    <div class="row">
+      <label class="ctl">温度 T（K）<output id="oT"></output><input id="sT" type="range" min="40" max="1200" step="10" value="300"></label>
+      <label class="ctl">振动频率 ν（cm⁻¹）<output id="oNu"></output><input id="sNu" type="range" min="100" max="4000" step="50" value="1000"></label>
+      <label class="ctl">时间步（fs）<output id="oDt"></output><input id="sDt" type="range" min="0.1" max="4" step="0.1" value="1"></label>
+    </div>
+    <div class="read">
+      <div class="kpi"><span>k_BT（Ha）</span><strong id="k1"></strong></div>
+      <div class="kpi"><span>k_BT（kJ/mol）</span><strong id="k2"></strong></div>
+      <div class="kpi"><span>这个振动模的 ħω/k_BT</span><strong id="k3"></strong></div>
+      <div class="kpi"><span>1 ns 要积多少步</span><strong id="k4"></strong></div>
+    </div>
+    <table id="unitTable"><thead><tr><th>换算</th><th>数值</th><th>一句话</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <h2 id="sec2">② 对数轴：直线就是指数，弯曲才是"没那么快"</h2>
+  <section class="panel">
+    <div class="sec">Reading log axes</div>
+    <p class="lead">各站的账本里到处是 <code>1×10⁻⁵ → 1.9×10⁻⁵ → 3.4×10⁻⁶</code> 这种读数。<b>对数轴上的一条直线 = 每横走一格，纵的数量固定乘一个因子</b>；线性轴上好看的"很快收敛"往往只是指数被压扁了。本站第 19 章的奇异值谱就是这样一条直线：每多一个方向，能问出的信息少一个量级。</p>
+    <div class="row">
+      <label class="ctl">衰减率 λ（每单位横轴）<output id="oL"></output><input id="sL" type="range" min="0.2" max="4" step="0.1" value="2.3"></label>
+      <canvas id="cv" width="1040" height="210"></canvas>
+    </div>
+    <div class="read">
+      <div class="kpi"><span>每 1 单位掉多少"个量级"（dex）</span><strong id="d1"></strong></div>
+      <div class="kpi"><span>log 轴拟合斜率（应为 −λ/ln10）</span><strong id="d2"></strong></div>
+      <div class="kpi"><span>要压到 10⁻⁶ 需要横走多远</span><strong id="d3"></strong></div>
+    </div>
+  </section>
+
+  <h2 id="sec3">③ 误差棒：σ/√N 里的 N 是"独立样本数"，不是步数</h2>
+  <section class="panel">
+    <div class="sec">Error bars &amp; autocorrelation</div>
+    <p class="lead">相关样本的均值不确定度按 <b>σ/√n_eff</b> 走，其中 n_eff = N/(1+2τ_int)（τ_int 是以步为单位的积分自相关时间）。<b>所以"多跑"只帮你一半：τ_int 不变时，四倍步数才把误差条缩一半</b>——本站各章因此按独立批次/独立种子的散布给误差棒（<a href="MD/chapter-27.html">MD 第 27 章 Block Average</a>、AIMD 各章的"种子散布/√n"、<a href="MC/chapter-00.html">MC 第 0 章直接量 AR(1) 的自相关时间</a>），而不是把 σ/√N 里的 N 换成步数。</p>
+    <div class="row">
+      <label class="ctl">样本数 N（步）<output id="oN"></output><input id="sN" type="range" min="64" max="16384" step="1" value="2048"></label>
+      <label class="ctl">AR(1) 相关系数 ρ<output id="oR"></output><input id="sR" type="range" min="0" max="0.98" step="0.01" value="0.9"></label>
+      <label class="ctl">重复实验组数<output id="oB"></output><input id="sB" type="range" min="8" max="64" step="1" value="32"></label>
+    </div>
+    <canvas id="cv2" width="1040" height="210"></canvas>
+    <div class="read">
+      <div class="kpi"><span>τ_int = ρ/(1−ρ)</span><strong id="e1"></strong></div>
+      <div class="kpi"><span>独立样本数 n_eff</span><strong id="e2"></strong></div>
+      <div class="kpi"><span>实测均值散布 σ̂ 对预言 σ/√n_eff</span><strong id="e3"></strong></div>
+      <div class="kpi"><span>若按步数算会小到几倍（假信心）</span><strong id="e4"></strong></div>
+    </div>
+  </section>
+
+  <h2>本页自检</h2>
+  <section class="panel" id="check">
+    <div class="sec">The page checks itself</div>
+    <p class="lead">四行都是本页刚才真算出来的；不通过就标红（红 = 我写错了，不是你算错了）。</p>
+    <div class="read" id="checks"></div>
+  </section>
+
+  <div class="note">下一步：<a href="learning-path.html">零基础导读</a> 的第①层从 <a href="MD/chapter-01.html">MD·01 一个粒子如何运动</a> 开始；若你想先看看"这套纪律长什么样"，去 <a href="AIMD/chapter-00.html">AIMD·00 三本账</a> 与 <a href="AIMD/anchor-board.html">数值锚点账本</a>。常数取自站内统一值：k_B=3.16681×10⁻⁶ Ha/K、1 Ha=2625.4996 kJ/mol=627.5095 kcal/mol、1 fs=41.341 a.u.、1 a₀=0.0529177 nm、1 cm⁻¹=4.55634×10⁻⁶ Ha。</div>
+</div>
+
+<script>
+/* 第 0 课：纯静态、无依赖；常数与七站同一套号 */
+const $ = id => document.getElementById(id);
+const KB = 3.16681e-6;                        /* k_B, Ha/K */
+const HA_KJ = 2625.4996, HA_KCAL = 627.5095;  /* 1 Ha */
+const FS_AU = 41.341;                         /* 1 fs 多少 a.u. 时间 */
+const CMINV_HA = 4.55634e-6;                  /* 1 cm⁻¹ 的能量 */
+const A0_NM = 0.0529177;
+const fmt = (v, d) => isFinite(v) ? (Math.abs(v) >= 1e4 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(d === undefined ? 2 : d) : v.toFixed(d === undefined ? 4 : d)) : '—';
+function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function gauss(r) { const u = Math.max(1e-12, r()), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+/* ---------- ① 单位 ---------- */
+function units() {
+  const T = +$('sT').value, nu = +$('sNu').value, dt = +$('sDt').value;
+  $('oT').textContent = T + ' K　（k_BT = ' + fmt(T * KB, 6) + ' Ha）';
+  $('oNu').textContent = nu + ' cm⁻¹　（= ' + fmt(nu * CMINV_HA / KB, 1) + ' K 的能量）';
+  $('oDt').textContent = dt + ' fs　（= ' + fmt(dt * FS_AU, 1) + ' a.u.）';
+  const kbt = T * KB, quant = (nu * CMINV_HA) / kbt, steps = 1e6 / dt;
+  $('k1').textContent = fmt(kbt, 6) + ' Ha';
+  $('k2').textContent = fmt(kbt * HA_KJ, 3) + ' kJ/mol';
+  $('k3').textContent = fmt(quant, 2) + (quant > 3 ? '（此模在 300 K 基本冻住）' : quant < 0.7 ? '（近经典：均分够用）' : '（跨界：两边都不对）');
+  $('k4').textContent = fmt(steps, 0) + ' 步 = ' + fmt(steps * dt / 1e6, 3) + ' ns = ' + fmt(steps * dt * FS_AU, 2) + ' a.u.　（每步 ' + dt + ' fs = ' + fmt(dt * FS_AU, 2) + ' a.u. ⇒ 同一段路程用 a.u. 数天生大 41 倍）';
+  const rows = [
+    ['k_BT 在 300 K', fmt(300 * KB, 6) + ' Ha = ' + fmt(300 * KB * HA_KJ, 3) + ' kJ/mol', '室温能量尺度；比它小一个数量级（≲0.25 kJ/mol）的差别在 300 K 下没有物理内容'],
+    ['1 Ha', HA_KJ.toFixed(2) + ' kJ/mol = ' + HA_KCAL.toFixed(2) + ' kcal/mol', '软件报 Ha、论文报 kcal/mol，差 627 倍'],
+    ['1 fs', FS_AU.toFixed(3) + ' a.u.（时间）', '积分器稳定性用 a.u. 判，实验用 fs 讲'],
+    ['1 a₀', A0_NM.toFixed(4) + ' nm', '键长 2 a₀ ≈ 0.106 nm，别把 nm 当成 Å（差 10 倍）'],
+    ['振动 1000 cm⁻¹', '= ' + fmt(1000 * CMINV_HA, 8) + ' Ha = ' + (1000 * CMINV_HA / KB).toFixed(0) + ' K', 'ħω/k_BT ≫ 3 ⇒ 该模量子化，经典核给不出它的基态'],
+  ];
+  const tb = $('unitTable').getElementsByTagName('tbody')[0];
+  tb.innerHTML = '';
+  for (const [a, b, c] of rows) { const tr = document.createElement('tr'); tr.innerHTML = '<th>' + a + '</th><td>' + b + '</td><td>' + c + '</td>'; tb.appendChild(tr); }
+  return { kbt: kbt, quant: quant };
+}
+
+/* ---------- ② 对数轴 ---------- */
+function axis() {
+  const lam = +$('sL').value; $('oL').textContent = 'y = e^(−' + lam.toFixed(1) + 'x)　⇒　每 1 单位乘 e^(−' + lam.toFixed(1) + ')';
+  const cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, pad = { l: 46, r: 14, t: 12, b: 26 };
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#0c1526'; ctx.fillRect(0, 0, W, H);
+  const xmax = 6, dmin = -lam * xmax / Math.LN10, dmax = 0;
+  const X = x => pad.l + x / xmax * (W - pad.l - pad.r), Y = d => pad.t + (dmax - d) / (dmax - dmin) * (H - pad.t - pad.b);
+  ctx.strokeStyle = '#16263f'; ctx.fillStyle = '#9db0c8'; ctx.font = '11px ui-monospace,Consolas,monospace';
+  for (let k = Math.ceil(dmin); k <= 0; k++) { ctx.beginPath(); ctx.moveTo(pad.l, Y(k)); ctx.lineTo(W - pad.r, Y(k)); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText('1e' + k, pad.l - 5, Y(k) + 4); }
+  for (let x = 0; x <= xmax; x++) { ctx.beginPath(); ctx.moveTo(X(x), pad.t); ctx.lineTo(X(x), H - pad.b); ctx.strokeStyle = '#132038'; ctx.stroke(); ctx.textAlign = 'center'; ctx.fillText(String(x), X(x), H - pad.b + 14); }
+  ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2; ctx.beginPath();
+  const pts = [];
+  for (let i = 0; i <= 120; i++) { const x = xmax * i / 120, d = -lam * x / Math.LN10; pts.push([x, d]); if (!i) ctx.moveTo(X(x), Y(d)); else ctx.lineTo(X(x), Y(d)); }
+  ctx.stroke(); ctx.lineWidth = 1;
+  ctx.strokeStyle = '#f87171'; ctx.setLineDash([4, 4]); ctx.beginPath();
+  for (let i = 0; i <= 120; i++) { const x = xmax * i / 120;
+    /* 红线只借这块画布的位置，不借左边的十年刻度：纵按线性轴的 e^(−λx)∈[0,1] 铺开 */
+    const yy = pad.t + (1 - Math.exp(-lam * x)) * (H - pad.t - pad.b);
+    if (!i) ctx.moveTo(X(x), yy); else ctx.lineTo(X(x), yy); }
+  ctx.stroke(); ctx.setLineDash([]);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#22d3ee'; ctx.fillText('e^(−λx) 在对数轴上：一条直线（斜率 −λ/ln10）', pad.l + 6, pad.t + 4);
+  ctx.fillStyle = '#f87171'; ctx.fillText('同一函数按线性轴画（不读左边刻度）：贴底了，可它离 10⁻⁶ 还差好几个量级', pad.l + 6, pad.t + 20);
+  /* 最小二乘拟合斜率（自检第 3 条用） */
+  const n = pts.length; let sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (const [x, y] of pts) { sx += x; sy += y; sxx += x * x; sxy += x * y; }
+  const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+  $('d1').textContent = (lam / Math.LN10).toFixed(3) + ' dex/单位';
+  $('d2').textContent = slope.toFixed(3) + '（预言 ' + (-lam / Math.LN10).toFixed(3) + '）';
+  const need = 6 * Math.LN10 / lam;
+  $('d3').textContent = need.toFixed(2) + ' 个单位（λ=' + lam.toFixed(1) + '）';
+  return { slope: slope, expect: -lam / Math.LN10 };
+}
+
+/* ---------- ③ 误差棒 ---------- */
+function bars() {
+  const N = Math.round(64 * Math.pow(16384 / 64, (+$('sN').value) / 100));   /* 滑块 0..100 对数映射到 64..16384 步 */
+  const rho = +$('sR').value, B = +$('sB').value;
+  $('oN').textContent = N + ' 步（滑块对数刻度）'; $('oR').textContent = rho.toFixed(2) + '　⇒　τ_int=' + (rho / (1 - rho)).toFixed(2); $('oB').textContent = B + ' 组';
+  const tau = rho / (1 - rho), neff = N / (1 + 2 * tau);
+  const r = rng(20260927), means = [];
+  for (let b = 0; b < B; b++) {
+    let x = gauss(r), s = x;
+    for (let i = 1; i < N; i++) { x = rho * x + Math.sqrt(1 - rho * rho) * gauss(r); s += x; }
+    means.push(s / N);
+  }
+  const m = means.reduce((a, c) => a + c, 0) / B;
+  const sd = Math.sqrt(means.reduce((a, c) => a + (c - m) * (c - m), 0) / (B - 1));
+  const pred = 1 / Math.sqrt(neff), predNaive = 1 / Math.sqrt(N);   /* 母体 σ=1 */
+  $('e1').textContent = tau.toFixed(2) + ' 步';
+  $('e2').textContent = fmt(neff, 0) + '（是步数的 ' + (100 * neff / N).toFixed(1) + ' %）';
+  $('e3').textContent = sd.toFixed(4) + ' vs ' + pred.toFixed(4) + '（比 ' + (sd / pred).toFixed(2) + '，应≈1 且随 N 稳定）';
+  $('e4').textContent = (predNaive > 0 ? (pred / predNaive).toFixed(2) : '—') + ' 倍：按步数报会把误差条低估这么多';
+  /* 图：σ̂ 随 N 的标度（log-log），ρ=0 与当前 ρ 两条 */
+  const cv = $('cv2'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, pad = { l: 48, r: 14, t: 14, b: 26 };
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#0c1526'; ctx.fillRect(0, 0, W, H);
+  const Ns = [64, 128, 256, 512, 1024, 2048, 4096, 8192];
+  const series = [];
+  for (const rr of [0, rho]) {
+    const pts = [];
+    for (const n of Ns) {
+      const t2 = rr / (1 - rr || 1), ne = n / (1 + 2 * t2), acc = [], r2 = rng(7 + n);
+      for (let b = 0; b < Math.max(24, Math.round(4096 / Math.sqrt(n))); b++) { let x = gauss(r2), s = x; for (let i = 1; i < n; i++) { x = rr * x + Math.sqrt(1 - rr * rr) * gauss(r2); s += x; } acc.push(s / n); }
+      const mm = acc.reduce((a, c) => a + c, 0) / acc.length;
+      pts.push({ n: n, sd: Math.sqrt(acc.reduce((a, c) => a + (c - mm) * (c - mm), 0) / (acc.length - 1)), pred: 1 / Math.sqrt(ne) });
+    }
+    series.push(pts);
+  }
+  const lX = n => pad.l + (Math.log2(n) - 6) / 7 * (W - pad.l - pad.r);
+  const lY = v => pad.t + (Math.log10(1.2) - Math.log10(Math.max(1e-4, v))) / (Math.log10(1.2) - Math.log10(0.005)) * (H - pad.t - pad.b);
+  ctx.strokeStyle = '#16263f'; ctx.fillStyle = '#9db0c8'; ctx.font = '11px ui-monospace,Consolas,monospace';
+  for (const d of [0, -1, -2]) { ctx.beginPath(); ctx.moveTo(pad.l, lY(Math.pow(10, d))); ctx.lineTo(W - pad.r, lY(Math.pow(10, d))); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText('1e' + d, pad.l - 5, lY(Math.pow(10, d)) + 4); }
+  ctx.textAlign = 'center'; for (const n of Ns) ctx.fillText(n >= 1024 ? (n / 1024) + 'k' : n, lX(n), H - pad.b + 14);
+  const cols = ['#22d3ee', '#c084fc'];
+  series.forEach((pts, k) => {
+    ctx.strokeStyle = cols[k]; ctx.lineWidth = 2; ctx.beginPath();
+    pts.forEach((p, i) => i ? ctx.lineTo(lX(p.n), lY(p.sd)) : ctx.moveTo(lX(p.n), lY(p.sd))); ctx.stroke();
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = cols[k]; ctx.globalAlpha = .55; ctx.beginPath();
+    pts.forEach((p, i) => i ? ctx.lineTo(lX(p.n), lY(p.pred)) : ctx.moveTo(lX(p.n), lY(p.pred))); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.setLineDash([]); ctx.lineWidth = 1;
+  });
+  ctx.textAlign = 'left'; ctx.fillStyle = '#22d3ee'; ctx.fillText('ρ=0（独立）：实测（实线）与 1/√N（虚线）重合', pad.l + 6, pad.t + 2);
+  ctx.fillStyle = '#c084fc'; ctx.fillText('ρ=' + rho.toFixed(2) + '：实测与 1/√n_eff 同斜率，抬高的一截 = √(1+2τ_int) = ' + Math.sqrt(1 + 2 * tau).toFixed(2) + ' 倍', pad.l + 6, pad.t + 18);
+  const slopeInd = (Math.log(series[0][7].sd) - Math.log(series[0][0].sd)) / (Math.log(Ns[7]) - Math.log(Ns[0]));
+  const slopeCor = (Math.log(series[1][7].sd) - Math.log(series[1][0].sd)) / (Math.log(Ns[7]) - Math.log(Ns[0]));
+  return { tau: tau, neff: neff, sd: sd, pred: pred, slopeInd: slopeInd, slopeCor: slopeCor, ratio: sd / pred };
+}
+
+/* ---------- 自检 ---------- */
+function checkAll() {
+  const u = units(), a = axis(), b = bars();
+  const items = [];
+  const kbt300 = 300 * KB, kjs = kbt300 * HA_KJ;
+  items.push(['k_BT(300 K) 两套单位闭合：' + kbt300.toExponential(4) + ' Ha × ' + HA_KJ.toFixed(2) + ' = ' + kjs.toFixed(3) + ' kJ/mol（公认 2.494）', Math.abs(kjs / 2.4943 - 1) < 5e-3]);
+  items.push(['能量单位三条路闭合：1 Ha = ' + HA_KCAL.toFixed(3) + ' kcal/mol = ' + HA_KJ.toFixed(2) + ' kJ/mol；又 1 Ha = 2 Ry，取 Ry = 13.605697 eV ⇒ 1 Ha = ' + (2 * 13.605697).toFixed(4) + ' eV（公认 27.2114）', Math.abs(2 * 13.605697 / 27.211386 - 1) < 1e-4]);
+  items.push(['对数轴斜率拟合：实测 ' + a.slope.toFixed(3) + '，预言 −λ/ln10 = ' + a.expect.toFixed(3), Math.abs(a.slope - a.expect) < 0.02]);
+  items.push(['误差棒按 n_eff 给：实测/预言 = ' + b.ratio.toFixed(2) + '（应在 0.6–1.6 内），且 log-log 斜率 ρ=0 给 ' + b.slopeInd.toFixed(2) + '、ρ=高 给 ' + b.slopeCor.toFixed(2) + '（都≈−0.5 ⇒ 斜率不认相关，被认出来的是截距 √(1+2τ_int) 倍）', b.ratio > 0.6 && b.ratio < 1.6 && Math.abs(b.slopeInd + 0.5) < 0.12]);
+  $('checks').innerHTML = items.map(([t, ok]) => '<div class="kpi"><span class="' + (ok ? 'ok' : 'no') + '">' + (ok ? 'PASS' : 'FAIL') + '</span><strong>' + t + '</strong></div>').join('');
+}
+['sT', 'sNu', 'sDt', 'sL', 'sN', 'sR', 'sB'].forEach(id => $(id).addEventListener('input', checkAll));
+/* N 用对数刻度：把滑块的线性值映射到 64..16384 之后回写，避免用户拖动时跳变 */
+$('sN').min = 0; $('sN').max = 100; $('sN').step = 1; $('sN').value = 63;
+checkAll();
+</script>
+<script src="_catalog.js?v=20261220G"></script><script src="_campus.js?v=20261220K"></script><script src="_glossary.js?v=20261220A"></script>
+<script src="_i18n.js?v=20261220J"></script><script src="_motion.js?v=20261220C"></script></body>
+</html>

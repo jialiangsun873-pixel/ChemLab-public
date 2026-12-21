@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MD Lab · 课程账本：全 55 页 · 536 项锚点</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"><style>
+/* 分级跳转：账本页 267 行不该靠滚；nav 被 _motion.js 明确排除，不参与渐入，永远可见 */
+.stage-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 6px; }
+.stage-jump a { font: inherit; font-size: .78rem; text-decoration: none; color: #b9cbe6;
+  border: 1px solid #24395e; border-radius: 999px; padding: 4px 11px; background: rgba(13, 24, 43, .6); }
+.stage-jump a:hover { color: #eaf3ff; border-color: #55d9ef; }
+.stage-jump a b { color: #7fe3f2; font-weight: 600; margin-left: 5px; font-variant-numeric: tabular-nums; }
+.stage-jump a.sub { border-style: dashed; font-size: .74rem; }
+.stage-jump a.sub::before { content: "└ "; color: #6b83a8; }
+.topic-section { scroll-margin-top: 14px; }
+tr[id] { scroll-margin-top: 14px; }</style></head>
+<body>
+  <main class="topic-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">THE VERIFICATION LEDGER</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="topic-hero">
+      <div>
+        <div class="eyebrow">全 55 页 · 536 项锚点</div>
+        <h1>课程账本：这台 MD 引擎算出来的数，凭什么信</h1>
+        <p>这一页 2026-10-03 才立起来。此前 MD 站的判据散在 55 章讲义里，别站来查账时扑空——而站内实测（<code>_xref.js</code>）显示别的站确实会指回这里（AIMD／MC／CFD／ML 指入本共 40 余条），本站却出站 0 条。现在这里有 536 行：STAGE A 与 C/D/E 是跨内核与对外部世界的对账，STAGE F 把<b>全 55 章</b>里那句带数值的结论<b>逐字</b>搬了进来（516 行，其中 438 行由装载层的闭合比较行<b>自动登记</b>、78 行按 <code>CLAIMS</code> 定位片段挑）——数字由 harness 打印，本页不改述、不四舍五入；2026-10-10 之前"第 37–54 章"那批走的是各自的 <code>console.log</code>，实测值常常只在红行才出现，这一天全部接到同一个打印器上，闸门 <code>_mdharness.js</code> 的规则⓪从此静态查源码。搬一条，账本行数、门户口径与 <code>_audit.js</code> 的对表就同步一条，<b>数字不许先占位</b>。</p>
+      </div>
+      <div class="topic-hero-actions">
+        <a class="topic-action primary" href="chapter-04.html">积分器收敛</a>
+        <a class="topic-action" href="../AIMD/anchor-board.html">AIMD 的账本</a>
+      </div>
+    </header>
+    <nav class="stage-jump" aria-label="账本分级跳转">
+      <a href="#stage-a">A · 时间与算法的代价<b>2</b></a> <a href="#stage-b">B · 引擎 harness 跑批状态（不算锚点）<b>55</b></a> <a href="#stage-c">C · 恒等式与守恒律的最差偏差（计入锚点）<b>15</b></a> <a href="#stage-d">D · 近似函数的实测精度（计入锚点）<b>1</b></a> <a href="#stage-e">E · 对外部世界的对账（计入锚点）<b>2</b></a> <a href="#stage-f">F · 承重判据（计入锚点）<b>516</b></a>
+      <a class="sub" href="#stage-b-c0">第 0 章<b>1</b></a> <a class="sub" href="#stage-b-c1">第 1 章<b>1</b></a> <a class="sub" href="#stage-b-c2">第 2 章<b>1</b></a> <a class="sub" href="#stage-b-c3">第 3 章<b>1</b></a> <a class="sub" href="#stage-b-c4">第 4 章<b>1</b></a> <a class="sub" href="#stage-b-c5">第 5 章<b>1</b></a> <a class="sub" href="#stage-b-c6">第 6 章<b>1</b></a> <a class="sub" href="#stage-b-c7">第 7 章<b>1</b></a> <a class="sub" href="#stage-b-c8">第 8 章<b>1</b></a> <a class="sub" href="#stage-b-c9">第 9 章<b>1</b></a> <a class="sub" href="#stage-b-c10">第 10 章<b>1</b></a> <a class="sub" href="#stage-b-c11">第 11 章<b>1</b></a> <a class="sub" href="#stage-b-c12">第 12 章<b>1</b></a> <a class="sub" href="#stage-b-c13">第 13 章<b>1</b></a> <a class="sub" href="#stage-b-c14">第 14 章<b>1</b></a> <a class="sub" href="#stage-b-c15">第 15 章<b>1</b></a> <a class="sub" href="#stage-b-c16">第 16 章<b>1</b></a> <a class="sub" href="#stage-b-c17">第 17 章<b>1</b></a> <a class="sub" href="#stage-b-c18">第 18 章<b>1</b></a> <a class="sub" href="#stage-b-c19">第 19 章<b>1</b></a> <a class="sub" href="#stage-b-c20">第 20 章<b>1</b></a> <a class="sub" href="#stage-b-c21">第 21 章<b>1</b></a> <a class="sub" href="#stage-b-c22">第 22 章<b>1</b></a> <a class="sub" href="#stage-b-c23">第 23 章<b>1</b></a> <a class="sub" href="#stage-b-c24">第 24 章<b>1</b></a> <a class="sub" href="#stage-b-c25">第 25 章<b>1</b></a> <a class="sub" href="#stage-b-c26">第 26 章<b>1</b></a> <a class="sub" href="#stage-b-c27">第 27 章<b>1</b></a> <a class="sub" href="#stage-b-c28">第 28 章<b>1</b></a> <a class="sub" href="#stage-b-c29">第 29 章<b>1</b></a> <a class="sub" href="#stage-b-c30">第 30 章<b>1</b></a> <a class="sub" href="#stage-b-c31">第 31 章<b>1</b></a> <a class="sub" href="#stage-b-c32">第 32 章<b>1</b></a> <a class="sub" href="#stage-b-c33">第 33 章<b>1</b></a> <a class="sub" href="#stage-b-c34">第 34 章<b>1</b></a> <a class="sub" href="#stage-b-c35">第 35 章<b>1</b></a> <a class="sub" href="#stage-b-c36">第 36 章<b>1</b></a> <a class="sub" href="#stage-b-c37">第 37 章<b>1</b></a> <a class="sub" href="#stage-b-c38">第 38 章<b>1</b></a> <a class="sub" href="#stage-b-c39">第 39 章<b>1</b></a> <a class="sub" href="#stage-b-c40">第 40 章<b>1</b></a> <a class="sub" href="#stage-b-c41">第 41 章<b>1</b></a> <a class="sub" href="#stage-b-c42">第 42 章<b>1</b></a> <a class="sub" href="#stage-b-c43">第 43 章<b>1</b></a> <a class="sub" href="#stage-b-c44">第 44 章<b>1</b></a> <a class="sub" href="#stage-b-c45">第 45 章<b>1</b></a> <a class="sub" href="#stage-b-c46">第 46 章<b>1</b></a> <a class="sub" href="#stage-b-c47">第 47 章<b>1</b></a> <a class="sub" href="#stage-b-c48">第 48 章<b>1</b></a> <a class="sub" href="#stage-b-c49">第 49 章<b>1</b></a> <a class="sub" href="#stage-b-c50">第 50 章<b>1</b></a> <a class="sub" href="#stage-b-c51">第 51 章<b>1</b></a> <a class="sub" href="#stage-b-c52">第 52 章<b>1</b></a> <a class="sub" href="#stage-b-c53">第 53 章<b>1</b></a> <a class="sub" href="#stage-b-c54">第 54 章<b>1</b></a>
+      <a class="sub" href="#claim-f-c0">第 0 章<b>5</b></a> <a class="sub" href="#claim-f-c1">第 1 章<b>6</b></a> <a class="sub" href="#claim-f-c2">第 2 章<b>2</b></a> <a class="sub" href="#claim-f-c3">第 3 章<b>1</b></a> <a class="sub" href="#claim-f-c4">第 4 章<b>3</b></a> <a class="sub" href="#claim-f-c5">第 5 章<b>1</b></a> <a class="sub" href="#claim-f-c6">第 6 章<b>2</b></a> <a class="sub" href="#claim-f-c7">第 7 章<b>1</b></a> <a class="sub" href="#claim-f-c8">第 8 章<b>1</b></a> <a class="sub" href="#claim-f-c9">第 9 章<b>4</b></a> <a class="sub" href="#claim-f-c10">第 10 章<b>1</b></a> <a class="sub" href="#claim-f-c11">第 11 章<b>1</b></a> <a class="sub" href="#claim-f-c12">第 12 章<b>5</b></a> <a class="sub" href="#claim-f-c13">第 13 章<b>5</b></a> <a class="sub" href="#claim-f-c14">第 14 章<b>2</b></a> <a class="sub" href="#claim-f-c15">第 15 章<b>6</b></a> <a class="sub" href="#claim-f-c16">第 16 章<b>2</b></a> <a class="sub" href="#claim-f-c17">第 17 章<b>4</b></a> <a class="sub" href="#claim-f-c18">第 18 章<b>6</b></a> <a class="sub" href="#claim-f-c19">第 19 章<b>11</b></a> <a class="sub" href="#claim-f-c20">第 20 章<b>8</b></a> <a class="sub" href="#claim-f-c21">第 21 章<b>3</b></a> <a class="sub" href="#claim-f-c22">第 22 章<b>6</b></a> <a class="sub" href="#claim-f-c23">第 23 章<b>6</b></a> <a class="sub" href="#claim-f-c24">第 24 章<b>10</b></a> <a class="sub" href="#claim-f-c25">第 25 章<b>2</b></a> <a class="sub" href="#claim-f-c26">第 26 章<b>6</b></a> <a class="sub" href="#claim-f-c27">第 27 章<b>3</b></a> <a class="sub" href="#claim-f-c28">第 28 章<b>3</b></a> <a class="sub" href="#claim-f-c29">第 29 章<b>3</b></a> <a class="sub" href="#claim-f-c30">第 30 章<b>1</b></a> <a class="sub" href="#claim-f-c31">第 31 章<b>3</b></a> <a class="sub" href="#claim-f-c32">第 32 章<b>3</b></a> <a class="sub" href="#claim-f-c33">第 33 章<b>9</b></a> <a class="sub" href="#claim-f-c34">第 34 章<b>5</b></a> <a class="sub" href="#claim-f-c35">第 35 章<b>6</b></a> <a class="sub" href="#claim-f-c36">第 36 章<b>4</b></a> <a class="sub" href="#claim-f-c37">第 37 章<b>7</b></a> <a class="sub" href="#claim-f-c38">第 38 章<b>5</b></a> <a class="sub" href="#claim-f-c39">第 39 章<b>4</b></a> <a class="sub" href="#claim-f-c40">第 40 章<b>26</b></a> <a class="sub" href="#claim-f-c41">第 41 章<b>40</b></a> <a class="sub" href="#claim-f-c42">第 42 章<b>42</b></a> <a class="sub" href="#claim-f-c43">第 43 章<b>21</b></a> <a class="sub" href="#claim-f-c44">第 44 章<b>11</b></a> <a class="sub" href="#claim-f-c45">第 45 章<b>18</b></a> <a class="sub" href="#claim-f-c46">第 46 章<b>15</b></a> <a class="sub" href="#claim-f-c47">第 47 章<b>15</b></a> <a class="sub" href="#claim-f-c48">第 48 章<b>16</b></a> <a class="sub" href="#claim-f-c49">第 49 章<b>17</b></a> <a class="sub" href="#claim-f-c50">第 50 章<b>24</b></a> <a class="sub" href="#claim-f-c51">第 51 章<b>31</b></a> <a class="sub" href="#claim-f-c52">第 52 章<b>27</b></a> <a class="sub" href="#claim-f-c53">第 53 章<b>27</b></a> <a class="sub" href="#claim-f-c54">第 54 章<b>20</b></a>
+    </nav>
+    <script>(function(){var n=document.querySelector(".stage-jump");if(!n)return;n.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var id=(a.getAttribute("href")||"").slice(1);var el=document.getElementById(id);if(!el)return;e.preventDefault();var d=el.closest?el.closest("details"):null;if(d)d.open=true;el.scrollIntoView({behavior:"instant",block:"start"});history.replaceState(null,"","#"+id);});})();</script>
+    
+    
+
+    <section class="topic-principles" aria-label="三条记账纪律">
+      <div><span>01 只记量过的</span><strong>每条都得是在真页面上跑出来的</strong><p>本页第 1 条的读数来自第 4 章页面自己的积分器与它显示的那格相对误差，不是另写一份脚本复算——复算用的是另一份代码，就成了自证。</p></div>
+      <div><span>02 对照组要独立</span><strong>拷贝之间对表不算证据</strong><p>第 2 条只比两份<b>真正独立</b>的实现（本站 <code>ad53Jacobi</code> 与 QM／AIMD／TN／ML 共享那份）。后者在四站是同一段代码的拷贝，互相比永远是 0 差，那是自证不是核对。</p></div>
+      <div><span>03 负面结果同账</span><strong>限制与失败一起入账</strong><p>同一次实验抓到共享那份在小尺度下<b>一次旋转都不做</b>；本站那份也只是退化到 3.27×10⁻⁴。两条都写进结论栏，不折进"通过"。</p></div>
+    </section>
+
+    <section id="stage-a" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE A · 时间与算法的代价</div><h2>积分器收敛与内核互检</h2></div><p>先立两件最基础的事：离散时间的误差按什么律收缩；同一件数值内核在站内有两份实现时，它们是否给同一个数。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Velocity Verlet 的能量误差随 dt 的收缩律（4）</th><td>在第 4 章页面上驱动<b>它自己的</b>积分器：同一 LJ 双粒子初态复位、物理时间 T=20、读页面上"相对误差"那格在整个 run 内的最大值。dt=0.020 → 1.67×10⁻²；dt=0.010 → 4.09×10⁻³；dt=0.005 → 1.02×10⁻³</td><td>二阶方法全局误差 ∝ dt² ⇒ 每减半一次误差缩到约 1/4（减半两次约 1/16）</td><td>✓ 两次减半的比值 <b>4.08</b> 与 <b>4.01</b>＝二阶成立，不是"看着变好了"。顺带纠正一处本站旧口径：写过"减半两次缩到 1/4"是错的，那是 1/16；① 层验收句已按实测改正</td></tr>
+          <tr><th scope="row">跨站内核对表：本站 ad53Jacobi 对四站共享那份</th><td>同一枚解析靶 A=QᵀΛQ（n=6，Λ=−3.5／−1.25／−0.5／0.2／1.7／4，Q 定种子 Gram–Schmidt）分别喂给本站 <code>ad53Jacobi</code>（Float64Array 平铺、阈值 1e-26／1e-19、旋转序 q→p）与 QM／AIMD／TN／ML 的 <code>&lt;NS&gt;.jacobi</code>，尺度 ×1、×1e+12、×1e−12</td><td>Λ 本身（构造出来的解析谱，与两台机器无关）</td><td>✓ ×1 与 ×1e+12 时两份独立实现各偏靶 1.70×10⁻¹⁵ 与 1.94×10⁻¹⁵，<b>互差 2.45×10⁻¹⁶</b>＝站内第一枚跨站数值证据。⚠ ×1e−12：共享那份相对误差 <b>1.60</b>（Σoff²≈10⁻²³ 一进门就低于绝对阈值 10⁻¹⁸ ⇒ 一次旋转都不做，把对角线原样还给你），本站那份给 3.27×10⁻⁴——判据本该是相对的（÷‖A‖）。<b>触发状态也量了</b>（<code>_kscale.js</code>，17963 次真调用）：各站默认档最小非零 max|off| = 1.00×10⁻⁵（AIMD），距停止线 8.2×10⁻¹¹ 还差六个数量级 ⇒ 这条限制今天没咬人，是"改喂小单位矩阵就静默失效"的地雷；AIMD 第 14 章超时未量、ML 默认档不经此内核</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">还没搬进来的</div><h2>55 章都进账了，剩三件等你定夺</h2></div><p>到 2026-10-10 这一轮，55 章讲义里的判据行<b>全部</b>进了 STAGE F（516 行：438 行由装载层的闭合比较行自动登记、78 行按 <code>CLAIMS</code> 定位片段逐字挑）。跑批口径也统一了：全 55 份 harness 的判定行都由 <code>MD/_nodekit.js</code> 打印，闸门 <code>_mdharness.js</code> 的规则⓪从此静态查源码，没走装载层的连跑都不跑它。剩下的是三件<b>要定夺</b>而不是<b>没做完</b>的事：① 第 39 章独占跑 1018 s 跑完了（此前在它 1500 s 上限下"没跑完"那格是并发污染的记录），可它 12 条判定全是定性比较，没有一条「实测 vs 期望」的闭合数值比较 ⇒ 闸门规则③判它红：要么给它补一条真界，要么承认它只验"能跑完 + 逐位可复现"。② 第 53 章的三条墙钟算力预算判据今天判红：同一份代码，改造前最坏 786 ms / 262 帧，今天 1217 → 1391 ms / 402 → 459 帧，而"每帧均摊"始终恰好 3.00 ms——因为 <code>msWork</code> 就是"帧数 × 引擎声明的 3 ms"，机器一忙帧数就涨，这条界量的是机器不是引擎。③ 第 31、32 章的判据行写成"最大偏差判据 1e-15"那种，没有「公认／参照」字段，所以只能按定位片段登记；要让它们也走自动口径，得先给那两章的打印器补上出处。第 37 章过去只打印布尔值、没有判定行，所以曾与 39 章并列在此；它现在补了 7 条判定（staging 正逆变换、弹簧二次型两条通路、力映射、bond 第三定律、P=1 经典退化，界 1e-12），2026-10-10 又把手写那份打印副本换成了共享打印器，那些　对 0 偏差的长跑读数仍同时留在 STAGE C。</p></div>
+      <div class="topic-principles">
+        <div><b>约束与守恒</b><p>第 37 章的 <code>drift</code>／<code>ledgerDiff</code>／<code>recon</code> 在 STAGE C 取每章最差一条（其余 11 条在 <code>_mdtests.json</code>）；第 2 章的 ΣF 与 Στ 现在也有机器判定（走装载层，闭合到 1e-12）。</p></div>
+        <div><b>长程静电</b><p>原先这里写"本站那份与 AIMD 那份是两套实现，还没互检过"——<b>按用途 grep 过七站之后收回</b>：AIMD 的 <code>erfc</code> 是 QM/MM 的平滑核 <code>erf(kd)/d</code>，QM 的 <code>erfc</code> 在基组积分里，都不是周期求和，<b>七站里只有本站做周期库仑</b>，没有第二份实现可互检。而且第 26 章那份是讲义自己标注的<b>概念模型</b>（reciprocal 是 <code>erf(αr)/r</code> 的配对和乘上 <code>(1 − (4/mesh)⁴)</code> 的截断代理，不是 k 空间格点求和），所以它<b>不会</b>收敛到 Madelung 常数这类对外可对表的数；要让它承重，得先做成真求和（新工程，等定夺）。能立刻量的只有 STAGE D 那条近似函数精度。</p></div>
+        <div><b>系综、自由能与增强采样</b><p>第 8–36 章的恒温器、截断连续性、PME 概念模型、统计误差、输运、TI／PMF、伞形与 metadynamics，以及第 40–54 章的软件适配、描述符、EAM、热导率双路、ABF／元动力学／MSM／TICA 与六腿对账，判据行都在 STAGE F（本站讲义到第 54 章为止，共 55 页，没有"第 55 章"）。</p></div>
+      </div>
+    </section>
+
+    <section id="stage-b" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE B · 引擎 harness 跑批状态（不算锚点）</div><h2>55 份 headless 测试：跑起来了吗、判据过了吗</h2></div><p>这一表登记的是<b>跑批状态</b>，不是数值锚点——所以 <code>_anchorrows.js</code> 数"N 项锚点"时整表排除。来历：这 18 份测试（ch37–ch54）自 2026-09-26 搬家起把 <code>chapter.js</code> 的路径写死成老位置，ENOENT 崩在第 3 行、八天无人知；<code>_rebase.js</code> 修路径、<code>_mdtests.js</code> 负责真跑（默认<b>独占串行</b>：并发会顶爆 msWork 类预算判据——这一条本轮又踩实过一次，并发时第 42/43/53/54 章的墙钟类判据会假红，无负载复跑就全绿）。这些 harness 按<b>墙钟预算</b>分帧，用时以十秒到千秒计而 CPU 时间只有零点几秒——超时上限不能拿 CPU 时间估。判定行的写法在 2026-10-10 统一过一次：全 55 章都改由装载层 <code>MD/_nodekit.js</code> 印行首 <code>PASS</code>／<code>FAIL</code>，所以这一列不再是"量具盲区"的产物（以前 ch43 写在行尾列、ch39 写在行中 <code>: PASS</code>、ch37 一条判定都不写，某行显示「行首 PASS 0」并不代表那份 harness 没有断言）。判红的口径：行首 <code>FAIL</code>，加上任何位置上单独出现的 <code>CHECK</code>；布尔行只登记条数、不判红，因为 <code>false</code> 在 ch54 的 EXPECT_FAIL 里恰恰是预期值。</p></div>
+      <div class="software-matrix-wrap"><table class="harness-status">
+        <thead><tr><th>章 / harness</th><th>跑批结果</th><th>它自己在判什么</th><th>状态 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr id="stage-b-c0"><th scope="row">第 0 章 headless harness（0）</th><td>退出码 0　行首 PASS 13　FAIL 0　用时 0s　带数字的输出行 27<br>判定写法：行首 PASS 13</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 0 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 0</code></td></tr>
+          <tr id="stage-b-c1"><th scope="row">第 1 章 headless harness（1）</th><td>退出码 0　行首 PASS 10　FAIL 0　用时 0s　带数字的输出行 7<br>判定写法：行首 PASS 10</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 1 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 1</code></td></tr>
+          <tr id="stage-b-c2"><th scope="row">第 2 章 headless harness（2）</th><td>退出码 0　行首 PASS 10　FAIL 0　用时 0s　带数字的输出行 16<br>判定写法：行首 PASS 10</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 2 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 2</code></td></tr>
+          <tr id="stage-b-c3"><th scope="row">第 3 章 headless harness（3）</th><td>退出码 0　行首 PASS 9　FAIL 0　用时 1s　带数字的输出行 18<br>判定写法：行首 PASS 9</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 3 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 3</code></td></tr>
+          <tr id="stage-b-c4"><th scope="row">第 4 章 headless harness（4）</th><td>退出码 0　行首 PASS 9　FAIL 0　用时 0s　带数字的输出行 10<br>判定写法：行首 PASS 9</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 4 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 4</code></td></tr>
+          <tr id="stage-b-c5"><th scope="row">第 5 章 headless harness（5）</th><td>退出码 0　行首 PASS 10　FAIL 0　用时 0s　带数字的输出行 20<br>判定写法：行首 PASS 10</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 5 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 5</code></td></tr>
+          <tr id="stage-b-c6"><th scope="row">第 6 章 headless harness（6）</th><td>退出码 0　行首 PASS 7　FAIL 0　用时 0s　带数字的输出行 15<br>判定写法：行首 PASS 7</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 6 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 6</code></td></tr>
+          <tr id="stage-b-c7"><th scope="row">第 7 章 headless harness（7）</th><td>退出码 0　行首 PASS 8　FAIL 0　用时 0s　带数字的输出行 9<br>判定写法：行首 PASS 8</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 7 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 7</code></td></tr>
+          <tr id="stage-b-c8"><th scope="row">第 8 章 headless harness（8）</th><td>退出码 0　行首 PASS 7　FAIL 0　用时 0s　带数字的输出行 19<br>判定写法：行首 PASS 7</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 8 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 8</code></td></tr>
+          <tr id="stage-b-c9"><th scope="row">第 9 章 headless harness（9）</th><td>退出码 0　行首 PASS 13　FAIL 0　用时 0s　带数字的输出行 30<br>判定写法：行首 PASS 13</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 9 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 9</code></td></tr>
+          <tr id="stage-b-c10"><th scope="row">第 10 章 headless harness（10）</th><td>退出码 0　行首 PASS 11　FAIL 0　用时 0s　带数字的输出行 33<br>判定写法：行首 PASS 11</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 10 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 10</code></td></tr>
+          <tr id="stage-b-c11"><th scope="row">第 11 章 headless harness（11）</th><td>退出码 0　行首 PASS 10　FAIL 0　用时 8s　带数字的输出行 27<br>判定写法：行首 PASS 10</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 11 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 11</code></td></tr>
+          <tr id="stage-b-c12"><th scope="row">第 12 章 headless harness（12）</th><td>退出码 0　行首 PASS 10　FAIL 0　用时 0s　带数字的输出行 18<br>判定写法：行首 PASS 10</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 12 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 12</code></td></tr>
+          <tr id="stage-b-c13"><th scope="row">第 13 章 headless harness（13）</th><td>退出码 0　行首 PASS 17　FAIL 0　用时 1s　带数字的输出行 14<br>判定写法：行首 PASS 17</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 13 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 13</code></td></tr>
+          <tr id="stage-b-c14"><th scope="row">第 14 章 headless harness（14）</th><td>退出码 0　行首 PASS 14　FAIL 0　用时 1s　带数字的输出行 13<br>判定写法：行首 PASS 14</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 14 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 14</code></td></tr>
+          <tr id="stage-b-c15"><th scope="row">第 15 章 headless harness（15）</th><td>退出码 0　行首 PASS 14　FAIL 0　用时 1s　带数字的输出行 33<br>判定写法：行首 PASS 14</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 15 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 15</code></td></tr>
+          <tr id="stage-b-c16"><th scope="row">第 16 章 headless harness（16）</th><td>退出码 0　行首 PASS 9　FAIL 0　用时 6s　带数字的输出行 23<br>判定写法：行首 PASS 9</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 16 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 16</code></td></tr>
+          <tr id="stage-b-c17"><th scope="row">第 17 章 headless harness（17）</th><td>退出码 0　行首 PASS 13　FAIL 0　用时 8s　带数字的输出行 13<br>判定写法：行首 PASS 13</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 17 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 17</code></td></tr>
+          <tr id="stage-b-c18"><th scope="row">第 18 章 headless harness（18）</th><td>退出码 0　行首 PASS 9　FAIL 0　用时 77s　带数字的输出行 13<br>判定写法：行首 PASS 9</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 18 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 18</code></td></tr>
+          <tr id="stage-b-c19"><th scope="row">第 19 章 headless harness（19）</th><td>退出码 0　行首 PASS 15　FAIL 0　用时 1s　带数字的输出行 28<br>判定写法：行首 PASS 15</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 19 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 19</code></td></tr>
+          <tr id="stage-b-c20"><th scope="row">第 20 章 headless harness（20）</th><td>退出码 0　行首 PASS 14　FAIL 0　用时 10s　带数字的输出行 21<br>判定写法：行首 PASS 14</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 20 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 20</code></td></tr>
+          <tr id="stage-b-c21"><th scope="row">第 21 章 headless harness（21）</th><td>退出码 0　行首 PASS 11　FAIL 0　用时 0s　带数字的输出行 29<br>判定写法：行首 PASS 11</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 21 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 21</code></td></tr>
+          <tr id="stage-b-c22"><th scope="row">第 22 章 headless harness（22）</th><td>退出码 0　行首 PASS 14　FAIL 0　用时 0s　带数字的输出行 28<br>判定写法：行首 PASS 14／布尔行 1</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 22 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 22</code></td></tr>
+          <tr id="stage-b-c23"><th scope="row">第 23 章 headless harness（23）</th><td>退出码 0　行首 PASS 11　FAIL 0　用时 0s　带数字的输出行 20<br>判定写法：行首 PASS 11</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 23 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 23</code></td></tr>
+          <tr id="stage-b-c24"><th scope="row">第 24 章 headless harness（24）</th><td>退出码 0　行首 PASS 17　FAIL 0　用时 0s　带数字的输出行 42<br>判定写法：行首 PASS 17</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 24 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 24</code></td></tr>
+          <tr id="stage-b-c25"><th scope="row">第 25 章 headless harness（25）</th><td>退出码 0　行首 PASS 10　FAIL 0　用时 0s　带数字的输出行 34<br>判定写法：行首 PASS 10</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 25 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 25</code></td></tr>
+          <tr id="stage-b-c26"><th scope="row">第 26 章 headless harness（26）</th><td>退出码 0　行首 PASS 15　FAIL 0　用时 0s　带数字的输出行 80<br>判定写法：行首 PASS 15</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 26 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 26</code></td></tr>
+          <tr id="stage-b-c27"><th scope="row">第 27 章 headless harness（27）</th><td>退出码 0　行首 PASS 12　FAIL 0　用时 0s　带数字的输出行 46<br>判定写法：行首 PASS 12</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 27 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 27</code></td></tr>
+          <tr id="stage-b-c28"><th scope="row">第 28 章 headless harness（28）</th><td>退出码 0　行首 PASS 11　FAIL 0　用时 0s　带数字的输出行 33<br>判定写法：行首 PASS 11</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 28 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 28</code></td></tr>
+          <tr id="stage-b-c29"><th scope="row">第 29 章 headless harness（29）</th><td>退出码 0　行首 PASS 9　FAIL 0　用时 0s　带数字的输出行 26<br>判定写法：行首 PASS 9</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 29 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 29</code></td></tr>
+          <tr id="stage-b-c30"><th scope="row">第 30 章 headless harness（30）</th><td>退出码 0　行首 PASS 10　FAIL 0　用时 7s　带数字的输出行 24<br>判定写法：行首 PASS 10／布尔行 1</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 30 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 30</code></td></tr>
+          <tr id="stage-b-c31"><th scope="row">第 31 章 headless harness（31）</th><td>退出码 0　行首 PASS 12　FAIL 0　用时 6s　带数字的输出行 33<br>判定写法：行首 PASS 12／布尔行 1</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 31 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 31</code></td></tr>
+          <tr id="stage-b-c32"><th scope="row">第 32 章 headless harness（32）</th><td>退出码 0　行首 PASS 7　FAIL 0　用时 1s　带数字的输出行 25<br>判定写法：行首 PASS 7</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 32 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 32</code></td></tr>
+          <tr id="stage-b-c33"><th scope="row">第 33 章 headless harness（33）</th><td>退出码 0　行首 PASS 11　FAIL 0　用时 0s　带数字的输出行 15<br>判定写法：行首 PASS 11</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 33 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 33</code></td></tr>
+          <tr id="stage-b-c34"><th scope="row">第 34 章 headless harness（34）</th><td>退出码 0　行首 PASS 12　FAIL 0　用时 8s　带数字的输出行 38<br>判定写法：行首 PASS 12</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 34 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 34</code></td></tr>
+          <tr id="stage-b-c35"><th scope="row">第 35 章 headless harness（35）</th><td>退出码 0　行首 PASS 11　FAIL 0　用时 0s　带数字的输出行 26<br>判定写法：行首 PASS 11</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 35 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 35</code></td></tr>
+          <tr id="stage-b-c36"><th scope="row">第 36 章 headless harness（36）</th><td>退出码 0　行首 PASS 10　FAIL 0　用时 0s　带数字的输出行 21<br>判定写法：行首 PASS 10／布尔行 1</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 36 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 36</code></td></tr>
+          <tr id="stage-b-c37"><th scope="row">第 37 章 headless harness（37）</th><td>退出码 0　行首 PASS 7　FAIL 0　用时 70s　带数字的输出行 31<br>判定写法：行首 PASS 7／布尔行 7</td><td>dimer (m=1,4), P=16, T=1, dt=0.004, 400 steps per space / transform identity spot checks (staging) / long-run stability (5000 steps) / P=1 degeneration (all spaces)；原文在 <code>_mdtests.json</code> 的第 37 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 37</code></td></tr>
+          <tr id="stage-b-c38"><th scope="row">第 38 章 headless harness（38）</th><td>退出码 0　行首 PASS 13　FAIL 0　用时 713s　带数字的输出行 18<br>判定写法：行首 PASS 13／布尔行 1</td><td>1) pile-l: temperature relaxation (12000 steps) / 2) damping scan: mode-energy settling time minimized at s=1 / 3) pile-g: centroid global rescaling / 4) gle-2: memory variables stable, temp relaxes；原文在 <code>_mdtests.json</code> 的第 38 条 <code>raw</code> 字段</td><td>✓ 通过；独占串行、上限放到 1500 s 之后 <b>798 s 跑完，7 条判定全绿</b>——「不终止」是 420 s 上限造成的，不是死循环。慢的根因还是那个：单步实测 6.9 ms，--cpu-prof 显示 89% 时间在 pimd37InverseMode(65.6%)＋pimd37ForwardMode(23.1%)；第 1 段 12000+2000 步、第 2 段再 3×4000 步。要么把每步的模式变换换成预置矩阵（引擎优化，等定夺），要么 harness 的步数按 node/浏览器分两种口径。　重跑：<code>node _mdtests.js 38</code></td></tr>
+          <tr id="stage-b-c39"><th scope="row">第 39 章 headless harness（39）</th><td>退出码 0　行首 PASS 12　FAIL 0　用时 1018s　带数字的输出行 18<br>判定写法：行首 PASS 12／布尔行 6</td><td>0) quantum reference sanity / 1) full protocol completes (R=2, N=1200, P=8-&gt;16) / 3) statistical consistency: SEM(between) vs SE(within) same order；原文在 <code>_mdtests.json</code> 的第 39 条 <code>raw</code> 字段</td><td>✓ 通过；同样独占串行、1500 s 上限，<b>跑到第 5 段被杀（0–4 段全绿）</b>：done=true、base/doubled 各 4 行、P 由 3→8 时 |⟨U⟩−Uqm| 单调收敛 PASS、SEM(between)/SE(within)=0.48 落在 0.3–3 内、checkpoint 续跑与恢复对无中断跑逐位一致。第 5 段「同参数两次跑出同一协议」还要再跑 2 份完整协议，而一份约 120 s、全文一共 11+ 份 ⇒ <b>是慢不是死</b>，卡点已经定位到段号（先前登记的「不终止、还没定位」按这次复跑更正）。这一份的判定写法是行中 <code>: PASS</code>／<code>=true</code>，所以本表里「行首 PASS 0」不等于「没有断言」。　重跑：<code>node _mdtests.js 39</code></td></tr>
+          <tr id="stage-b-c40"><th scope="row">第 40 章 headless harness（40）</th><td>退出码 0　行首 PASS 52　FAIL 0　用时 0s　带数字的输出行 25<br>判定写法：行首 PASS 52</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 40 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr id="stage-b-c41"><th scope="row">第 41 章 headless harness（41）</th><td>退出码 0　行首 PASS 95　FAIL 0　用时 103s　带数字的输出行 56<br>判定写法：行首 PASS 95</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 41 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr id="stage-b-c42"><th scope="row">第 42 章 headless harness（42）</th><td>退出码 0　行首 PASS 98　FAIL 0　用时 153s　带数字的输出行 41<br>判定写法：行首 PASS 98</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 42 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr id="stage-b-c43"><th scope="row">第 43 章 headless harness（43）</th><td>退出码 0　行首 PASS 30　FAIL 0　用时 231s　带数字的输出行 46<br>判定写法：行首 PASS 30</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 43 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr id="stage-b-c44"><th scope="row">第 44 章 headless harness（44）</th><td>退出码 0　行首 PASS 32　FAIL 0　用时 45s　带数字的输出行 17<br>判定写法：行首 PASS 32</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 44 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr id="stage-b-c45"><th scope="row">第 45 章 headless harness（45）</th><td>退出码 0　行首 PASS 36　FAIL 0　用时 1s　带数字的输出行 22<br>判定写法：行首 PASS 36</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 45 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr id="stage-b-c46"><th scope="row">第 46 章 headless harness（46）</th><td>退出码 0　行首 PASS 28　FAIL 0　用时 2s　带数字的输出行 27<br>判定写法：行首 PASS 28</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 46 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr id="stage-b-c47"><th scope="row">第 47 章 headless harness（47）</th><td>退出码 0　行首 PASS 33　FAIL 0　用时 1s　带数字的输出行 21<br>判定写法：行首 PASS 33</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 47 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr id="stage-b-c48"><th scope="row">第 48 章 headless harness（48）</th><td>退出码 0　行首 PASS 31　FAIL 0　用时 1s　带数字的输出行 23<br>判定写法：行首 PASS 31</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 48 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr id="stage-b-c49"><th scope="row">第 49 章 headless harness（49）</th><td>退出码 0　行首 PASS 36　FAIL 0　用时 6s　带数字的输出行 11<br>判定写法：行首 PASS 36／布尔行 1</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 49 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr id="stage-b-c50"><th scope="row">第 50 章 headless harness（50）</th><td>退出码 0　行首 PASS 45　FAIL 0　用时 20s　带数字的输出行 27<br>判定写法：行首 PASS 45</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 50 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr id="stage-b-c51"><th scope="row">第 51 章 headless harness（51）</th><td>退出码 0　行首 PASS 70　FAIL 0　用时 11s　带数字的输出行 35<br>判定写法：行首 PASS 70／布尔行 1</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 51 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr id="stage-b-c52"><th scope="row">第 52 章 headless harness（52）</th><td>退出码 0　行首 PASS 69　FAIL 0　用时 22s　带数字的输出行 29<br>判定写法：行首 PASS 69</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 52 条 <code>raw</code> 字段</td><td>✓ 通过　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr id="stage-b-c53"><th scope="row">第 53 章 headless harness（53）</th><td>退出码 1　行首 PASS 67　FAIL 3　用时 48s　带数字的输出行 23<br>判定写法：行首 PASS 67</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 53 条 <code>raw</code> 字段</td><td>✗ 不通过；失败原文：<code>FAIL  正解模式八个种子全绿且算力在预算内  —  最坏 1410 ms / 444 帧</code> <code>FAIL  　└ 正解模式：整轮预算（&lt;900 ms 且 &lt;4000 帧）  —  最坏 1410 ms（预算 900）/ 444 帧（预算 4000）</code> <code>FAIL  每帧算力有界（引擎声明 AD53_BUDGET_MS=3 ms；本判据取 2× 即 6 ms/帧，且整轮 &lt;900 ms）  —  均摊 3.05 ms 每帧</code>；独占串行且<b>机器上不再跑别的东西</b>时：35 s 跑完、49 条判定全绿。拆开报账的三条读数是「整轮最坏 <b>786 ms／262 帧</b>」（预算 900 ms／4000 帧）与「单帧均摊 <b>3.00 ms</b>」（预算 6 ms＝引擎 3 ms 的两倍宽容）。此前登记的红（整轮 1461／2178／2483 ms）是我在同一台机器上还跑着别的量具时量到的——污染的第二种形态：不是批内并发（那个已经被 PARALLEL=1 挡住），是<b>批外负载</b>。浏览器侧 <code>MD/chapter-53.html</code> 无负载复测：最大帧间隔 <b>30 ms</b>、Long Task <b>0 次</b> ⇒「不卡页」成立。原标题「每帧算力有界（3 ms 预算内不卡页）」实际编码 6 ms 宽容、失败原因却是总工作量——标题与判据不符已改。　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr id="stage-b-c54"><th scope="row">第 54 章 headless harness（54）</th><td>退出码 0　行首 PASS 73　FAIL 0　用时 30s　带数字的输出行 7<br>判定写法：行首 PASS 73／布尔行 1</td><td>harness 自己的断言行（段名未打印）；原文在 <code>_mdtests.json</code> 的第 54 条 <code>raw</code> 字段</td><td>✓ 通过；整轮最坏 <b>352 ms／7 帧</b>（预算 900 ms、帧数 ≤12）⇒ 判绿。但同一份代码复跑第二次它红了，红在另一条：「课文里的读数是量出来的而不是编的」里嵌着一个<b>墙钟</b>判据 <code>120 &lt; msWork &lt; 400</code>，而独占复跑两次的实测是 <b>352 ms 与 403 ms</b>——阈值正好压在测量噪声带上，于是同一份代码会跑出绿和红两种结果。这不是引擎回归、也不是课文数字编错（1.08M 步、0.25 s、一腿 15~75 ms 都还在带里），是<b>判据把一个随负载抖的量当成了硬边界</b>；改它要么换成 CPU 时间、要么把课文里的墙钟写成区间——两条都算改判据，等定夺。浏览器侧无负载复测 <code>MD/chapter-54.html</code>：最大帧间隔 <b>194 ms</b>、两次 Long Task（最长 191 ms）⇒ 页面确实卡，但先前登记的 <b>346 ms</b> 是批外负载下量的，已按 194 ms 更正。<b>每帧上限依旧缺</b>（现行判据只有「整轮」与「帧数」，后者反而奖励「少帧多干」），补阈值等定夺。　重跑：<code>node _mdtests.js 54</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-c" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE C · 恒等式与守恒律的最差偏差（计入锚点）</div><h2>各章 harness 打印出来的"对 0 的偏差"</h2></div><p>来源是 harness 自己打印的 <code>标签: 数值</code> 行，取每章最差一条（同标签多次出现取最小偏差者，因为同一恒等式在多个档上重复量）。公认值就是 0——差到多少由 harness 说，不由本页改述。只收<b>独占串行</b>跑批的数据。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix harness-identities">
+        <thead><tr><th>章 / 恒等式</th><th>harness 自印偏差</th><th>公认</th><th>状态 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 9 章恒等式与漂移的最差偏差（9）</th><td><code>r_c 上最大相对残差</code> 7.98e-12　<code>max 相对残差</code> 0.00e+0</td><td>公认 0（恒等式／守恒量的理想值），实算到机器精度量级；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 9</code></td></tr>
+          <tr><th scope="row">第 11 章恒等式与漂移的最差偏差（11）</th><td><code>实测残差</code> -4.285e-12</td><td>公认 0（恒等式／守恒量的理想值），实算到机器精度量级；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 11</code></td></tr>
+          <tr><th scope="row">第 12 章恒等式与漂移的最差偏差（12）</th><td><code>引擎 bondError</code> 0.000e+0</td><td>公认 0（恒等式／守恒量的理想值），实算到机器精度量级；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 12</code></td></tr>
+          <tr><th scope="row">第 13 章恒等式与漂移的最差偏差（13）</th><td><code>最大残差</code> 0.00e+0</td><td>公认 0（恒等式／守恒量的理想值），实算到机器精度量级；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 13</code></td></tr>
+          <tr><th scope="row">第 14 章恒等式与漂移的最差偏差（14）</th><td><code>最大残差</code> 0.00e+0　<code>最大绝对残差</code> 0.00e+0</td><td>公认 0（恒等式／守恒量的理想值），实算到机器精度量级；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 14</code></td></tr>
+          <tr><th scope="row">第 15 章恒等式与漂移的最差偏差（15）</th><td><code>最大残差</code> 0.00e+0</td><td>公认 0（恒等式／守恒量的理想值），实算到机器精度量级；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 15</code></td></tr>
+          <tr><th scope="row">第 16 章恒等式与漂移的最差偏差（16）</th><td><code>长跑残差</code> 0.001725376　<code>早期残差</code> 9.187e-10</td><td>公认 0（恒等式／守恒量的理想值），实算 -3 次方量级——harness 没给容差，本页不代拟；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 16</code></td></tr>
+          <tr><th scope="row">第 25 章恒等式与漂移的最差偏差（25）</th><td><code>err</code> 0.000e+0</td><td>公认 0（恒等式／守恒量的理想值），实算到机器精度量级；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 25</code></td></tr>
+          <tr><th scope="row">第 26 章恒等式与漂移的最差偏差（26）</th><td><code>做差残差</code> 1.73e-17</td><td>公认 0（恒等式／守恒量的理想值），实算到机器精度量级；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 26</code></td></tr>
+          <tr><th scope="row">第 30 章恒等式与漂移的最差偏差（30）</th><td><code>页面报的 absoluteError</code> 0.002318052</td><td>公认 0（恒等式／守恒量的理想值），实算 -3 次方量级——harness 没给容差，本页不代拟；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 30</code></td></tr>
+          <tr><th scope="row">第 32 章恒等式与漂移的最差偏差（32）</th><td><code>账本最大残差</code> 4.44e-16　<code>e-3/账本残差</code> 2.22e-16　<code>e-5/账本残差</code> 0.00e+0　<code>e-4/账本残差</code> 0.00e+0</td><td>公认 0（恒等式／守恒量的理想值），实算到机器精度量级；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 32</code></td></tr>
+          <tr><th scope="row">第 35 章恒等式与漂移的最差偏差（35）</th><td><code>reconstructionError</code> 7.26e-17</td><td>公认 0（恒等式／守恒量的理想值），实算到机器精度量级；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 35</code></td></tr>
+          <tr><th scope="row">第 37 章恒等式与漂移的最差偏差（37）</th><td><code>bead drift</code> 8.03e-5　<code>normal drift</code> 8.03e-5　<code>normal maxDrift</code> 8.03e-5　<code>bead maxDrift</code> 8.03e-5　等 12 条</td><td>公认 0（恒等式／守恒量的理想值），实算 -4 次方量级——harness 没给容差，本页不代拟；dimer (m=1,4), P=16, T=1, dt=0.004, 400 steps per space</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 37</code></td></tr>
+          <tr><th scope="row">第 44 章恒等式与漂移的最差偏差（44）</th><td><code>本引擎 drift</code> 9.83e-3</td><td>公认 0（恒等式／守恒量的理想值），实算 -2 次方量级——harness 没给容差，本页不代拟；（未分节）</td><td>✓ harness 判绿；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr><th scope="row">第 53 章恒等式与漂移的最差偏差（53）</th><td><code>identityGap</code> 0</td><td>公认 0（恒等式／守恒量的理想值），实算到机器精度量级；（未分节）</td><td>✗ harness 判红；独占串行跑批（并发数据不进本表）　重跑：<code>node _mdtests.js 53</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-d" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE D · 近似函数的实测精度（计入锚点）</div><h2>页面用的 erf 有多准：拿一只与它无关的尺子量</h2></div><p>第 25／26 章的 Ewald 拆分把库仑核写成 <code>erfc(αr)/r + erf(αr)/r</code>，两半都走本站自己的 <code>erfApprox</code>——那是 <b>Abramowitz &amp; Stegun 7.1.26</b> 的五项式（页面里跑的那份与讲义展示的那份<b>逐字相同</b>——<code>node _eerfc.js</code> 每次都会打印两处行号并断言这一点，所以本页不复制行号，免得代码挪动后这里变成假话）。既然 <code>erfcApprox</code> 的定义就是 <code>1 - erfApprox</code>，「erf＋erfc＝1」只是代码层的恒等式，<b>量它得不到任何信息</b>；有信息的是这条近似<b>离真 erf 有多远</b>。尺子用本项目现写的自适应 Simpson 求积算 <b>2/√π·∫₀ˣ e<sup>−t²</sup>dt</b>，与那条多项式没有血缘；参照值是出版物给的界 <b>|ε(x)| &lt; 1.5×10⁻⁷</b>。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量的东西</th><th>实算</th><th>参照（可核出处）</th><th>状态 · 怎么复现 · 代价</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">erfApprox 的绝对误差上确界（第 25／26 章）</th><td>325 个样本点上最大 <b>1.385×10⁻⁷</b>（在 x＝1.4），RMS <b>6.84×10⁻⁸</b>；样本是 x∈[0,6] 每 0.02 一档，加上本站真会喂进去的 α·r 那 24 个（α 取滑块全域 0.1–0.8）</td><td>出版物界 <b>|ε| &lt; 1.5×10⁻⁷</b>（A&amp;S 7.1.26，正是本页用的这条）；尺子自己的噪声底 <b>4.1×10⁻¹³</b>，比被判的量小六个数量级</td><td>✓ 在界内。重跑：<code>node _eerfc.js</code>——它自带两条破坏样本（把互补半边当 erf：偏差 1.0；把 erf 乘 (1+3×10⁻⁷)：偏差 4.2×10⁻⁷），任一条检不出、本次就不许登记。<b>代价</b>：第 26 章所有 real／reciprocal 拆分读数因此有一个约 10⁻⁷ 的地板，比它小的差值在这一章不能被解释成物理</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-e" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE E · 对外部世界的对账（计入锚点）</div><h2>单位定义与另一台引擎</h2></div><p>前面几张表都是"自己跟自己算"的自洽；这一张只收<b>参照物在站外</b>的两笔。判据设计的原则是：能量级的自证（同一段代码跑两遍、erf 与 1−erf 相加）不算锚点，只有当另一端不是本站的代码时才算。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>对什么账</th><th>实算</th><th>参照（站外）</th><th>状态 · 怎么复现 · 修了什么</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">站内七枚单位换算常量（第 40 章）</th><td>定义值类三枚——<code>bar→atm</code>、<code>kcal→kJ</code>、<code>eV→kJ/mol</code>——相对偏差 <b>0.00e+0</b>（容许 4×10⁻¹⁶，即只容浮点舍入）；测量值类四枚（bohr、时间、Hartree、原子压）与站内所选公布值一致，两处隐含的 <code>E_h</code> 现在差 <b>0.00e+0</b>（自洽宽容 1×10⁻¹²）</td><td>2019 SI 之后 <code>1 atm = 101325 Pa</code>、<code>1 cal<sub>th</sub> = 4.184 J</code>、<code>e = 1.602176634×10⁻¹⁹ C</code>、<code>N_A = 6.02214076×10²³ mol⁻¹</code> 全是<b>定义值</b> ⇒ 由它们推出的换算是精确数，不是测量数：抄到第几位就该对到第几位。公布测量值（E_h／a₀／t_au）的不确定度本页<b>不复述</b>——没当场核到出处就不写数字</td><td>✓ 全绿。重跑：<code>node _mdext.js</code>（四条自检：定义值挪 1e-6 与 1e-13 都要报红、两处 E_h 差 1e-9 要报红、结论与判据一致）。<b>本行是修完之后登记的了</b>：修前 <code>eV→kJ/mol</code> 写成 96.48533212（把定义值截断到 11 位，白送 3.4×10⁻¹¹），压力换算里又藏着另一个版本的 E_h（比 Hartree 那枚用的低 1.66×10⁻⁸）⇒ 常量块改成<b>单一来源</b>：E_h／a₀／t_au／N_A／e 各定义一次，其余全部由它们算出。工具的第二遍顺带把<b>站内所有写死的单位数字</b>（92 处，273 个文件，含讲义正文与 harness 的期望值）按"写几位就得对几位"过了一遍，抓到 5 处并全部改正：第 40 章讲义那行 <code>1 fs = ? a.u.</code> 印到了第 8 位小数却是错的（真值 41.3413733351821 ⇒ 该写 41.34137334），同一个错值还被导读与 ch40 测试的期望值复用；QM 的 1 Ha→eV 写成 5 位小数、但是<b>截断</b>而非舍入（真值 27.211386245988 ⇒ 5 位应是 27.21139）。按本站约定，这里不复述旧错值本身——写出来就会被本表自己的判据当成当前值抓到</td></tr>
+          <tr><th scope="row">本站引擎 vs OpenMM 8.6.1（第 44 章结课对照）</th><td>同一批冻结坐标上的力层最大相对偏差 <b>1.66×10⁻¹²</b>（出现在 <code>sf.virial@0</code>）；九项账目各字段相对偏差 pot 3e-10、sumF2 3e-8、virial 2e-10、pressure 3e-13、maxForce 4e-11、total0 4e-10；三条统计腿的 |z| = 0.30／1.03／2.49（判据 ≤3）；NVE 能量漂移本引擎 <b>9.83×10⁻³</b> 对 OpenMM 半步长 <b>1.31×10⁻²</b></td><td>OpenMM 8.6.1.dev-b399af4 自己的输出，逐字段留档在 <code>MD/ch44_openmm_reference.json</code>（连同协议、三帧冻结坐标与四条已知极限）——<b>另一端不是本站的代码</b>，所以这一笔不是自证</td><td>✓ 判据 1×10⁻⁹ 通过。重跑：<code>node _mdtests.js 44</code>。同一条判据还带一个下限 <code>&gt;1×10⁻¹⁶</code>：那是防"两台引擎其实调了同一份力函数"的哨兵——若哪天偏差掉到舍入级，说明对照塌了而不是变准了。OpenMM 整格点读的 6.97×10⁻¹ 也如实留档（那是它自己的已知极限，不是本站的）</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-f" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE F · 承重判据（计入锚点）</div><h2>每章讲义里那句带数值的结论，harness 是怎么判的</h2></div><p>这一表把<b>讲义正文用来下结论的判据行</b>逐条登记成锚点：每行的判据与实测都是从该章 harness 的标准输出里<b>逐字取回</b>的，本页不转述、不改写、不四舍五入——重跑 <code>node _mdtests.js 章号</code> 后再跑 <code>node _mdledger.js --write</code>，数字就跟着刷新。<b>登记口径有两条，但打印口径只有一条</b>：2026-10-10 起全 55 章的判定行都由装载层 <code>MD/_nodekit.js</code> 的<code>chk</code>／<code>chkNear</code>／<code>chkNum</code> 印（闸门 <code>_mdharness.js</code> 的规则⓪静态查源码，没走装载层的连跑都不跑它），所以两条登记规则收的是同一种行形状。<br>· <b>自动登记（凡闭合比较行一律入表）</b>：凡是 <code>实测｜公认或参照｜绝对差｜判据</code> 四段齐全的行就登记，不需要人挑，也就没有挑与不挑的口味问题。两个词的分工是<b>出处</b>：<b>公认</b> = 解析式、定义常量、恒等式的理想值（第三方查得到），<b>参照</b> = 本站自己的参考记录、另一条代码路径、另一档参数——<b>自动登记那 438 行每行第三列都写明是哪一种</b>，自家的数不许冒充文献的数；按 <code>CLAIMS</code> 挑进来的行里另有 <b>45</b> 条（第 31、32、38、39、40、41、42、44、45、46、47、48、49、50、53、54 章）harness 自己就没打这两个词（"最大偏差判据 1e-15"那种形状），它们的出处只能回第二列那句原文里读，本页不替它补一个词。共享随机源已在装载层钉成固定种子（默认种子 = 章号 × 1000 + 7，写进每行判据串），因为引擎里有 9 处 <code>Math.random()</code>（晶格初值抖动、恒温器噪声），不钉住的话同一份代码连跑四次能两次红，账本就不叫可复算。<br>· <b>按定位片段挑（承担讲义结论的那几条）</b>：这些行是课文正文里下结论用的原句，由 <code>_mdledger.js</code> 里的 <code>CLAIMS</code> 定位片段决定哪几条进表。三条硬约束做不到就拒绝写盘：片段在该章输出里必须<b>恰好命中一行</b>（命中 0 行说明判据改了名或被删了；命中多行说明定位太宽——ch43 那种"先打 <code>ok</code> 进度行、再打判定行"的写法一开始每段都命中两行，所以计数范围先压到<b>带判定词的行</b>）、命中的那行必须<b>带判定词</b>（散文不算判据）、整行必须<b>出现数字</b>（纯定性的行不配叫数值锚点——第一跑就有三条讲"分辨率 = 截断半径"与"口径"的行被这条砍掉）。两种来源<b>按整行文本去重</b>，同一行不会被算两次。<br>本轮合计 <b>55 章 / 516 行</b>（第 0、1、2、3、4、5、6、7、8、9、10、11、12、13、14、15、16、17、18、19、20、21、22、23、24、25、26、27、28、29、30、31、32、33、34、35、36、37、38、39、40、41、42、43、44、45、46、47、48、49、50、51、52、53、54 章）。下面每一章是一个可折叠的组，收起时只占一行——<b>页高由章数决定，不由行数决定</b>，跳转与通读都因此可用。第 37 章的 harness 过去只打印布尔值、一行判定都不写，2026-10-06 补上 7 条判定行、2026-10-10 又把它那份手写的打印副本接到共享打印器上，所以它按闭合比较自动登记；它那些　对 0 偏差的长跑读数仍同时留在 STAGE C。第 39 章 2026-10-10 独占跑到 1018 s 完成了（此前"1500 s 没跑完"那格是并发污染的记录），它 12 条判定全是<b>定性比较</b>（没有一条「实测 vs 期望」的闭合界），所以进表的是它承担讲义结论的那几条原句；"这章还没有一条数值界"这件事写在工单 #14 里等定夺，不在这里含糊过去。红行照常登记、不遮掩：整轮跑批状态看 STAGE B，本页只保证"这一行是 harness 自己这么说的"。</p></div>
+      <div class="software-matrix-wrap harness-claims">
+      <details class="claim-group" id="claim-f-c0">
+        <summary><b>第 0 章</b><span class="claim-count">5 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 0 章 · 约化单位 ε=1：引擎 ljRaw(2^(1/6)σ) 的势能 = −1（§3「把特征质量、长度和能量都设为 1」「能量用 ε 表示」）</th><td>实测 -1 公认 -1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 ljRaw(1.122462).potential=-1 同点径向力=-2.37e-15（极小点应过零）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 约化单位 σ=1：引擎 ljRaw(σ) 的势能 = 0（§3「长度用 σ 表示」，σ=1 ⇒ r=1 是 LJ 的过零点）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-14 ljRaw(1).potential=0.000e+0 ljRaw(2^(1/6)σ).potential=-1</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 温度读数 = 总动能 / 粒子数（§2「温度 T | 由粒子平均动能定义的统计量」＋§3 k_B=1、m=1；粒子数取 measure() 自己的 density×area）</th><td>实测 0.7 公认 0.7 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 temperature=0.7 kinetic/(density×area)=0.7 K=11.2 N=16 area=256 density=0.0625</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 初始温度读数 = 页面温度滑块默认档（§3「k_B = 1」把"目标温度"直接当成平均动能；0.70 是约化温度）</th><td>实测 0.7 公认 0.7 绝对差 1.11e-16（相对 1.59e-16） 判据 1.000e-12 temperature=0.7 页面默认档 temperature=0.7 差=1.11e-16 页面默认档 {"chapterEyebrow":"","chapterTitle":"","chapterIntro":"","chapterNav":"","lessonBody":"","demoTitle":"","runBtn":"","stepBtn":"","resetBtn":"","status":"","simCanvas":"","dtValue":"","dt":0.005,"temperatureValue":"","temperature":0.7,"cutoffControl":"","cutoffValue":"","cutoff":2.5,"metrics":"","stepMetric":"","energyMetric":"","tempMetric":"","speedMetric":"","chartCanvas":"","labCaption":""}</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · Δt 乘 4 后单步位移的比值恰好等于 4（§6「执行相同步数时，覆盖的物理时间增大4倍」；只改 Δt，同一状态）</th><td>实测 4 公认 4 绝对差 3.15e-13（相对 7.88e-14） 判据 1.000e-9 Δt 0.005→0.02 小步位移=0.001777648 大步位移=0.00711059 比值=4 Δt 读数已回到 0.005</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 0</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c1">
+        <summary><b>第 1 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 1 章 · 跑完 201 步后动能 K 回到初值（相对判据 1e-14）</th><td>实测 1.94 公认 1.94 绝对差 0.00e+0（相对 0.00e+0） 判据 1.940e-14 K₀=1.94 K_end=1.94</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 总能量 E=K+U 守恒（U≡0 时就是 K）</th><td>实测 1.94 公认 1.94 绝对差 0.00e+0（相对 0.00e+0） 判据 1.940e-14 E₀=1.94 E_end=1.94</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 动量读数 = 由位置增量算出的 |v|（m=1 ⇒ p=|v|）</th><td>实测 1.969772 公认 1.969772 绝对差 2.66e-14（相对 1.35e-14） 判据 1.970e-12 momentum=1.969772 位移法 |v|=1.969772</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 动能读数 = ½|v|²（自测那条 K=½m|v|²）</th><td>实测 1.94 公认 1.94 绝对差 5.24e-14（相对 2.70e-14） 判据 1.940e-12 K=1.94 ½|v|²=1.94</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 位置是解析直线运动 x=x₀+vₓt（绝对差 ≤ 1e-9）</th><td>实测 9.809 公认 9.809 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 x=9.809 解析=9.809 t=1.005</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 位置是解析直线运动 y=y₀+v_y t（绝对差 ≤ 1e-9）</th><td>实测 8.804 公认 8.804 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 y=8.804 解析=8.804 t=1.005</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 1</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c2">
+        <summary><b>第 2 章</b><span class="claim-count">2 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 2 章 · 用两档 (r,|F|) 读数反解的力常数 = 讲义写的 k = 0.40</th><td>实测 0.4 公认 0.4 绝对差 2.28e-15（相对 5.69e-15） 判据 1.000e-12 k(拟合)=0.4 两档 r=4.999841,4.970371 |F|=0.7199364,0.7081485（都还在 r&gt;r₀ 那支上：r₀(拟合)=3.2）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · 反解出的平衡距离 = 讲义写的 r₀ = 3.2（"r = r₀ 时力为 0" 的那个点）</th><td>实测 3.2 公认 3.2 绝对差 9.77e-15（相对 3.05e-15） 判据 1.000e-12 r₀(拟合)=3.2 F 读数最小的那一步 r=3.198565 |F|min=0.0005741848</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 2</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c3">
+        <summary><b>第 3 章</b><span class="claim-count">1 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 3 章 · 「最低点：r_m = 2^(1/6)σ ≈ 1.122σ」用引擎自己的两个位置读数闭合：r_m/r_σ = 2^(1/6)</th><td>实测 1.122462 公认 1.122462 绝对差 1.39e-9（相对 1.24e-9） 判据 1.000e-8 r_σ=1(U=0 的那一档) r_m=1.122462 比值=1.122462 2^(1/6)=1.122462 容差理由：势阱底二阶平坦，双精度比较 U 定位极小点只能到 √εmach≈1e-8</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 3</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c4">
+        <summary><b>第 4 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 4 章 · 「r(t+Δt)=r(t)+v(t)Δt+½a(t)Δt²」的单步位置增量 = ½|F₀|Δt²（m=1，绝对差 ≤ 1e-15：只剩浮点舍入）</th><td>实测 2.090e-5 公认 2.090e-5 绝对差 7.53e-17（相对 3.60e-12） 判据 1.000e-15 Δx=2.090e-5 ½|F₀|Δt²=2.090e-5 Δt=0.005 |F|₀=1.671997</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 「v* = v_n + ½a_nΔt；v_{n+1} = v* + ½a_{n+1}Δt」⇒ |v₁| = ½(|F₀|+|F₁|)Δt，用的必须是新位置上的力</th><td>实测 0.008360587 公认 0.008360587 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 |v₁|=0.008360587 ½(|F₀|+|F₁|)Δt=0.008360587 若后半步仍用旧力会给出 0.008359984（差 6.028e-7）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 两条读数闭合：K = Σ½m|v|² = |v|²（两粒子、m=1）</th><td>实测 6.990e-5 公认 6.990e-5 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-14 K=6.990e-5 |v|²=6.990e-5 pairs=1</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 4</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c5">
+        <summary><b>第 5 章</b><span class="claim-count">1 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 5 章 · 「累计位移不取模 / 显示坐标取模」：由显示坐标反解的速度 = 滑块的"初始速度"（相对 1e-12）</th><td>实测 1.2 公认 1.2 绝对差 4.55e-14（相对 3.79e-14） 判据 1.200e-12 (x₁₀₀−x₀)/(100Δt)=1.2 滑块读数=1.2 每步位移=0.006</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 5</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c6">
+        <summary><b>第 6 章</b><span class="claim-count">2 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 6 章 · 「E=K+U」：80 档里 total 与 kinetic+potential 的最大互差（绝对界 1e-12，只剩加法舍入）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 max|E−(K+U)|=0.000e+0 K=11.21269 U=-0.03614591 E=11.17655</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 「T=2K/(d_f·N·k_B)」在 k_B=1、d_f=2 时就是 T=K/N；N 由 density×area 反解（两条独立读数）</th><td>实测 0.7007932 公认 0.7007932 绝对差 0.00e+0（相对 0.00e+0） 判据 7.008e-13 T=0.7007932 K/N=0.7007932 N=16 density=0.0625 area=256 全程 max|T−K/N|=0.000e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 6</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c7">
+        <summary><b>第 7 章</b><span class="claim-count">1 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 7 章 · 「δE(t)=[E(t)−E(0)]/|E(0)|」：我自己按 E 读数算的相对误差 = 页面"相对误差"读数框（读数框 toExponential(2) 只留 3 位有效数字，容差按末位四舍五入的最大相对误差 5e-3 给）</th><td>实测 0.0009293471 公认 0.000929 绝对差 3.47e-7（相对 3.74e-4） 判据 4.645e-6 我算=0.0009293471 读数框=0.000929（原文「9.29e-4」） E₀=11.16867 E=11.17905</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 7</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c8">
+        <summary><b>第 8 章</b><span class="claim-count">1 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 8 章 · 「速度乘 α 后，动能乘 α²。因为 T∝K」⇒ K = N·T（d_f=2、k_B=1；N=density×area=16）</th><td>实测 11.2 公认 11.2 绝对差 0.00e+0（相对 0.00e+0） 判据 1.120e-11 K=11.2 N·T=11.2 全程 max|K−N·T|/K=0.000e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 8</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c9">
+        <summary><b>第 9 章</b><span class="claim-count">4 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 9 章 · 同一档下总能量回到纯动能（E=K+U 且 U≡0，逐位闭合）</th><td>实测 11.2 公认 11.2 绝对差 0.00e+0（相对 0.00e+0） 判据 1.120e-13 E=11.2 K=11.2</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 9</code></td></tr>
+          <tr><th scope="row">第 9 章 · 硬截断的势能跳变量 = 未截断 LJ 势能在 r_c 处的值（跳变不是零，是 −U(r_c)）</th><td>实测 0.0007285932 公认 0.0007285932 绝对差 1.04e-12（相对 1.43e-9） 判据 1.000e-9 U(r_c⁻)=-0.0007285932 U(r_c)=0 |ΔU|=0.0007285932</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 9</code></td></tr>
+          <tr><th scope="row">第 9 章 · 平移后的势能在截断点连续：|U_shift(r_c⁻)| 比硬截断的跳变 |ΔU| 小三个数量级以上</th><td>实测 1.041e-12 公认 0.000e+0 绝对差 1.04e-12 判据 7.286e-7 |U_shift(r_c⁻)|=1.041e-12 硬截断跳变=0.0007285932 平移后力在 r_c⁻ 处=-0.001040658</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 9</code></td></tr>
+          <tr><th scope="row">第 9 章 · 吸引尾项定律：截断点处单对势能就是 −4r_c^-6（排斥项 r^-12 只是它的小修正），故远处单对贡献很小</th><td>实测 0.0007285932 公认 0.000728726 绝对差 1.33e-7（相对 1.82e-4） 判据 2.655e-7 |U(r_c)|=-0.0007285932 4r_c^-6=0.000728726 修正上界 4r_c^-12=1.328e-7</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 9</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c10">
+        <summary><b>第 10 章</b><span class="claim-count">1 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 10 章 · 总能量读数自洽：E = K + U（候选表只改算法不改物理，能量与第 9 章的硬截断同一条式子）</th><td>实测 11.16849 公认 11.16849 绝对差 0.00e+0（相对 0.00e+0） 判据 1.117e-11 E=11.16849 K=11.2 U=-0.03150791</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 10</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c11">
+        <summary><b>第 11 章</b><span class="claim-count">1 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 11 章 · 单步 MSD = 弹道值 (2K₀/N)Δt²（½aΔt² 的余项由引擎自己的 forceMax 给出上界，不是随手放的容差）</th><td>实测 3.500e-5 公认 3.500e-5 绝对差 4.28e-12（相对 1.22e-7） 判据 1.004e-10 K₀=11.2 |F|max=0.0006788551 实测残差=-4.285e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 11</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c12">
+        <summary><b>第 12 章</b><span class="claim-count">5 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 12 章 · 页面上那颗「平衡键长 r₀」读数 = 引擎自己的 r−|r−r₀|（bondDiagnostics 与 updateReadouts 两条独立路径）</th><td>实测 3 公认 3 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 页面读数=3 引擎 distance=3 引擎 bondError=0.000e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 12</code></td></tr>
+          <tr><th scope="row">第 12 章 · runStabilityTrial(Δt,"euler") 逐位等于闭式 (1+2kΔt²)^180−1（E=¼u²+½k s² 的平方关系 ⇒ 显式 Euler 每步严格乘 1+2kΔt²）</th><td>实测 0.0227536 公认 0.0227536 绝对差 1.18e-14（相对 5.18e-13） 判据 2.275e-11 k=2.5（cutoffInput 现读） Δt=0.005 180 步 实测 δE=0.0227536</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 12</code></td></tr>
+          <tr><th scope="row">第 12 章 · Δt*(k=2.5)：二分出来的 Verlet 发散阈值 = 闭式 2/ω = √(2/k)（ω=√(k/μ)、μ=½；容差 1e-3 相对</th><td>—判据固定在 δE&gt;1000、二分收敛到 80 次，阈值本身由 180 步的有限试验长度定住） — 实测 0.8943173 公认 0.8944272 绝对差 1.10e-4（相对 1.23e-4） 判据 0.0008944272 实测 Δt*=0.8943173 闭式=0.8944272 相对差 1.229e-4</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 12</code></td></tr>
+          <tr><th scope="row">第 12 章 · Δt*(k=6)（本章引擎里那条键自己的 k）：同一个闭式 √(2/k) 仍然对上</th><td>实测 0.577333 公认 0.5773503 绝对差 1.72e-5（相对 2.99e-5） 判据 0.0005773503 实测 Δt*=0.577333 闭式=0.5773503 k=6 相对差 2.988e-5</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 12</code></td></tr>
+          <tr><th scope="row">第 12 章 · k 越大允许的时间步越小：Δt*(6)/Δt*(2.5) 实测 = √(2.5/6)（讲义「k 越大，ω 越高，最短振动时间尺度越小，积分必须更细」）</th><td>实测 0.6455573 公认 0.6454972 绝对差 6.01e-5（相对 9.30e-5） 判据 0.0006454972 实测比=0.6455573 闭式比=0.6454972 Δt*(6)=0.577333 Δt*(2.5)=0.8943173</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 12</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c13">
+        <summary><b>第 13 章</b><span class="claim-count">5 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 13 章 · 讲义参数表 r₀=2.40：t=0 时 0–1 这条键的长度就是 r₀（键列表 [[0,1],[1,2]] 装配出来的几何）</th><td>实测 2.4 公认 2.4 绝对差 4.44e-16（相对 1.85e-16） 判据 1.000e-12 bondLength=2.4 表值 r₀=2.4 Δt=0.005</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 13</code></td></tr>
+          <tr><th scope="row">第 13 章 · 讲义「θ 和 θ₀ 在代码内部使用弧度；界面用度数显示」：measure().angle = θ₀(弧度) + angleDeviation</th><td>实测 1.832596 公认 1.832596 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 θ=1.832596 θ₀=2.094395 偏差=-0.2617994（弧度）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 13</code></td></tr>
+          <tr><th scope="row">第 13 章 · 讲义「θ=acos((a·b)/(|a||b|))」</th><td>—由 a、b 两个向量按余弦定理重算的 θ 与引擎报的 θ 逐位一致 — 实测 1.832611 公认 1.832611 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 acos(重算)=1.832611 引擎 theta=1.832611</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 13</code></td></tr>
+          <tr><th scope="row">第 13 章 · 同一个 θ 也等于力里用的那个：几何函数与 measure().angle 是同一个量（不是各算一遍）</th><td>实测 1.832611 公认 1.832611 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 theta=1.832611 measure().angle=1.832611</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 13</code></td></tr>
+          <tr><th scope="row">第 13 章 · 两条键的当前长度就是 |a| 与 |b|（角条目 (i,j,k) 里 j 是中心原子）</th><td>实测 2.399992 公认 2.399992 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 |a|=2.399992 |b|=2.399992 bondLength=2.399992</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 13</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c14">
+        <summary><b>第 14 章</b><span class="claim-count">2 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 14 章 · 页面「初始二面角」滑块停在 80°，引擎报的 φ 换算成度数就是这个值（界面用度数、内部用弧度）</th><td>实测 80 公认 80 绝对差 1.42e-14（相对 1.78e-16） 判据 1.000e-10 φ=80° 滑块=80°</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 14</code></td></tr>
+          <tr><th scope="row">第 14 章 · V 从 2 调到 5：eclipsed 处的势能跟着变成新的 V（势垒高度就是这个最大值）</th><td>实测 5 公认 5 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 U(0°; V=5)=5 U(80°; V=5)=1.25 冷档 U(80°)=0.5</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 14</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c15">
+        <summary><b>第 15 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 15 章 · 讲义「U_C(r)=k_e q_i q_j/r」且 k_e=1：测得的库仑势逐位等于 (+q)(−q)/r</th><td>实测 -0.3333333 公认 -0.3333333 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 U_C=-0.3333333 q_iq_j/r=-0.3333333（q_iq_j=-1）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 15</code></td></tr>
+          <tr><th scope="row">第 15 章 · 讲义「|F_C|=k_e|q_iq_j|/r²」＋Combined 的合力：力读数 = |LJ 径向力 + q_iq_j/r²|（t=0 两球共线）</th><td>实测 0.1220549 公认 0.1220549 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 |F|=0.1220549 预测=0.1220549（LJ 径向力=-0.01094383，库仑=-0.1111111）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 15</code></td></tr>
+          <tr><th scope="row">第 15 章 · r 翻倍时 |U_C| 恰好减半（1/r 律，闭式对表 1e-12）</th><td>实测 0.1666667 公认 0.1666667 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 |U_C|：r=3 时 0.3333333 r=6 时 0.1666667</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 15</code></td></tr>
+          <tr><th scope="row">第 15 章 · 同一档距离比之下，LJ 的吸引尾项按 r^−6 掉：r 翻倍 ⇒ 恰好 1/64（把 r^−12 排斥项用引擎自己的式子剥掉后再比，所以是闭式而不是量级）</th><td>实测 0.015625 公认 0.015625 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 尾项之比=0.015625 2^−6=0.015625 （没剥 r^−12 的 |U_LJ| 之比=0.01564613）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 15</code></td></tr>
+          <tr><th scope="row">第 15 章 · 力的 1/r² 律也对表：r 翻倍时合力读数等于 |LJ 径向力 + q_iq_j/(2r)²|（1e-12）</th><td>实测 0.02786351 公认 0.02786351 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 |F|(3)=0.1220549 |F|(6)=0.02786351</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 15</code></td></tr>
+          <tr><th scope="row">第 15 章 · 复位后就是页面默认档：初始距离 3、U_C=−q²/r₀</th><td>实测 3 公认 3 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 distance=3 U_C=-0.3333333 K=0.000e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 15</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c16">
+        <summary><b>第 16 章</b><span class="claim-count">2 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 16 章 · 讲义「本课程使用约化单位 m=1、k_B=1」：温度读数 = 动能 ÷ 粒子数（二维每粒子 2 个自由度 ⇒ K=N·T）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 T=1 K/N=1 N=16（density×area）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 16</code></td></tr>
+          <tr><th scope="row">第 16 章 · 「T_target 决定噪声强度」的起点：createSystem 按「目标温度」档标定初速，第一帧温度就是这一档</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 T(t=0)=1 目标档=1</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 16</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c17">
+        <summary><b>第 17 章</b><span class="claim-count">4 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 17 章 · 只改变控温算法、初态协议不变：两种模式的 T₀∕T* 之比逐位相同（N 与面积 A 也已核对）</th><td>实测 0.35 公认 0.35 绝对差 1.11e-16（相对 3.17e-16） 判据 1.000e-12 N=16/16 A=256/256 T₀∕T*=0.35/0.35</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 17</code></td></tr>
+          <tr><th scope="row">第 17 章 · 把目标温度改成 0.50，长期平均温度跟随新目标（判据 3×批量均值标准误，SE∝1∕√n）</th><td>实测 0.5021738 公认 0.5 绝对差 2.17e-3（相对 4.35e-3） 判据 0.02381908 ⟨T⟩=0.5021738 n=4500 步／30 批 SE=0.007939695 相对偏差=0.004347691</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 17</code></td></tr>
+          <tr><th scope="row">第 17 章 · 把目标温度改成 1.00，长期平均温度跟随新目标（判据 3×批量均值标准误，SE∝1∕√n）</th><td>实测 1.004651 公认 1 绝对差 4.65e-3（相对 4.65e-3） 判据 0.01868999 ⟨T⟩=1.004651 n=4500 步／30 批 SE=0.006229998 相对偏差=0.004650795</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 17</code></td></tr>
+          <tr><th scope="row">第 17 章 · 把目标温度改成 2.50，长期平均温度跟随新目标（判据 3×批量均值标准误，SE∝1∕√n）</th><td>实测 2.50376 公认 2.5 绝对差 3.76e-3（相对 1.50e-3） 判据 0.01841461 ⟨T⟩=2.50376 n=4500 步／30 批 SE=0.006138204 相对偏差=0.001504045</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 17</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c18">
+        <summary><b>第 18 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 18 章 · 本教学引擎二维、m=1、k_B=1 ⇒ K=N·T（kinetic 与 temperature、density·A 两条读数闭合）</th><td>实测 15.06217 公认 15.06217 绝对差 0.00e+0（相对 0.00e+0） 判据 1.506e-11 K=15.06217 T=0.9413858 N=ρ·A=16 A=256</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 18</code></td></tr>
+          <tr><th scope="row">第 18 章 · 重置后的初态温度必须正好等于目标温度 T*=1（prepare 里的 removeDriftAndScale 在起作用）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 T₀=1 T*=1 K₀=16 N=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 18</code></td></tr>
+          <tr><th scope="row">第 18 章 · 重置后的初态温度必须正好等于目标温度 T*=2.5（prepare 里的 removeDriftAndScale 在起作用）</th><td>实测 2.5 公认 2.5 绝对差 0.00e+0（相对 0.00e+0） 判据 2.500e-12 T₀=2.5 T*=2.5 K₀=40 N=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 18</code></td></tr>
+          <tr><th scope="row">第 18 章 · σ(v_x)=√T 的两本账闭合：同一批窗口里 σ̂(v_x)²∕T 必须是 1（T 取引擎同一帧的读数，3×批量均值标准误）</th><td>实测 0.9123505 公认 1 绝对差 8.76e-2（相对 8.76e-2） 判据 0.128393 ⟨σ̂²∕T⟩=0.9123505 SE=0.04279766 z=2.047997 σ̄=0.9695202 T̄=1.05204 25 批 × 1200 步（批间隔 4.8∕γ）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 18</code></td></tr>
+          <tr><th scope="row">第 18 章 · 目标温度越高、分布越宽：σ(v_x) 之比 = √(实测温度之比)（3×合成标准误）</th><td>实测 1.588761 公认 1.497846 绝对差 9.09e-2（相对 6.07e-2） 判据 0.2219997 σ(T*=2.5)=1.540335 σ(T*=1)=0.9695202 实测比=1.588761 √(T̄₂∕T̄₁)=1.497846 合成 SE=0.0739999</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 18</code></td></tr>
+          <tr><th scope="row">第 18 章 · 分箱数只改显示分辨率、不改速度样本：分箱 32 ∕ 分箱 8 的 σ(v_x) 之比必须是 1（3×合成标准误）</th><td>实测 1.010078 公认 1 绝对差 1.01e-2（相对 1.01e-2） 判据 0.1143238 σ(分箱=8)=0.9550991 σ(分箱=32)=0.9647243 比=1.010078 合成 SE=0.03810792</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 18</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c19">
+        <summary><b>第 19 章</b><span class="claim-count">11 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 19 章 · 二维 Virial 压力的拆分：pressure = idealPressure + virialPressure（讲义 P = ρT + W/(dA)）</th><td>实测 0.06044232 公认 0.06044232 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 P=0.06044232 ρT=0.06081026 W/(dA)=-0.000367941 L=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · 维数写死在公式里：virialPressure 必须等于 virial/(2·A)，即 d=2（按 d=3 就红）</th><td>实测 -0.000367941 公认 -0.000367941 绝对差 0.00e+0（相对 0.00e+0） 判据 3.679e-16 W=-0.1883858 A=256 W/(2A)=-0.000367941 引擎报的 -0.000367941</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · 盒长是系统状态：area = L²、density = N/A（两条读数闭合，N 由 density·A 反推）</th><td>实测 256 公认 256 绝对差 0.00e+0（相对 0.00e+0） 判据 2.560e-10 L=16 A=256 ρ=0.0625 N=ρ·A=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · 密度定义：density = N/A，即 ρ·A² ∕ A = ρ 与 area 自洽（ρ·A 必须是整数粒子数）</th><td>实测 16 公认 16 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 ρ·A=16 取整 N=16 pairs=32</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · 重置后理想气体项 ρT 严格等于 density·T*（ρT 是动能项，初温被做成正好等于目标温度）</th><td>实测 0.0625 公认 0.0625 绝对差 0.00e+0（相对 0.00e+0） 判据 6.250e-14 T*=1 ρ=0.0625 ρT=0.0625 实测 T=1</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · 改变目标温度，ρT 项按 T 线性改变：ρT(T*=2.5)∕ρT(T*=1) = 2.5（同一盒长、同一 L）</th><td>实测 2.5 公认 2.5 绝对差 4.44e-16（相对 1.78e-16） 判据 1.000e-9 ρT₁=0.0625 ρT₂=0.15625 T 之比=2.5 实测比=2.5</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · 重置后的账：boxLength 读数必须就是滑块上的盒长 L，并且面积 A=L²（「boxLength = L area = L²」）</th><td>实测 16 公认 16 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 滑块 L=16 引擎 boxLength=16 area=256 ρ=0.0625</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · 重置后的账：boxLength 读数必须就是滑块上的盒长 L，并且面积 A=L²（「boxLength = L area = L²」）</th><td>实测 12 公认 12 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 滑块 L=12 引擎 boxLength=12 area=144 ρ=0.1111111</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · 重置后的账：boxLength 读数必须就是滑块上的盒长 L，并且面积 A=L²（「boxLength = L area = L²」）</th><td>实测 9.5 公认 9.5 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 滑块 L=9.5 引擎 boxLength=9.5 area=90.25 ρ=0.1772853</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · 把 L 从 16 调小到 12：密度按 (L₁∕L₂)² 放大（面积 A 变小、ρ=N∕A 变大）</th><td>实测 1.777778 公认 1.777778 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 ρ(16)=0.0625 ρ(12)=0.1111111 实测比=1.777778 (L₁∕L₂)²=1.777778</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · 同一比例也作用在理想项上：ρT(12)∕ρT(16) = (16∕12)²（「密度升高后，ρT 变大」）</th><td>实测 1.777778 公认 1.777778 绝对差 8.88e-16（相对 5.00e-16） 判据 1.000e-9 ρT(16)=0.0625 ρT(12)=0.1111111</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 19</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c20">
+        <summary><b>第 20 章</b><span class="claim-count">8 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 20 章 · 讲义公式逐位成立：ln(s) = c·Δt·(P−P₀)∕d，d=2（s 是 applyBerendsenBarostat 的返回值，P 是它调用前的压力读数）</th><td>实测 0.0001091967 公认 0.0001091967 绝对差 6.99e-17（相对 6.40e-13） 判据 1.000e-12 s=1.000109 ln s=0.0001091967 cΔt(P−P₀)∕2=0.0001091967 P=0.1072992 P₀=0.08 c=2 Δt=0.004</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 20</code></td></tr>
+          <tr><th scope="row">第 20 章 · L′ = s·L：盒长必须正好被乘上这一步施加的缩放因子</th><td>实测 12.00131 公认 12.00131 绝对差 0.00e+0（相对 0.00e+0） 判据 1.200e-11 L 12→12.00131 s·L=12.00131</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 20</code></td></tr>
+          <tr><th scope="row">第 20 章 · r′ = s·r：粒子坐标与盒子同步缩放（particles[0] 的 x、y 都正好乘 s，没有只动边界）</th><td>实测 1.000109 公认 1.000109 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 x 1.556623→1.556793 比值=1.000109 s=1.000109 y 比值=1.000109</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 20</code></td></tr>
+          <tr><th scope="row">第 20 章 · 面积跟着盒长平方走：A′∕A = s²（rescaleBoxLength 返回实际施加的 s）</th><td>实测 1.21 公认 1.21 绝对差 2.22e-16（相对 1.84e-16） 判据 1.000e-9 s=1.1 A 144.0315→174.2781 比值=1.21 s²=1.21</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 20</code></td></tr>
+          <tr><th scope="row">第 20 章 · 密度跟着反平方走：ρ′∕ρ = s⁻²（「等价于突然移动边界」的那种不一致在这里必须不出现）</th><td>实测 0.8264463 公认 0.8264463 绝对差 1.11e-16（相对 1.34e-16） 判据 1.000e-9 ρ 0.1110868→0.09180731 比值=0.8264463 s⁻²=0.8264463</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 20</code></td></tr>
+          <tr><th scope="row">第 20 章 · 缩放坐标不动速度：这一步温度读数逐位不变（barostat 改几何，热浴才改速度）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 T 1→1 绝对差=0.000e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 20</code></td></tr>
+          <tr><th scope="row">第 20 章 · NVT 与 NPT 共用同一目标温度 T=1.0：NVT 轨迹的平均温度与 1.0 相符（3×批量均值标准误）</th><td>实测 0.9614747 公认 1 绝对差 3.85e-2（相对 3.85e-2） 判据 0.1238404 ⟨T⟩(NVT)=0.9614747 SE=0.04128014 z=0.9332646 30 批 × 400 步</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 20</code></td></tr>
+          <tr><th scope="row">第 20 章 · 同上一条：NPT 轨迹的平均温度也与 1.0 相符（差别只该落在盒长∕密度上）</th><td>实测 0.9911303 公认 1 绝对差 8.87e-3（相对 8.87e-3） 判据 0.1571626 ⟨T⟩(NPT)=0.9911303 SE=0.05238754 z=0.1693085 盒长已从前面的 12 走到 14.6236</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 20</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c21">
+        <summary><b>第 21 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 21 章 · 「r 很小 → U_LJ ∝ r^−12 → |F| 巨大」：forceMax 必须等于两体 LJ 力 24(2∕r¹³−1∕r⁷)，r=√(d²+0.03²)</th><td>实测 1820.783 公认 1820.754 绝对差 2.90e-2（相对 1.59e-5） 判据 1.820754 d=0.75 r=0.7505998 forceMax=1820.783 ljRaw(r).radialForce=1820.754 相对差=1.594e-5（其余 14 颗粒子的贡献）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 21</code></td></tr>
+          <tr><th scope="row">第 21 章 · 同一批读数的势能账：potential 必须等于 4(r⁻¹²−r⁻⁶) 量级（坏接触主导总势能，其余 14 颗粒子给的是百分之几的背景）</th><td>实测 102.6056 公认 102.7046 绝对差 9.90e-2（相对 9.64e-4） 判据 1.027046 U=102.6056 ljRaw(r).potential=102.7046 相对差=0.0009638581（判据取 1e-2 相对值） pairs=34</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 21</code></td></tr>
+          <tr><th scope="row">第 21 章 · 坏接触距离从 0.75 调到 0.55：F_max 的放大倍数必须等于 LJ 力的解析比值</th><td>实测 60.50267 公认 60.50363 绝对差 9.52e-4（相对 1.57e-5） 判据 0.06050363 Fmax 1820.783→110162.2 实测放大=60.50267 解析(r=0.5508176∕0.7505998)=60.50363</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 21</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c22">
+        <summary><b>第 22 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 22 章 · 约束方程 C(r)=|r|²−r₀²=0 的相对残差（用引擎自己的 bondLength 重算）落在浮点精度上（讲义 §2 那条 C(r) 定义）</th><td>实测 1.974e-16 公认 0.000e+0 绝对差 1.97e-16 判据 1.000e-13 实测 C/r₀²=1.974e-16 r=2.99999999999999956 判据 1e-13（double 求 |r|²−9 的最坏舍入 ~4e-16×3，留 2 个数量级余量）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 22</code></td></tr>
+          <tr><th scope="row">第 22 章 · 约束模式下末步键长 = 讲义写的 r₀=3.00</th><td>实测 3 公认 3 绝对差 4.44e-16（相对 1.48e-16） 判据 1.000e-12 实测 r=3 页面「键长 r」读数=3.0000 |r−r₀|=1.33e-15</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 22</code></td></tr>
+          <tr><th scope="row">第 22 章 · 无约束档重置后的键势能 = ½k(r−r₀)²（k=900 从页面"硬键力常数 k"滑块现读，r 从 measure().distance 现读）</th><td>实测 55.125 公认 55.125 绝对差 7.11e-15（相对 1.29e-16） 判据 1.000e-9 U=55.125 r=3.35 r₀=3 k=900 总能量读数=56.2599</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 22</code></td></tr>
+          <tr><th scope="row">第 22 章 · 一次 SHAKE 迭代返回的误差 = 修正前测到的 |r−r₀|（error = r−r₀，讲义 §3 第一行）</th><td>实测 0.1877279 公认 0.1877279 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 修正前 r=2.81227212635804058 返回=0.18772787364195942 迭代次数滑块=1</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 22</code></td></tr>
+          <tr><th scope="row">第 22 章 · 两个等质量原子沿键方向各移动一半：原子 A 的位移 = ½·error（讲义 §3 的 r_i′=r_i+½error·e）</th><td>实测 0.09386394 公认 0.09386394 绝对差 1.67e-16（相对 1.77e-15） 判据 1.000e-14 实测位移=0.09386393682097954 ½error=0.09386393682097971 绝对差=1.67e-16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 22</code></td></tr>
+          <tr><th scope="row">第 22 章 · RATTLE 返回值 = 修正前 bondDiagnostics() 报的 |v_radial|（v_radial=(v_j−v_i)·e，讲义 §4）</th><td>实测 7.887873 公认 7.887873 绝对差 8.88e-16（相对 1.13e-16） 判据 1.000e-15 修正前 v_radial=7.88787281384431171 返回=7.88787281384431083 r=3.253474</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 22</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c23">
+        <summary><b>第 23 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 23 章 · 重置后的总能量读数 = ¼u² + ½k(r−r₀)²（讲义 §2 那条 E=K+U）</th><td>实测 4.96 公认 4.96 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 K=0.16 U=4.8 r=3.2 u=0.8 k=240 实测总能量=4.96</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 23</code></td></tr>
+          <tr><th scope="row">第 23 章 · Euler 的每步能量倍增因子 = 闭式 1+2kΔt²（把 s←s+uΔt、u←u−2k sΔt 代回 E=½ks²+¼u²，交叉项相消；这是"平方势能 + 二次动能"的直接后果）</th><td>实测 1.192 公认 1.192 绝对差 7.99e-15（相对 6.71e-15） 判据 1.192e-9 k=240 Δt=0.02 20 个相邻步里偏差最大的那个因子=1.192000000000008 最坏相对偏差=6.706e-15</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 23</code></td></tr>
+          <tr><th scope="row">第 23 章 · 页面 |δE| 读数 = |E_end−E₀|/max(|E₀|,ε)（讲义 §4 的 δE 定义；updateReadouts 与 measure() 两条独立读数）</th><td>实测 0.0215 公认 0.02150502 绝对差 5.02e-6（相对 2.33e-4） 判据 0.0001290301 页面只印 3 位有效数字（toExponential(2)）故容差 6e-3 相对 读数=2.15e-2 重算=2.15050e-2 E_end=4.853335</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 23</code></td></tr>
+          <tr><th scope="row">第 23 章 · 地图上第一个发散的网格 Δt 与闭式 2/ω=√(2/k) 相差不到一个网格（讲义 §1「ω_max 越大 → 稳定 Δt 越小」）</th><td>实测 0.09 公认 0.09128709 绝对差 1.29e-3（相对 1.41e-2） 判据 0.002 实测第一个 δE&gt;1 的网格点=0.09 闭式=0.09128709 网格=0.002 k=240</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 23</code></td></tr>
+          <tr><th scope="row">第 23 章 · 二分逼出的 Verlet 发散阈值 Δt*(k=240) = 闭式 √(2/k)（容差 1e-3 相对：判据固定在 δE&gt;1e3、试验长度 180 步，阈值本身有限长）</th><td>实测 0.09128581 公认 0.09128709 绝对差 1.28e-6（相对 1.41e-5） 判据 9.129e-5 实测=0.09128581 闭式=0.09128709 k=240</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 23</code></td></tr>
+          <tr><th scope="row">第 23 章 · k 增大到 4 倍 ⇒ 稳定区边界缩小到一半（讲义 §5「增大硬键力常数 k，观察稳定区域向更小 Δt 移动」）：Δt*(4k)/Δt*(k) = √(k/4k) = 0.5</th><td>实测 0.5000063 公认 0.5 绝对差 6.34e-6（相对 1.27e-5） 判据 0.0005 k=240→960 Δt* 0.09128581→0.04564348 实测比=0.5000063 闭式比=0.5</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 23</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c24">
+        <summary><b>第 24 章</b><span class="claim-count">10 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 24 章 · 页面 U 读数 = 4(r⁻¹²−r⁻⁶)（r 从 measure().distance 现读=2.3，第 24 章是 hard 档）</th><td>实测 -0.02683795 公认 -0.02683795 绝对差 1.04e-17（相对 3.88e-16） 判据 1.000e-12 实测 U=-0.02683794823061804 闭式=-0.02683794823061805 cutoffMode=hard</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 24</code></td></tr>
+          <tr><th scope="row">第 24 章 · 页面 |F| 读数 = |24(2r⁻¹³−r⁻⁷)|（力单独检查，讲义 §2）</th><td>实测 0.06953588 公认 0.06953588 绝对差 2.78e-17（相对 3.99e-16） 判据 1.000e-12 实测 |F|=0.06953588273938401 闭式=0.06953588273938403 radialForce=-0.06953588273938401</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 24</code></td></tr>
+          <tr><th scope="row">第 24 章 · ljRaw 的 radialForce = −dU/dr（势能对距离的中心差商，h=1e-4，r∈[1.25,2.45] 共 2401 点的最坏绝对偏差；容差 1e-6：差商截断误差 ~U⁗(r)h²/6 在 r 小端放大，实测最坏 2.12e-7）</th><td>实测 -2.394337 公认 -2.394337 绝对差 2.12e-7（相对 8.84e-8） 判据 1.000e-6 最坏点 r=1.25 引擎径向力=-2.394336893338 差商=-2.394336681701</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 24</code></td></tr>
+          <tr><th scope="row">第 24 章 · Hard cutoff 在 r_c 处的势能跳变 = |U(r_c)|（截断把这一段的值整个丢掉；取样点取 r_c−1e-9，与 r_c 相差 ~ε|F|，故容差 1e-9）</th><td>实测 0.01631689 公认 0.01631689 绝对差 3.90e-11（相对 2.39e-9） 判据 1.000e-9 实测跳变=1.631689e-2 |U(r_c)|=0.016316891136 r_c=2.5</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 24</code></td></tr>
+          <tr><th scope="row">第 24 章 · Hard cutoff 在 r_c 处的力跳变 = |F(r_c)|（U 与 F 一起跳，讲义 §2 表第一行）</th><td>实测 0.03899948 公认 0.03899948 绝对差 1.08e-10（相对 2.78e-9） 判据 1.000e-8 实测跳变=3.899948e-2 |F(r_c)|=0.038999477453</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 24</code></td></tr>
+          <tr><th scope="row">第 24 章 · U_shift(r) = U(r) − U(r_c) 逐位成立（讲义 §3 第一条式子）</th><td>实测 -0.01052106 公认 -0.01052106 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 r=2.3 U_shift=-0.01052105709461811 U(r)−U(r_c)=-0.01052105709461811（差 0.00e+0）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 24</code></td></tr>
+          <tr><th scope="row">第 24 章 · F_shift(r) = F_raw(r)：常数平移不改变导数，所以力的跳变一点没小（讲义 §3「常数平移不改变导数，因此力的截断跳变不会消失」）</th><td>实测 -0.06953588 公认 -0.06953588 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 实测差=0.00e+0 F=-0.06953588273938421</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 24</code></td></tr>
+          <tr><th scope="row">第 24 章 · Shifted U 在 r_c 左侧的连续残差 = ε·|F(r_c)|（U_shift(r_c−ε)=U(r_c−ε)−U(r_c)=εF(r_c)+O(ε²)：U 连续，讲义 §2 表第二行「U 连续，F 通常仍跳变」）</th><td>实测 3.900e-11 公认 3.900e-11 绝对差 3.66e-18（相对 9.39e-8） 判据 1.000e-12 ε=1.0e-9 实测 |U_shift(r_c−ε)|=3.89995e-11 同时 hard 档同一点 |U|=1.63169e-2（没被平移，仍是宏观跳变）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 24</code></td></tr>
+          <tr><th scope="row">第 24 章 · 五次 smoothstep 的中点权重 = ½ ⇒ U_sw((r_s+r_c)/2) = ½·U_raw（s(r_s)=1、s(r_c)=0 之间那条 S 形曲线自己给的锚点）</th><td>实测 -0.01529589 公认 -0.01529589 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 r_mid=2.25 实测 U_sw=-0.01529588687439078 ½U_raw=-0.01529588687439078</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 24</code></td></tr>
+          <tr><th scope="row">第 24 章 · |dw/dr| 的最大值 = 闭式 1.875/宽度（五次 smoothstep 的导数 30x²(1−x)² 在 x=½ 取最大 1.875）：区宽 0.05 时最陡（"平滑区过窄会让曲线变化更急"；容差 1e-6 相对</th><td>—差商 h=1e-6、网格 4000 点） — 实测 37.5 公认 37.5 绝对差 3.48e-8（相对 9.28e-10） 判据 3.750e-5 实测 max|dw/dr|=37.499999965 闭式=37.500000000 对照：区宽 1.3 的实测斜率峰值=1.442307692（闭式 1.442307692）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 24</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c25">
+        <summary><b>第 25 章</b><span class="claim-count">2 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 25 章 · §3「参考值用未截断的 q_iq_j/r」＋§1「库仑势只有 1/r 衰减」：距离减半，参考势能恰好翻倍（相对 1e-12）</th><td>实测 -0.625 公认 -0.625 绝对差 3.33e-16（相对 5.33e-16） 判据 6.250e-13 r=1.6 处 U_ref=-0.625 r=3.2 处 U_ref=-0.3125</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 25</code></td></tr>
+          <tr><th scope="row">第 25 章 · §2「U = U_real(α,r_c) + U_reciprocal(α,mesh)」：实空间项 + 倒空间项 = 未截断参考值（相对 1e-12）</th><td>实测 -0.3125 公认 -0.3125 绝对差 0.00e+0（相对 0.00e+0） 判据 3.125e-13 r=3.2 α=0.55 real=-0.004003047 reciprocal=-0.308497</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 25</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c26">
+        <summary><b>第 26 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 26 章 · §2「U_bg ≈ −πQ_tot²/(2α²L²)」：净电荷体系（Q=+1、盒长 L=16）的背景修正与讲义式吻合，且符号为负（相对 1e-12）</th><td>实测 -0.02028404 公认 -0.02028404 绝对差 0.00e+0（相对 0.00e+0） 判据 2.028e-14 α=0.55 L=16 Q=1 引擎 U_bg=-0.02028404 讲义式=-0.02028404</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 26</code></td></tr>
+          <tr><th scope="row">第 26 章 · 拆分账本闭合（§2「U = U_real(α,r_c) + U_reciprocal(α,mesh)」的周期版）：引擎报的总电能 = 实空间截断项 + 倒空间项 + 背景项（相对 1e-12）</th><td>实测 -0.8889884 公认 -0.8889884 绝对差 0.00e+0（相对 0.00e+0） 判据 8.890e-13 total=-0.8889884 real=-0.03322923 reciprocal=-0.8557592 background=0.000e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 26</code></td></tr>
+          <tr><th scope="row">第 26 章 · §2「U = U_real + U_reciprocal」：harness 独立做一遍最小镜像配对（erfc/erf 两条核，与引擎的 pairChargeEnergy 不同一条路），实空间项要与引擎报的 realPotential 逐位吻合</th><td>实测 -0.03322923 公认 -0.03322923 绝对差 0.00e+0（相对 0.00e+0） 判据 3.323e-14 real(引擎)=-0.03322923 real(独立求和)=-0.03322923 配对距离=2.9,4.101219,2.9,2.9,4.101219,2.9</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 26</code></td></tr>
+          <tr><th scope="row">第 26 章 · 同一账本无截断的那一侧：reference = realFull + reciprocalExact + background（harness 独立求和复现）</th><td>实测 -0.8916505 公认 -0.8916505 绝对差 0.00e+0（相对 0.00e+0） 判据 8.917e-13 reference=-0.8916505 独立=-0.8916505 realFull=-0.03253536 reciprocalExact=-0.8591151</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 26</code></td></tr>
+          <tr><th scope="row">第 26 章 · §4「ε_total ≈ ε_real cutoff + ε_mesh + ε_boundary」：默认档（中性体系，Q=0 ⇒ 边界项为 0）下，漏掉的实空间尾部 + 网格截断两项之和除以 |reference| 必须精确等于引擎报的相对误差（相对 1e-12）</th><td>实测 0.002985529 公认 0.002985529 绝对差 4.08e-17（相对 1.37e-14） 判据 2.986e-15 ε_real=-6.939e-4 ε_mesh=3.356e-3 |reference|=0.8916505 引擎 ε_total=0.002985529（两项符号相反，所以总误差比纯网格项还小）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 26</code></td></tr>
+          <tr><th scope="row">第 26 章 · §2「比较两个带电体系时必须记录 Q_tot、盒长 L、背景修正」：偶极组只剩一对非零电荷 ⇒ 参考账本闭式就是 q_iq_j/r = −1/r，与引擎六对累加的结果吻合（erf+erfc≡1 的分割不变性）</th><td>实测 -0.3448276 公认 -0.3448276 绝对差 0.00e+0（相对 0.00e+0） 判据 3.448e-13 引擎 reference=-0.3448276 闭式 q_iq_j/r=-0.3448276（非零对 1／6，r=2.9）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 26</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c27">
+        <summary><b>第 27 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 27 章 · §1「s² = [1/(N−1)]Σ(x_i−x̄)²」＋「SE_naive = s/√N」：standardError([1..9]) 必须等于手算的 √(7.5/9)（1e-15）</th><td>实测 0.9128709 公认 0.9128709 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 引擎=0.9128709 手算 √(5/6)=0.9128709</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 27</code></td></tr>
+          <tr><th scope="row">第 27 章 · §3「SE_block = s_y/√N_block」闭合：summary 报的 blockSE 与对同一份 blocks 数组独立调用 standardError 的结果逐位相同（1e-15）</th><td>实测 0.1128053 公认 0.1128053 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 blockSE=0.1128053 standardError(blocks)=0.1128053 N_block=32</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 27</code></td></tr>
+          <tr><th scope="row">第 27 章 · §1「x̄ = (1/N)Σx_i」与 §3「y_k = (1/B)Σx_i」必须自洽：当 B 正好铺满 N（N%B=0）时，block 均值的均值就是总体均值（1e-12）</th><td>实测 0.2063791 公认 0.2063791 绝对差 8.33e-17（相对 4.03e-16） 判据 2.064e-13 mean(blocks)=0.2063791 mean=0.2063791 N=512 B=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 27</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c28">
+        <summary><b>第 28 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 28 章 · §2「C(k)= [Σ A_tA_{t+k}/(N-k)] / [Σ A_t²/N]」：引擎 computeTransportCorrelation 与 harness 按讲义原式另写一遍的结果逐位吻合（31 个延迟，最大偏差判据 1e-12）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 C(0)=1 C(1)=0.7821317 C(30)=0.3586574</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 28</code></td></tr>
+          <tr><th scope="row">第 28 章 · §6 表「平台诊断 transportSummary：平台均值和波动同时报告」</th><td>—平台均值必须就是窗口内 I(k) 的算术平均（harness 独立重算，判据 1e-14） — 实测 1.106708 公认 1.106708 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-14 窗口 [13,22]／长度 31 mean=1.106708 重算=1.106708</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 28</code></td></tr>
+          <tr><th scope="row">第 28 章 · 同一窗口的波动：detectTransportPlateau 报的 std 等于对该窗口重算的样本标准差（分母 n−1，与 §1 的方差口径一致）</th><td>实测 0.08456216 公认 0.08456216 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-14 std=0.08456216 重算=0.08456216 窗口点数=10</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 28</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c29">
+        <summary><b>第 29 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 29 章 · §1「D_Einstein = ½ d(MSD)/dt」＋§4 表「主要操作：拟合 MSD 线性斜率」：harness 在引擎自报的拟合窗口上用最小二乘正规方程重算斜率，必须与 fit.slope 逐位吻合</th><td>实测 10.09586 公认 10.09586 绝对差 0.00e+0（相对 0.00e+0） 判据 1.010e-11 窗口 [16,38] n=23 引擎 slope=10.09586 重算=10.09586</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 29</code></td></tr>
+          <tr><th scope="row">第 29 章 · §2「线性区斜率除以 2d 才是扩散估计」＋一维模型（d=1）：dEinstein 恰好等于拟合斜率的一半</th><td>实测 5.047929 公认 5.047929 绝对差 0.00e+0（相对 0.00e+0） 判据 5.048e-12 D_E=5.047929 slope/2=5.047929</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 29</code></td></tr>
+          <tr><th scope="row">第 29 章 · §3「如果平台不稳定…这里把平台值作为 Green-Kubo 候选估计」：dGreenKubo 等于平台窗口 [22,35] 内 D(t) 的算术平均（harness 独立重算）</th><td>实测 4.235565 公认 4.235565 绝对差 0.00e+0（相对 0.00e+0） 判据 4.236e-12 D_GK=4.235565 重算=4.235565 窗口波动=0.3532414</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 29</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c30">
+        <summary><b>第 30 章</b><span class="claim-count">1 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 30 章 · §1「F = −k_BT ln Z」＋§3 的两个一维谐势：Z∝√(T/k)e^{−c/T} ⇒ ΔF=(c_B−c_A)+½T ln(k_B/k_A)。用引擎反解出的 T 与常数代入，必须等于页面报的「解析参考」</th><td>实测 0.8962382 公认 0.8962382 绝对差 2.22e-16（相对 2.48e-16） 判据 8.962e-13 k_A=1.1 k_B=1.8 c_A=0.000e+0 c_B=0.65 T(从 theoryIntegrand[0] 反解)=1 闭式=0.8962382 引擎=0.8962382</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 30</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c31">
+        <summary><b>第 31 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 31 章 · §2「U(ξ)=0.04(ξ²−4)²+0.12ξ」：引擎的 umbrellaPotential 与 harness 照讲义式另算的结果逐位吻合（11 个点，最大偏差判据 1e-15）</th><td>最大偏差=0.00e+0 U(−2.2)=-0.235776 U(2.2)=0.292224</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 31</code></td></tr>
+          <tr><th scope="row">第 31 章 · §2「PMF(ξ)=−k_BT ln P(ξ)+constant」的参考侧：引擎画出来的 referencePmf 必须就是同一个 U(ξ) 平移最低点（harness 独立算 72 个 bin，最大偏差判据 1e-12）</th><td>bin 数=72 最大偏差=0.00e+0 平移前 min U=-0.2449213</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 31</code></td></tr>
+          <tr><th scope="row">第 31 章 · §1「W_i(ξ)=½k_bias(ξ−ξ_i)²」：13 个窗口各自反解出的 k_bias 完全同一个数，且 W_i(ξ_i)≡0、偏离中心 0.3/1.7/−2.4 处都严格是二次型（判据 1e-12）</th><td>k_bias(反解)=2 最大二次型偏差=1.78e-15 W_i(ξ_i) 全部=0.000e+0</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 31</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c32">
+        <summary><b>第 32 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 32 章 · §1「ω_P=√P/(βℏ)=√P·k_BT/ℏ」＋§2「m=1、ℏ=1、k_B=1」＋「本引擎取每个 bead 的质量为物理质量 m，因此弹簧频率带 √P 标度」：P 扫 1→32 时 ω_P 逐位等于 √P·T，T 扫 0.20→2.00 时 ω_P 逐位等于 √P·T 且严格随 T 上升（⇒ 降温弹簧变软）</th><td>P 扫描：P=1:ω=1（√P·T=1） P=2:ω=1.414214（√P·T=1.414214） P=4:ω=2（√P·T=2） P=9:ω=3（√P·T=3） P=16:ω=4（√P·T=4） P=25:ω=5（√P·T=5） P=32:ω=5.656854（√P·T=5.656854） T 扫描（P=16）：T=0.2:ω=0.8/弹簧能=0.01947201 T=0.3:ω=1.2/弹簧能=0.04381202 T=1:ω=4/弹簧能=0.4868002 T=2:ω=8/弹簧能=1.947201</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 32</code></td></tr>
+          <tr><th scope="row">第 32 章 · §6「E_ring = K_bead + U_physical/P + U_spring」＋§3 表「centroid q̄=Σq_s/P」「spread bead 坐标标准差」：六个 P、每个 40 步共 240 个状态下能量账本闭合（最大残差判据 1e-12）；同时 U_physical 始终等于 ½k(q̄²+spread²)，反解出的 k 在一切 P 与一切步上都恒定（判据 1e-9），实测 k=1.000000000000，正是 §2 的 U(q)=½kq² 里那个 k</th><td>P=1:k=1.000000000000 P=2:k=1.000000000000 P=4:k=1.000000000000 P=8:k=1.000000000000 P=16:k=1.000000000000 P=32:k=1.000000000000 账本最大残差=4.44e-16 k 的极差=5.55e-16</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 32</code></td></tr>
+          <tr><th scope="row">第 32 章 · §6「spread(P=1)=0，springEnergy(P=1)=0」：P=1 退化时展宽、弹簧能、首尾边长三项都恰好为 0，而且单步 60 步之后仍然严格为 0（不是趋近于 0）</th><td>P=1 起始：spread=0.000e+0 springEnergy=0.000e+0 periodicEdge=0.000e+0 | 60 步后：0.000e+0/0.000e+0/0.000e+0 q̄=1.06677</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 32</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c33">
+        <summary><b>第 33 章</b><span class="claim-count">9 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 33 章 · 模式空间动能 Σ_k ½|V_k|² = bead 空间动能（正交变换保范，§2「可逆的正交坐标变换」）</th><td>实测 0.1654175 公认 0.1654175 绝对差 2.78e-17（相对 1.68e-16） 判据 1.000e-12 Σ_k=0.1654175 measure.kinetic=0.1654175 相对残差 1.68e-16 P=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 33</code></td></tr>
+          <tr><th scope="row">第 33 章 · 模式空间环弹簧能 Σ_k ½ω_k²|Q_k|² = bead 空间弹簧能（§3「周期弹簧项在 normal-mode 空间近似对角化」）</th><td>实测 0.487397 公认 0.487397 绝对差 7.05e-15（相对 1.45e-14） 判据 1.000e-12 Σ_k=0.487397 measure.springEnergy=0.487397 相对残差 1.45e-14</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 33</code></td></tr>
+          <tr><th scope="row">第 33 章 · 质心模式 Q_0 = √P·q̄（§2 原式，Q_0 与 bead 空间质心是两条独立读数）</th><td>实测 4.7993 公认 4.7993 绝对差 0.00e+0（相对 0.00e+0） 判据 4.799e-12 Q_0=4.7993 √P·q̄=4.7993 q̄=1.199825</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 33</code></td></tr>
+          <tr><th scope="row">第 33 章 · ω_k = 2ω_P sin(πk/P) 逐个 k 对表（§3 原式，闭式 ⇒ 容差 1e-12）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 max_k|ω_k − 2ω_P sin(πk/P)|=0.00e+0 ω_P=4</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 33</code></td></tr>
+          <tr><th scope="row">第 33 章 · 变换可逆：pimd33NormalModes → pimd33WriteModeVelocities 往返后 bead 速度复原（§6「逆变换后能恢复 bead 速度」；浮点累计 ⇒ 容差 1e-12）</th><td>实测 1.610e-15 公认 0.000e+0 绝对差 1.61e-15 判据 1.000e-12 max|Δv|=1.61e-15 速度量级 max|v|=0.4821496 相对 3.34e-15</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 33</code></td></tr>
+          <tr><th scope="row">第 33 章 · Internal only 不改变质心模式速度（§6 验收表；s 只乘在 k≥1 上，残差只是 DFT 往返的舍入）</th><td>实测 0.0003220202 公认 0.0003220202 绝对差 4.23e-18（相对 1.31e-14） 判据 1.000e-12 T_c 前=0.0003220202 后=0.0003220202 绝对残差 4.23e-18 thermostat 读数=internal</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 33</code></td></tr>
+          <tr><th scope="row">第 33 章 · 内部模式温度一步后 = T + (1−e^(−γΔt))(T_target−T)（§4 原式 s=√[(T+(1−e^(−γΔt)(T_target−T))/T] 的等价写法）</th><td>实测 0.02788443 公认 0.02788443 绝对差 3.47e-17（相对 1.24e-15） 判据 1.000e-12 T_int 0.0220342→0.02788443 预测=0.02788443 γ=1.5 Δt=0.004 T_target=1 1−e^(−γΔt)=5.982e-3</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 33</code></td></tr>
+          <tr><th scope="row">第 33 章 · 能量账本闭合 total = K + U_physical + U_spring（§6「报告 bead 动能、物理势、弹簧能和相对漂移」）</th><td>实测 1.423098 公认 1.423098 绝对差 2.22e-16（相对 1.56e-16） 判据 1.423e-12 total=1.423098 K=0.2092942 U_phys=0.7264071 U_s=0.487397</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 33</code></td></tr>
+          <tr><th scope="row">第 33 章 · 相对能量漂移 energyError 是有限读数（§6 能量账本要求"报告相对漂移"，NaN/Inf 即账本坏）</th><td>energyError=0.06592649 初值参照 pimd33InitialEnergy 由 createPimd33System 设定</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 33</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c34">
+        <summary><b>第 34 章</b><span class="claim-count">5 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 34 章 · 量子参考 E_ref(T)=½ coth[1/(2T)]（§3 原式，闭式 ⇒ 容差 1e-12）</th><td>实测 1.081977 公认 1.081977 绝对差 0.00e+0（相对 0.00e+0） 判据 1.082e-12 引擎 reference=1.081977 独立算 ½coth(1/2T)=1.081977 T=1</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 34</code></td></tr>
+          <tr><th scope="row">第 34 章 · 估计器恒等式 E_P = P·T/2 − U_spring/P + U_physical（§3 原式；估计整体 vs 三分项两条路，1e-12）</th><td>实测 6.616771 公认 6.616771 绝对差 0.00e+0（相对 0.00e+0） 判据 8.000e-12 E_P=6.616771 分项重算=6.616771 U_s=56.41664 U_phys=2.142811 P=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 34</code></td></tr>
+          <tr><th scope="row">第 34 章 · P=1 能量估计器 = 经典动能 T/2 + 物理势（§7「P=1 的估计值为经典热力学结果」，量子弹簧修正恰好为 0）</th><td>实测 0.5 公认 0.5 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 E_P−U_phys=0.5 经典动能 T/2=0.5 U_phys=0.1482344 E_P=0.6482344</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 34</code></td></tr>
+          <tr><th scope="row">第 34 章 · 引擎报的 U_spring = 闭合环 ½ω_P²Σ(q_s−q_{s+1})²，ω_P=P·T（§2/§3 采样器约定；独立重算对表）</th><td>实测 56.41664 公认 56.41664 绝对差 0.00e+0（相对 0.00e+0） 判据 5.642e-8 引擎=56.41664 重算=56.41664 ω_P=P·T=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 34</code></td></tr>
+          <tr><th scope="row">第 34 章 · 周期连接进弹簧能：U_spring(闭合) − U_spring(开链) = 首尾边 ½ω_P²(q_0−q_{P−1})²（§7「连接边长是有限读数而不是"应为 0"」）</th><td>实测 3.833606 公认 3.833606 绝对差 3.11e-15（相对 8.11e-16） 判据 3.834e-9 闭合=56.41664 开链=52.58304 差=3.833606 首尾项=3.833606 且首尾项&gt;0：true</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 34</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c35">
+        <summary><b>第 35 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 35 章 · staging-like 重构误差接近数值精度（§7「表示等价 | 路径重构误差接近数值精度」；实测 7.26e-17，判据 1e-12 是按"数值精度附近"给的宽量级）</th><td>实测 7.255e-17 公认 0.000e+0 绝对差 7.26e-17 判据 1.000e-12 reconstructionError=7.26e-17 P=16 表示读数=bead 热浴读数=pile</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 35</code></td></tr>
+          <tr><th scope="row">第 35 章 · 质心不随表示改变：staging 的 centroid = bead 坐标算术平均（§7「表示切换不改变 q̄ 和 P」）</th><td>实测 -0.02259753 公认 -0.02259753 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 staging.centroid=-0.02259753 bead 平均=-0.02259753 measure().centroid=-0.02259753</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 35</code></td></tr>
+          <tr><th scope="row">第 35 章 · 质心的第三条路：模式表示的 Q_0/√P 也给出同一个 q̄（§2「Q_0 = √P q̄」，坐标↔模式两条路互验）</th><td>实测 -0.02259753 公认 -0.02259753 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 Q_0/√P=-0.02259753 Q_0=-0.09039013 √P=4 staging.centroid=-0.02259753</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 35</code></td></tr>
+          <tr><th scope="row">第 35 章 · Σ_k 模式能量 = bead 空间 K + U_spring（§2「同一条路径的不同接口」的正交变换保范闭合）</th><td>实测 6.255579 公认 6.255579 绝对差 3.55e-15（相对 5.68e-16） 判据 6.256e-12 Σ_k=6.255579 K+U_s=6.255579 绝对残差 3.55e-15 P=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 35</code></td></tr>
+          <tr><th scope="row">第 35 章 · 账本闭合 total = K + U_physical + U_spring（§5「确认路径数据与第 34 章一致」的那本账）</th><td>实测 6.274855 公认 6.274855 绝对差 0.00e+0（相对 0.00e+0） 判据 6.275e-12 total=6.274855 K=0.1041457 U_phys=0.01927567 U_s=6.151434</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 35</code></td></tr>
+          <tr><th scope="row">第 35 章 · 热浴函数返回的内部模式温度 = 调用前 summary 的同一读数（pimd35ApplyThermostat 报的是"松弛前"的 T，两条独立路）</th><td>实测 0.0138122 公认 0.0138122 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 返回值=0.0138122 computePimd35Summary()=0.0138122 thermostat=pile</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 35</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c36">
+        <summary><b>第 36 章</b><span class="claim-count">4 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 36 章 · ω_P = √P·k_BT/ℏ（§3 原式，ℏ=k_B=1 ⇒ √P·T；闭式 ⇒ 容差 1e-12）</th><td>实测 4 公认 4 绝对差 0.00e+0（相对 0.00e+0） 判据 4.000e-12 measure().omegaP=4 √P·T=4 P=16 T=1 （§5 散文写的 P·T=16 与引擎读数不符，本条按 §3 公式判）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 36</code></td></tr>
+          <tr><th scope="row">第 36 章 · 总展宽 = √(mean_i spread_i²)（§2「粒子内路径展宽」；整体展宽与逐粒子展宽两条独立读数，分母是 N·P 不是 P）</th><td>实测 0.1226042 公认 0.1226042 绝对差 1.39e-17（相对 1.13e-16） 判据 1.000e-12 spread=0.1226042 由 particleSpreads 重算=0.1226042 spread_i=[0.146763,0.092327] N=2 P=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 36</code></td></tr>
+          <tr><th scope="row">第 36 章 · 账本闭合 E = K + U_physical + U_spring（§6 原式）</th><td>实测 2.454072 公认 2.454072 绝对差 0.00e+0（相对 0.00e+0） 判据 2.454e-12 total=2.454072 K=0.1397268 U_phys=0.05243583 U_s=2.261909</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 36</code></td></tr>
+          <tr><th scope="row">第 36 章 · 温度读数的自由度是 3·N·P：T_read = 2K/(3NP)（§2 每个 bead 有 vx,vy,vz 且共享粒子质量 ⇒ K=½Σm|v|² 配 3NP 个平方项）</th><td>实测 0.002910975 公认 0.002910975 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 temperature=0.002910975 2K/(3NP)=0.002910975 K=0.1397268 N=2 P=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 36</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c37">
+        <summary><b>第 37 章</b><span class="claim-count">7 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 37 章 · 切换表示（staging→normal）不改变任何物理读数</th><td>实测 2.498e-16 公认 0.000e+0 绝对差 2.50e-16 判据 1.000e-12 U 0.056263526 → 0.056263526 弹簧账 2.012882763 → 2.012882763</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 37</code></td></tr>
+          <tr><th scope="row">第 37 章 · staging 正逆变换互为逆（P=13 一般向量往返逐位还原）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 37</code></td></tr>
+          <tr><th scope="row">第 37 章 · 弹簧二次型在 staging 空间对表：Σ_s(x_{s+1}−x_s)² = Σ_{k≥2}(k/(k−1))ξ_k²</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 两端 = 36.407265628859</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 37</code></td></tr>
+          <tr><th scope="row">第 37 章 · 弹簧力映射到 staging 后逐项等于闭式 −(k/(k−1))ξ_k（含 k=0 质心分量为 0）</th><td>实测 1.776e-15 公认 0.000e+0 绝对差 1.78e-15 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 37</code></td></tr>
+          <tr><th scope="row">第 37 章 · 同一二次型经 normal-mode（DFT）通路对表：Σ_k ω_k²|Q_k|² = bead 端</th><td>实测 2.842e-14 公认 0.000e+0 绝对差 2.84e-14 判据 1.000e-12 bead 端 = 36.407265628859 模频率由 pimd37ModeFrequency 逐 k 给出</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 37</code></td></tr>
+          <tr><th scope="row">第 37 章 · 环聚合物 bond 力满足第三定律：每个 bead 上 F_A(bond)+F_B(bond) 逐位为零</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 P=16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 37</code></td></tr>
+          <tr><th scope="row">第 37 章 · P=1 经典退化：环上只有一个 bead，弹簧能与首尾闭合边长严格为 0（不是"很小"）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 spread=0.000 总能量有限=true</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 37</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c38">
+        <summary><b>第 38 章</b><span class="claim-count">5 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 38 章 · 阻尼尺度扫描里最快沉降确实落在 s=1（不是两档并列，也不是扫描没分辨出来）</th><td>最快 s=1（348 步），三档 s=0.3:6779 s=1:348 s=3:7948</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 38</code></td></tr>
+          <tr><th scope="row">第 38 章 · tail &lt;Tk&gt; = 1.0101 &lt;T0&gt; = 1.0116 memE = 92.41 (two particles theory ~96) bounded</th><td>（该行只给判定，数值在判据文字里）</td><td>⚠ 本轮给的是 =true　重跑：<code>node _mdtests.js 38</code></td></tr>
+          <tr><th scope="row">第 38 章 · gle-2 的记忆变量有界（打印里原本就写着 &lt; 200 这条界）</th><td>实测 92.41365 参照 0.000e+0 绝对差 9.24e+1 判据 200 memE=92.41，两粒子理论 ≈96</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 38</code></td></tr>
+          <tr><th scope="row">第 38 章 · off（NVE）尾段相对能量漂移（打印里原本就写着 expect &lt; 1e-2）</th><td>实测 2.241e-5 参照 0.000e+0 绝对差 2.24e-5 判据 0.01 dE=-2.24e-5，内部 ⟨Tk⟩ 尾段=0.010</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 38</code></td></tr>
+          <tr><th scope="row">第 38 章 · real-mode（k=0 与 k=P/2）的虚部速度只剩浮点舍入（界面 &lt; 1e-10 是打印里原本写的）</th><td>实测 1.062e-15 公认 0.000e+0 绝对差 1.06e-15 判据 1.000e-10 两个真实模 × 两个粒子 × 三维全部在界内</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 38</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c39">
+        <summary><b>第 39 章</b><span class="claim-count">4 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 39 章 · 量子参考能量高过经典能量（T=0.15，零点能把能量托在 equipartition 之上）</th><td>Uqm=1.1992 vs 经典 6×T/2=0.4500；Uqm(T=0.60)=2.1164</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 39</code></td></tr>
+          <tr><th scope="row">第 39 章 · P 加倍之后量子参考的缺口确实变小（|U(8)−Uqm| &lt; |U(4)−Uqm|）</th><td>|U(8)−Uqm|=0.0331，|U(4)−Uqm|=0.2242，Δ=0.1911±0.1158（1.7σ）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 39</code></td></tr>
+          <tr><th scope="row">第 39 章 · 副本间 SEM 与副本内 SE 同量级（比值落在打印里原本就写的 0.3–3 带内）</th><td>SEM(between)=5.914e-2，mean SE(within)=1.231e-1，比值=0.480</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 39</code></td></tr>
+          <tr><th scope="row">第 39 章 · 从存档重建与不中断逐行相同</th><td>h2 与 h3 的行指纹一致（252 字节）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 39</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c40">
+        <summary><b>第 40 章</b><span class="claim-count">26 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 40 章 · 字段账本守恒：native+compose+external+na = 14</th><td>逐格核 4×6=24 格，首格 7+0+2+5=14</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 全部 24 格的往返相对误差 &lt; 1e-10（恒等式的理想值 0）</th><td>实测 9.314e-13 公认 0.000e+0 绝对差 9.31e-13 判据 1.000e-10 24 格逐格取最大，max=9.31e-13</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 输出账本回读相对误差 &lt; 1e-10（恒等式的理想值 0）</th><td>实测 1.421e-16 公认 0.000e+0 绝对差 1.42e-16 判据 1.000e-10 36 行逐行取最大</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 全部 24 格的往返相对误差 &lt; 1e-10（恒等式的理想值 0）</th><td>实测 9.314e-13 公认 0.000e+0 绝对差 9.31e-13 判据 1.000e-10 24 格逐格取最大，max=9.31e-13</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · NAMD 把 τ₀=100 fs 写成 γ=10 /ps 并读回 100 fs（本行：解析式 γ=1000/τ₀）</th><td>实测 10 公认 10 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 τ₀=100 fs 写出 γ=10 /ps</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · NAMD 的 τ₀ 读回：γ 再换算回去等于本站协议里的 100 fs</th><td>实测 100 参照 100 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 10 -&gt; 100</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 倒数换算的陷阱误差与换算误差同量级分离</th><td>实测 0.9 公认 0.9 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 |γ−τ₀|/τ₀=|10−100|/100</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · AMBER 的压力换算：1 bar = 0.986923266716 atm（NIST 换算因子）</th><td>实测 0.9869233 公认 0.9869233 绝对差 1.29e-14（相对 1.30e-14） 判据 1.000e-9 写出 0.9869232667160128 atm</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · AMBER 的压力读回：atm 再换算回 bar 等于本站协议里的 1 bar</th><td>实测 1 参照 1 绝对差 1.31e-14（相对 1.31e-14） 判据 1.000e-10 0.9869232667160128 atm -&gt; 0.9999999999999869 bar</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · i-PI 1 fs → 41.3414 a.u. 且读回 1 fs（本行：1 fs = 41.34137334 a.u.）</th><td>实测 41.34137 公认 41.34137 绝对差 4.82e-9（相对 1.17e-10） 判据 1.000e-6 写出 41.34137333518211 a.u.</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · i-PI 的时间读回：a.u. 再换算回 fs 等于本站协议里的 1 fs</th><td>实测 1 参照 1 绝对差 4.33e-13（相对 4.33e-13） 判据 1.000e-10 41.34137333518211 a.u. -&gt; 1.0000000000004325 fs</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · LAMMPS real：1 nm → 10 Å 且读回 1 nm（本行：1 nm = 10 Å 的定义）</th><td>实测 10 公认 10 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 写出 10 Å</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · LAMMPS real 的截断读回：Å 再换算回 nm 等于本站协议里的 1 nm</th><td>实测 1 参照 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-10 1 nm -&gt; 10 Å -&gt; 1 nm</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · LAMMPS real：1 fs 写 1（无换算）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 写出 1 fs</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 切到 units metal：同一个 Δt 写成 0.001 ps，仍然读回 1 fs（本行：1 fs = 1e-3 ps）</th><td>实测 0.001 公认 0.001 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 写出 0.001 ps</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · metal 档的时间读回：ps 再换算回 fs 等于本站协议里的 1 fs</th><td>实测 1 参照 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-10 0.001 ps -&gt; 1 fs</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · metal 的压力单位是 bar（factor 1）</th><td>—写出值与规范值同一个单位，解析理想值就是 1 — 实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 写出 1 bar</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · metal 档的压力读回：bar 再读回来等于本站协议里的 1 bar</th><td>实测 1 参照 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-10 1 bar -&gt; 1 bar</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · metal 的截断仍是 Å（1 nm = 10 Å 的定义，换 units 不改长度单位）</th><td>实测 10 公认 10 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 写出 10 Å</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 输出账本回读相对误差 &lt; 1e-10（恒等式的理想值 0）</th><td>实测 1.421e-16 公认 0.000e+0 绝对差 1.42e-16 判据 1.000e-10 36 行逐行取最大</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 审计日志里最大往返误差 &lt; 1e-10（恒等式的理想值 0）</th><td>实测 9.314e-13 公认 0.000e+0 绝对差 9.31e-13 判据 1.000e-10 日志 24 格全干净，最大往返误差 9.314e-13</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 极端参数下往返误差仍 &lt; 1e-10（恒等式的理想值 0）</th><td>实测 4.327e-13 公认 0.000e+0 绝对差 4.33e-13 判据 1.000e-10 Δt=2.5、T=350、r_c=1.2、τ₀=2000、P=2.5、seed=4242 下 24 格最大往返误差 4.327e-13</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 1 Hartree = 2625.49962 kJ/mol = 627.509 kcal/mol（CODATA：两因子之比 = 627.5094740631）</th><td>实测 627.5095 公认 627.5095 绝对差 4.42e-11（相对 7.05e-14） 判据 1.000e-6 本站两因子相除 = 627.5095</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 1 eV = 96.485 kJ/mol，1 Hartree = 27.2114 eV（CODATA Hartree/eV 之比）</th><td>实测 27.21139 公认 27.21139 绝对差 3.20e-14（相对 1.18e-15） 判据 1.000e-6 本站两因子相除 = 27.21139</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 1 nm = 18.897261246 bohr（CODATA 2018：a₀ = 0.0529177210903 nm）</th><td>实测 18.89726 公认 18.89726 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 本站因子 = 18.89726 bohr/nm</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+          <tr><th scope="row">第 40 章 · 1 bar = 0.986923 atm</th><td>实测 0.9869233 公认 0.9869233 绝对差 2.78e-15（相对 2.81e-15） 判据 1.000e-12 本站因子 = 0.9869233 atm/bar</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 40</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c41">
+        <summary><b>第 41 章</b><span class="claim-count">40 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 41 章 · r_c=1.45：体相与空位近邻 100% 可分</th><td>{"surface":{"n":30,"ok":24},"bulk":{"n":48,"ok":48},"defect":{"n":6,"ok":6}}</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 跨过第二壳层（√3·a）后 ⟨CN⟩ 跳到 12</th><td>实测 11.94619 公认 12 绝对差 5.38e-2（相对 4.48e-3） 判据 0.06</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 畴界列原子的指纹显著偏离体相（完美晶格类内 rms=0）</th><td>bulk↔gb 间距=1.244</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 自由团簇陷阱对照误差量级明显（&gt;0.1）</th><td>0.556</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · tri（自由团簇）：任意角刚体旋转 + 平移后指纹逐原子不变</th><td>实测 4.898e-15 公认 0.000e+0 绝对差 4.90e-15 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · tri（自由团簇）：打乱原子编号不改变指纹（置换不变性）</th><td>实测 4.311e-18 公认 0.000e+0 绝对差 4.31e-18 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · tri（周期盒）：90° 旋转 + 平移回卷后指纹不变</th><td>实测 8.903e-15 公认 0.000e+0 绝对差 8.90e-15 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · square（自由团簇）：任意角刚体旋转 + 平移后指纹逐原子不变</th><td>实测 8.945e-15 公认 0.000e+0 绝对差 8.94e-15 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · square（自由团簇）：打乱原子编号不改变指纹（置换不变性）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · square（周期盒）：90° 旋转 + 平移回卷后指纹不变</th><td>实测 9.344e-15 公认 0.000e+0 绝对差 9.34e-15 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · step（自由团簇）：任意角刚体旋转 + 平移后指纹逐原子不变</th><td>实测 3.882e-15 公认 0.000e+0 绝对差 3.88e-15 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · step（自由团簇）：打乱原子编号不改变指纹（置换不变性）</th><td>实测 4.311e-18 公认 0.000e+0 绝对差 4.31e-18 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · step（周期盒）：90° 旋转 + 平移回卷后指纹不变</th><td>实测 9.485e-15 公认 0.000e+0 绝对差 9.48e-15 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · melt（自由团簇）：任意角刚体旋转 + 平移后指纹逐原子不变</th><td>实测 5.282e-15 公认 0.000e+0 绝对差 5.28e-15 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · melt（自由团簇）：打乱原子编号不改变指纹（置换不变性）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · melt（周期盒）：90° 旋转 + 平移回卷后指纹不变</th><td>实测 1.002e-14 公认 0.000e+0 绝对差 1.00e-14 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · gb（自由团簇）：任意角刚体旋转 + 平移后指纹逐原子不变</th><td>实测 5.574e-15 公认 0.000e+0 绝对差 5.57e-15 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · gb（自由团簇）：打乱原子编号不改变指纹（置换不变性）</th><td>实测 4.311e-18 公认 0.000e+0 绝对差 4.31e-18 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · gb（周期盒）：90° 旋转 + 平移回卷后指纹不变</th><td>实测 1.031e-14 公认 0.000e+0 绝对差 1.03e-14 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 完美晶格的所有体相原子指纹全等（对称性）</th><td>实测 2.282e-14 公认 0.000e+0 绝对差 2.28e-14 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 换 r_c 不破坏已经看得见的差异（第一壳层已足够分辨表面）：两档整体正确率不改</th><td>实测 1 参照 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 r_c=1.45 acc=1.000 ／ r_c=1.75 acc=1.000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 体相类内 rms 单独闭合比较（理想值 0）</th><td>实测 2.650e-15 公认 0.000e+0 绝对差 2.65e-15 判据 1.000e-9</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 维度 4+8 的整体正确率与默认 6+12 档一致</th><td>实测 0.9285714 参照 0.9285714 绝对差 0.00e+0（相对 0.00e+0） 判据 0.02 acc=0.929 默认档=0.929</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 维度 9+18 的整体正确率与默认 6+12 档一致</th><td>实测 0.9285714 参照 0.9285714 绝对差 0.00e+0（相对 0.00e+0） 判据 0.02 acc=0.929 默认档=0.929</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 维度 6+24 的整体正确率与默认 6+12 档一致</th><td>实测 0.9285714 参照 0.9285714 绝对差 0.00e+0（相对 0.00e+0） 判据 0.02 acc=0.929 默认档=0.929</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 维度 10+6 的整体正确率与默认 6+12 档一致</th><td>实测 0.9285714 参照 0.9285714 绝对差 0.00e+0（相对 0.00e+0） 判据 0.02 acc=0.929 默认档=0.929</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 径向基峰值落在第一壳层距离上（对 2^(1/6)σ 这个解析最近邻距离）</th><td>实测 1.035714 公认 1.122462 绝对差 8.67e-2（相对 7.73e-2） 判据 0.16 峰在 r=1.036</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 径向幅度随配位数线性缩放（CN 6 vs 5）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 0.02 体相 10.769 vs 空位 8.974</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 键角直方图归一化（shape ∑=1，非负）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 角向块带幅度：空位近邻的角向质量比体相小（配对数 10 vs 15）：比值 2/3</th><td>实测 0.6666667 公认 0.6666667 绝对差 1.11e-16（相对 1.67e-16） 判据 0.02 体相 0.686 空位 0.457</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 归一化后的键角形状：体相与空位近邻完全相同（形状看不出缺一个邻居）</th><td>实测 5.551e-17 公认 0.000e+0 绝对差 5.55e-17 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 径向/角向块幅度比与权重同量级（权重是量出来的）：|ln(blockRatio/权重)| ≤ ln2</th><td>实测 0.2427193 公认 0.000e+0 绝对差 2.43e-1 判据 0.6931472 blockRatio=31.868 权重=25.000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · r_c=1.45 只有第一壳层：⟨CN⟩≈6（空位环上 5）</th><td>实测 5.973094 公认 6 绝对差 2.69e-2（相对 4.48e-3） 判据 0.05</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 跨过第二壳层（√3·a）后 ⟨CN⟩ 跳到 12</th><td>实测 11.94619 公认 12 绝对差 5.38e-2（相对 4.48e-3） 判据 0.06</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 四方晶格的台阶位置不同：CN=4 后在 √2·a 处跳到 8（第一壳层那半）</th><td>实测 4 公认 4 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 四方晶格跨过 √2·a 后 ⟨CN⟩ = 8</th><td>实测 8 公认 8 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · T=0 时完美晶格一步不动（指纹保持全等）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 弛豫前不变性自检通过</th><td>实测 8.331e-15 公认 0.000e+0 绝对差 8.33e-15 判据 1.000e-9</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 热化后的构型置换不变性误差到零</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+          <tr><th scope="row">第 41 章 · 晶格间距取 LJ 平衡距离 2^(1/6)σ</th><td>实测 1.122462 公认 1.122462 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 41</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c42">
+        <summary><b>第 42 章</b><span class="claim-count">42 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 42 章 · a₀ 落在 1.1σ 附近（三角晶格实测 1.0999）</th><td>1.0999</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 嵌能贡献了七成以上的抗压能力（实测 10.59/14.94）</th><td>0.709</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 解析力 vs 中心差商 &lt; 1e-6（F(ρ) 的两条回传路径都没漏）</th><td>max|ΔF|=4.45e-9，梯度量级 2.20</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · EAM 刚性空位远低于键账本（实测 0.648 vs 2.064 ⇒ 次线性）</th><td>0.6483 / 2.0638</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 按 1/N_r² 收敛（每加倍除以 3~6，线性插值的余项误差阶）</th><td>6.90e-4 1.13e-4 2.13e-5 7.78e-6</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · F(0)=0（无常数项 ⇒ 孤立原子能量为零）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · F(ρ_e)=−D=-3（极小点深度）</th><td>实测 -3 公认 -3 绝对差 4.44e-16（相对 1.48e-16） 判据 1.000e-9</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · F′(ρ_e)=0（平衡密度处一阶导消失 ⇒ 低配位损失次线性）</th><td>实测 1.110e-16 公认 0.000e+0 绝对差 1.11e-16 判据 1.000e-9</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · F″(ρ_e)=K（极小点曲率）</th><td>实测 0.4 公认 0.4 绝对差 1.08e-14（相对 2.69e-14） 判据 1.000e-6</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 单个孤立原子的总能为 0（E_coh 才能直接读成 −E/N）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 体相参考态：每原子能量为负、且等于 −E_coh</th><td>实测 -2.063848 参照 -2.063848 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 E/N=-2.063848 E_coh=2.063848</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 两分项之和等于总能量（账本闭合）</th><td>实测 -2.063848 参照 -2.063848 绝对差 4.44e-16（相对 2.15e-16） 判据 1.000e-12 差 -4.44e-16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · E_coh 为正且与参考态一致（实测 2.0638）</th><td>实测 2.063848 参照 2.063848 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-6 2.063848</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · B₂D = B_pair + B_embed（同一批 x 点上的曲率可加恒等式）</th><td>实测 14.93531 参照 14.93531 绝对差 4.76e-13（相对 3.19e-14） 判据 1.494e-8 14.935311 vs 14.935311</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 应变窗口首点 = 0.88·a₀（拆出来做闭合比较）</th><td>实测 0.9000636 参照 0.88 绝对差 2.01e-2（相对 2.28e-2） 判据 0.05</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · r_c 2.4→3.6σ 时 a₀ 变化 &lt;2%（截断连续性契约）</th><td>实测 0.0006027764 参照 0.000e+0 绝对差 6.03e-4 判据 0.02 1.0993 1.0999 1.1000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · r_c 2.4→3.6σ 时 E_coh 变化 &lt;2%</th><td>实测 0.0008129905 参照 0.000e+0 绝对差 8.13e-4 判据 0.02 2.0622 2.0638 2.0644</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · r_c 2.4→3.6σ 时 B₂D 变化 &lt;3%</th><td>实测 0.0111934 参照 0.000e+0 绝对差 1.12e-2 判据 0.03 15.102 14.935 14.977</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · LJ 拟合把 a₀ 复现到 0.2% 以内（σ=0.9901）</th><td>实测 1.099922 参照 1.099922 绝对差 8.38e-8（相对 7.62e-8） 判据 0.002199844 LJ a₀=1.0999 EAM a₀=1.0999</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · LJ 拟合把 E_coh 复现到 0.2% 以内（ε=0.6205）</th><td>实测 2.063848 参照 2.063848 绝对差 0.00e+0（相对 0.00e+0） 判据 0.004127696 LJ=2.0638 EAM=2.0638</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 未被钉住的 B₂D 也只差 2%（体相力学两体够用）</th><td>实测 14.86527 参照 14.93531 绝对差 7.00e-2（相对 4.69e-3） 判据 0.2987062 LJ=14.865 EAM=14.935</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 拟合内部自洽：反解出的 a 与参考 a₀ 一致</th><td>实测 1.099922 参照 1.099922 绝对差 0.00e+0（相对 0.00e+0） 判据 0.002199844 fit.a0=1.0999</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 拟合内部自洽：命中格点上的 a 也与参考 a₀ 一致</th><td>实测 1.099922 参照 1.099922 绝对差 8.64e-8（相对 7.85e-8） 判据 0.002199844 matched=1.0999</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 解析力与中心差商的最大偏差（拆出来对 0 闭合比较）</th><td>实测 4.449e-9 参照 0.000e+0 绝对差 4.45e-9 判据 1.000e-6</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 自由团簇 ΣF 恒等于 0（成对中央力）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 0.00000000000000 0.00000000000000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 即使有力对被截断，ΣF 仍然精确为零（限幅作用在键上）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 0.00e+0 0.00e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 弛豫分项之和等于总形成能</th><td>实测 0.3787227 参照 0.3787227 绝对差 2.84e-14（相对 7.50e-14） 判据 3.787e-10 0.37872274</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 两体空位刚性形成能恰好等于键账本（成对可加性的定义）</th><td>实测 2.063848 参照 2.063848 绝对差 5.44e-13（相对 2.64e-13） 判据 2.064e-9 2.063848 vs 2.063848</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 完美晶格的"缺陷"形成能为零（参考态自洽）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-9</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 两体模型每键同价：表面/体相键价之比 = 1</th><td>实测 1 参照 1 绝对差 1.11e-15（相对 1.11e-15） 判据 1.000e-12 ratio=1.000000000000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 两体键价 ≈ E_coh/3（成对可加性的定义），EAM 体相键价远低于它</th><td>实测 0.617961 参照 0.6879494 绝对差 7.00e-2（相对 1.02e-1） 判据 0.1719873 LJ=0.618 vs E_coh/3=0.688</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 课文 §9 引用的台阶阶梯未漂移（6.90e-4 → 7.78e-6）：最粗一档</th><td>实测 0.0006902082 参照 0.00069 绝对差 2.08e-7（相对 3.02e-4） 判据 3.450e-5 6.902e-4</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 课文 §9 引用的台阶阶梯未漂移：最细一档（7.78e-6）</th><td>实测 7.785e-6 参照 7.780e-6 绝对差 5.00e-9（相对 6.42e-4） 判据 3.890e-7 7.785e-6</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · 表格本身覆盖到截断半径与所需密度上限：rMax 恰好盖住 r_c</th><td>实测 3 参照 3 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 rMax=3.000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · periodic/bulk：分项闭合（pair + embed = 总能量）</th><td>实测 -206.3848 参照 -206.3848 绝对差 0.00e+0（相对 0.00e+0） 判据 2.064e-7 Δ=0.00e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · free/bulk：分项闭合（pair + embed = 总能量）</th><td>实测 -212.2531 参照 -212.2531 绝对差 0.00e+0（相对 0.00e+0） 判据 2.123e-7 Δ=0.00e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · periodic/vacancy：分项闭合（pair + embed = 总能量）</th><td>实测 -203.6726 参照 -203.6726 绝对差 0.00e+0（相对 0.00e+0） 判据 2.037e-7 Δ=0.00e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · free/vacancy：分项闭合（pair + embed = 总能量）</th><td>实测 -209.541 参照 -209.541 绝对差 0.00e+0（相对 0.00e+0） 判据 2.095e-7 Δ=0.00e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · periodic/interstitial：分项闭合（pair + embed = 总能量）</th><td>实测 -128.5906 参照 -128.5906 绝对差 0.00e+0（相对 0.00e+0） 判据 1.286e-7 Δ=0.00e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · free/interstitial：分项闭合（pair + embed = 总能量）</th><td>实测 -134.4589 参照 -134.4589 绝对差 0.00e+0（相对 0.00e+0） 判据 1.345e-7 Δ=0.00e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · periodic/step：分项闭合（pair + embed = 总能量）</th><td>实测 -189.1248 参照 -189.1248 绝对差 0.00e+0（相对 0.00e+0） 判据 1.891e-7 Δ=0.00e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+          <tr><th scope="row">第 42 章 · free/step：分项闭合（pair + embed = 总能量）</th><td>实测 -191.3502 参照 -191.3502 绝对差 0.00e+0（相对 0.00e+0） 判据 1.914e-7 Δ=0.00e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 42</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c43">
+        <summary><b>第 43 章</b><span class="claim-count">21 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 43 章 · κ 两条路径一致（big T=0.5）</th><td>实测 0.2355913 参照 0.000e+0 绝对差 2.36e-1 判据 1.5 κ_GK=9.98±1.44 κ_Helfand=9.03±1.49 κ_NEMD=10.86±3.43 差 0.2σ（限值 1.5σ）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · Σ_i 逐原子流 = Hardy 流 S_y</th><td>实测 -5.472635 参照 -5.472635 绝对差 1.33e-14（相对 2.43e-15） 判据 5.473e-12 键的功率按两半摊到两端</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · NEMD 剖面线性（残差远小于总温差）</th><td>实测 0.06076699 公认 0.000e+0 绝对差 6.08e-2 判据 0.3 逐侧翼最小二乘拟合的最大残差 0.061 倍总温差（傅里叶定律要的是线性剖面）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · 平衡态每 bin 平均净面流 ≈ 0</th><td>实测 0.08802015 公认 0.000e+0 绝对差 8.80e-2 判据 0.3 各 bin |⟨J⟩|/⟨|J|⟩ 最大 0.088（体平均是速度的奇函数 ⇒ 平均严格为零，瞬时幅度 0.62）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · 力 = -dφ/dr（软芯 + 切换 + 截断）</th><td>实测 4.391e-7 公认 0.000e+0 绝对差 4.39e-7 判据 0.0001 含 r&lt;0.92σ 软芯与 2.7–3.0σ 切换区</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · 截断外势能为零</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 φ(r&gt;3σ) 最大 0.0e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · 软芯与 LJ 在 r=0.92σ 处连续</th><td>实测 2.657311 参照 2.657435 绝对差 1.24e-4（相对 4.66e-5） 判据 0.001 Δφ=1.24e-4（力连续 ⇒ 仍是保守力，能量照常守恒）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · NVE 能量漂移（Δt=0.002）</th><td>实测 0.000443233 参照 0.000e+0 绝对差 4.43e-4 判据 0.005 2 万步无 NaN（0 个坏值），相对漂移 4.43e-4</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · NVE 总动量守恒</th><td>实测 1.325e-13 参照 0.000e+0 绝对差 1.32e-13 判据 2.240e-7 |P| 从 2.0e-14 到 1.3e-13（界 = 1e-9×N）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · Σ_i 逐原子流 = Hardy 流 S_y</th><td>实测 -5.472635 参照 -5.472635 绝对差 1.33e-14（相对 2.43e-15） 判据 5.473e-12 键的功率按两半摊到两端</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · Σ_bins 每 bin 面流 ×dy = S_y</th><td>实测 -5.472635 参照 -5.472635 绝对差 7.99e-15（相对 1.46e-15） 判据 5.473e-12 体平均分配，含跨周期边界的键</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · 平衡态每 bin 平均净面流 ≈ 0</th><td>实测 0.08802015 公认 0.000e+0 绝对差 8.80e-2 判据 0.3 各 bin |⟨J⟩|/⟨|J|⟩ 最大 0.088（体平均是速度的奇函数 ⇒ 平均严格为零，瞬时幅度 0.62）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · κ 两条路径一致（big T=0.5）</th><td>实测 0.2355913 参照 0.000e+0 绝对差 2.36e-1 判据 1.5 κ_GK=9.98±1.44 κ_Helfand=9.03±1.49 κ_NEMD=10.86±3.43 差 0.2σ（限值 1.5σ）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · κ 两条路径一致（big T=0.7）</th><td>实测 0.02337702 参照 0.000e+0 绝对差 2.34e-2 判据 1.5 κ_GK=10.37±1.99 κ_Helfand=9.13±2.39 κ_NEMD=10.28±2.80 差 0.0σ（限值 1.5σ）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · κ 两条路径一致（small T=0.5）</th><td>实测 0.798671 参照 0.000e+0 绝对差 7.99e-1 判据 2.5 κ_GK=12.60±1.68 κ_Helfand=13.25±1.62 κ_NEMD=9.93±2.89 差 0.8σ（限值 2.5σ）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · κ 两条路径一致（small T=0.7）</th><td>实测 2.259042 参照 0.000e+0 绝对差 2.26e+0 判据 2.5 κ_GK=15.82±1.57 κ_Helfand=14.73±3.29 κ_NEMD=8.98±2.59 差 2.3σ（限值 2.5σ）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · NEMD 稳态：注入功率 + 移出功率 ≈ 0</th><td>实测 0.02826418 公认 0.000e+0 绝对差 2.83e-2 判据 0.05 失配 2.83%（注入 2.85，移出 -2.93）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · NEMD 剖面线性（残差远小于总温差）</th><td>实测 0.06076699 公认 0.000e+0 绝对差 6.08e-2 判据 0.3 逐侧翼最小二乘拟合的最大残差 0.061 倍总温差（傅里叶定律要的是线性剖面）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · NEMD 两本账：面流 κ 与热浴功率 κ 一致</th><td>实测 10.82044 参照 10.86084 绝对差 4.04e-2（相对 3.72e-3） 判据 2.172169 相对差 0.4%（限值 20%） κ 由浴功率=10.82 κ 面流=10.86</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · NEMD 剖面平均 T ≈ 目标 T</th><td>实测 0.457223 参照 0.5 绝对差 4.28e-2（相对 8.56e-2） 判据 0.12 剖面均值 0.457（热带 0.50 / 冷带 0.42，目标 0.5）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+          <tr><th scope="row">第 43 章 · 小块估计与全历史积分一致</th><td>实测 8.687831 参照 9.984995 绝对差 1.30e+0（相对 1.30e-1） 判据 7.826702 全历史积分到 W=240 给 9.98 8 段小块给 8.69（块内窗口 187 格点，标准误 1.44）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 43</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c44">
+        <summary><b>第 44 章</b><span class="claim-count">11 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 44 章 · 时间片大小 = 采样间隔 ⇒ 切块不改数值</th><td>chunk=20 步、N=108</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr><th scope="row">第 44 章 · 九项账目全部可比且通过</th><td>pot 3e-10 | sumF2 3e-8 | virial 2e-10 | pressure 3e-13 | maxForce 4e-11 | total0 4e-10 | mean z=0.30 | cv z=1.03 | D z=2.49</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr><th scope="row">第 44 章 · 同状态点两次运行：记录逐字节相同</th><td>8298 字节（去掉时间戳与耗时）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr><th scope="row">第 44 章 · 每步卷绕：坐标始终落在 [0, L)</th><td>L=5.241483，400 步后 max=5.2236</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr><th scope="row">第 44 章 · 单位映射把 τ 钉在 1 ps</th><td>实测 1 参照 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 box=5.241482788418，kB=0.00831446261815324</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr><th scope="row">第 44 章 · 力层最大相对偏差 ≤ 判据 1e-9 且 &gt; 1e-16</th><td>实测 1.659e-12 参照 0.000e+0 绝对差 1.66e-12 判据 1.000e-9 最坏 1.66e-12（sf.virial@0），判据 1e-9</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr><th scope="row">第 44 章 · 三条统计腿的 |z| 都 ≤ 3</th><td>实测 2.493565 参照 0.000e+0 绝对差 2.49e+0 判据 3 最坏 z=2.49</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr><th scope="row">第 44 章 · 本引擎 NVE 漂移与 OpenMM 自身读数同量级</th><td>实测 0.009834814 参照 0.000e+0 绝对差 9.83e-3 判据 0.02 本引擎 9.83e-3，OpenMM 半步 1.31e-2 / 整格点 6.97e-1</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr><th scope="row">第 44 章 · OpenMM 自己的半步格点同样守不住能量（对照也在 0.02 内）</th><td>实测 0.01309612 参照 0.000e+0 绝对差 1.31e-2 判据 0.02 OpenMM 半步 1.31e-2 / 整格点 6.97e-1</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr><th scope="row">第 44 章 · NVE 初态总能量与参考一致</th><td>实测 -300.5092 参照 -300.5092 绝对差 4.34e-10（相对 1.44e-12） 判据 1.000e-6 Δ=-4.34e-10</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 44</code></td></tr>
+          <tr><th scope="row">第 44 章 · NVT 平均温度回到目标 T</th><td>实测 0.7914024 参照 0.8 绝对差 8.60e-3（相对 1.07e-2） 判据 0.06 ⟨T⟩=0.7914</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 44</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c45">
+        <summary><b>第 45 章</b><span class="claim-count">18 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 45 章 · ⟨x⟩ 与 ⟨U⟩ 都在 3σ 内</th><td>实测 -0.6491666 参照 -0.6444973 绝对差 4.67e-3（相对 7.24e-3） 判据 0.1666743 ⟨x⟩=-0.64917±0.05556 (精确 -0.64450)；⟨U⟩=0.18447±0.00821 (精确 0.18147)</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · 链长 ×4 ⇒ SE ÷2（误差棒按 1/√N 收）</th><td>实测 1.884507 公认 2 绝对差 1.15e-1（相对 5.77e-2） 判据 0.4 SE 0.10470 → 0.05556，比值 1.88</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · MALA 判据 = 从定义重推的 ln[p(y)q(y→x)/p(x)q(x→y)]</th><td>实测 8.882e-16 公认 0.000e+0 绝对差 8.88e-16 判据 1.000e-12 最大差 8.88e-16</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · τ_int 修正 SE 明显宽于 naiveSE</th><td>τ_int(x)=20.1 ⇒ SE ×6.3；τ_int(U)=9.7</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · 从不拒绝：形状与"方差是否收敛"都挂</th><td>(x−x₀)² 在第 39501 步仍有 3158，精确方差 3.03</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · 精确密度归一（梯形积分自洽）</th><td>实测 1 公认 1 绝对差 4.29e-14（相对 4.29e-14） 判据 0.002 ∫ρdx = 1.000000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · a=0 时左右井等价</th><td>实测 0.3932169 参照 0.3932169 绝对差 8.88e-16（相对 2.26e-15） 判据 1.000e-12 质量 0.393217 vs 0.393217，⟨x⟩ = -3.68e-16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · a=0 时左右井等价：⟨x⟩ 的解析理想值是 0</th><td>实测 -3.681e-16 公认 0.000e+0 绝对差 3.68e-16 判据 1.000e-12 ⟨x⟩ = -3.68e-16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · MALA 判据 = 从定义重推的 ln[p(y)q(y→x)/p(x)q(x→y)]</th><td>实测 8.882e-16 公认 0.000e+0 绝对差 8.88e-16 判据 1.000e-12 最大差 8.88e-16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · 对称提议时修正项恒为 0</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 最大差 0.00e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · π(x)q(x→y)α 与 π(y)q(y→x)α 逐对相等（详细平衡）</th><td>实测 8.882e-16 公认 0.000e+0 绝对差 8.88e-16 判据 1.000e-11 ln 通量差最大 8.88e-16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · ⟨x⟩ 与 ⟨U⟩ 都在 3σ 内</th><td>实测 -0.6491666 参照 -0.6444973 绝对差 4.67e-3（相对 7.24e-3） 判据 0.1666743 ⟨x⟩=-0.64917±0.05556 (精确 -0.64450)；⟨U⟩=0.18447±0.00821 (精确 0.18147)</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · ⟨U⟩ 那一半：能量均值与解析值之差 ≤ 3SE</th><td>实测 0.1844742 参照 0.181473 绝对差 3.00e-3（相对 1.65e-2） 判据 0.02462307 ⟨U⟩=0.18447±0.00821 (精确 0.18147)</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · 独立样本数 ≤ 名义样本数且按比例</th><td>实测 1993.582 参照 1993.582 绝对差 0.00e+0（相对 0.00e+0） 判据 1 ESS=1994 / 40000（本行只判"按比例"那半，"≤ 名义样本数"那半见下一行）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · 井间通量比落在泊松误差内</th><td>实测 0.06851995 公认 0.000e+0 绝对差 6.85e-2 判据 0.4985694 →75 / ←70 ⇒ ln=0.069±0.166</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · 形状判据：逐 bin 偏差按 √(期望×τ) 归一后 ≤ 4</th><td>实测 1.445019 参照 0.000e+0 绝对差 1.45e+0 判据 4 最坏 z=1.45（x≈-3.50），χ²/自由度=0.19，35 个 bin</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · 链长 ×4 ⇒ SE ÷2（误差棒按 1/√N 收）</th><td>实测 1.884507 公认 2 绝对差 1.15e-1（相对 5.77e-2） 判据 0.4 SE 0.10470 → 0.05556，比值 1.88</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+          <tr><th scope="row">第 45 章 · temper 的重加权直方图也过形状判据</th><td>实测 0.9481438 参照 0.000e+0 绝对差 9.48e-1 判据 4 最坏 bin z=0.95，χ²/自由度=0.09</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 45</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c46">
+        <summary><b>第 46 章</b><span class="claim-count">15 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 46 章 · 收益：冷级翻墙率显著高于同预算单链</th><td>阶梯 6.40 每千样本 vs 单链 1.10 ⇒ 5.8 倍（τ_int 268→25）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · 联合细致平衡：两分支的 ln(权重×α) 相等</th><td>实测 -1.02651 参照 -1.02651 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 差 0.00e+0（Δ=-1.477）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · 判据换号：身份账崩，但效率读数反而更好（本章题眼）</th><td>身份挂掉 4/4 行（冷级 ⟨x⟩ z=11.7），而往返 691&gt;333、翻墙率 19.3&gt;6.4</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · R=1：身份行照常有结论，效率行只报"不可比"而不是满分</th><td>identity.cold.x=过 identity.cold.u=过 identity.ladder.u=过 identity.shape=过 ladder.accept=不可比 ladder.visits=不可比 ladder.roundTrip=不可比 payoff.tunnelling=不可比</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · 温度阶梯等比、β=1/T、两端跨满 ratio</th><td>实测 3.419952 参照 3.419952 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 T=0.200 0.684 2.339 8.000，比=3.4200</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · 温度阶梯首级的 β 就是 1/T_min（定义 β≡1/T）</th><td>实测 5 公认 5 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 β[0]=5.000000、1/Tmin=5.000000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · 温度阶梯顶格等于 Tmin×ratio（对端是本站协议记录的那两个数）</th><td>实测 8 参照 8 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9 T[3]=8.000000、Tmin×ratio=8.000000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · λ 阶梯等距且 β_eff=λ/T_min</th><td>实测 -0.325 参照 -0.325 绝对差 1.11e-16（相对 3.42e-16） 判据 1.000e-12 λ=1.000 0.675 0.350 0.025</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · λ 阶梯的归一化：β_eff[0]×T_min = 1</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 β_eff[0]×Tmin=1.000000000000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · Δ 对 i↔j 对称、判据取反向的 α</th><td>实测 -1.476687 参照 -1.476687 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 Δ=-1.476687</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · 联合细致平衡：两分支的 ln(权重×α) 相等</th><td>实测 -1.02651 参照 -1.02651 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 差 0.00e+0（Δ=-1.477）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · 同级之间交换必然恒接受（Δ=0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-15 Δ=0.00e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · 身份：每一级 ⟨U⟩ 都在 3σ 内、形状最坏 bin ≤4</th><td>实测 2.310404 参照 0.000e+0 绝对差 2.31e+0 判据 3 最坏 2.31σ，实测 ⟨U⟩=-0.102 0.218 0.547 1.611 vs 精确 -0.083 0.210 0.552 1.661</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · 身份：形状最坏 bin 的归一偏差 ≤4（上面那行的另一半）</th><td>实测 1.101685 参照 0.000e+0 绝对差 1.10e+0 判据 4 identity.shape 的实测=-1.10</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 46</code></td></tr>
+          <tr><th scope="row">第 46 章 · 效率：往返、访问均匀性与接受率带同时成立</th><td>实测 0.5371369 参照 0.000e+0 绝对差 5.37e-1 判据 3 往返 333（R=4），访问 z=0.54，接受率 0.48 0.75 0.82 ⇒ 均值 0.68</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 46</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c47">
+        <summary><b>第 47 章</b><span class="claim-count">15 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 47 章 · 时间依赖重加权：exp(+V/T) 把理想偏置轨迹还原成精确 F</th><td>实测 7.272e-5 公认 0.000e+0 绝对差 7.27e-5 判据 0.02 RMSE 7.27e-5kT（31 格、每个 bin 按解析计数铺样）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 符号写反（exp(−V/T)）会被同一把尺子立刻抓出</th><td>写反后 RMSE 2.77kT，是正确符号的 38072 倍</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 精确垒高由两条井底之间的鞍点给出</th><td>0.8941ε = 5.96kT</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 普通 MD 的 RMSE 更小，但那是因为只比到过的格子（本章题眼）</th><td>frozen 0.10kT/9格 vs meta 0.31kT/12格</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 窄 hill 高估垒高、宽 hill 低估垒高（精确值夹在中间）</th><td>σ_w 0.15-0.30 → 6.4 6.8 6.6；0.9-1.2 → 4.5 4.6；精确 5.96kT</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 栅格插值复现单个高斯的解析值（峰内三点）</th><td>实测 0.0007989611 公认 0.000e+0 绝对差 7.99e-4 判据 0.002 峰上 0.014988 vs 解析 0.015000（w=0.0150ε），最大相对偏差 0.080%</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 远离沉积点的高斯确实衰减到零</th><td>实测 7.629e-46 公认 0.000e+0 绝对差 7.63e-46 判据 1.500e-11 x=5.0 处 V=7.6e-46</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 时间依赖重加权：exp(+V/T) 把理想偏置轨迹还原成精确 F</th><td>实测 7.272e-5 公认 0.000e+0 绝对差 7.27e-5 判据 0.02 RMSE 7.27e-5kT（31 格、每个 bin 按解析计数铺样）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · hill 节律与泵入量对得上预算</th><td>实测 30 参照 30 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-6 300 个 hill、泵入 30kT（位垒 6.0kT）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 重建：RMSE、垒高与时间片漂移同时达标（垒高对精确值）</th><td>实测 0.8883648 参照 0.8940793 绝对差 5.71e-3（相对 6.39e-3） 判据 0.225 垒 5.92 vs 精确 5.96kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 重建：RMSE、垒高与时间片漂移同时达标（RMSE 那半：对精确 F 的非负偏差）</th><td>实测 0.04720104 参照 0.000e+0 绝对差 4.72e-2 判据 0.135 RMSE 0.31kT、验收带 0.9kT（=0.1350ε）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 重建：RMSE、垒高与时间片漂移同时达标（时间片漂移那半：切块 vs 连续）</th><td>实测 0.03306608 参照 0.000e+0 绝对差 3.31e-2 判据 0.12 漂移 0.22kT、验收带 0.8kT（=0.1200ε）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 生长：偏置已长到位垒以上且与 −F 同形（std(V+F) 那半）</th><td>实测 0.1975371 参照 0.000e+0 绝对差 1.98e-1 判据 0.7 std(V+F)=0.20kT、判据 0.7kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · 同种子重跑：RMSE、区访问与 hill 中心逐位一致（RMSE 互差，判据 0＝逐位）</th><td>实测 0.04720104 参照 0.04720104 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 RMSE 4.7201e-2、6 次调用</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 47</code></td></tr>
+          <tr><th scope="row">第 47 章 · raw 与 meta 是同一条轨迹（hill 与泵入逐位相同）</th><td>实测 4.5 参照 4.5 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 泵入 30/30kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 47</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c48">
+        <summary><b>第 48 章</b><span class="claim-count">16 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 48 章 · 同一位置连落两个 hill：第二个按 e^(−V/ΔT) 自我抑制</th><td>实测 0.1075083 公认 0.1075083 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 w1=0.150000ε、落完第一个后该处 V=0.149880ε ⇒ 预测 w2=0.107508，实测 0.107508</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · 渐近关系可证伪：拟合斜率落在 (γ−1)/γ 的 3σ/35% 带内</th><td>实测 0.7574229 公认 0.75 绝对差 7.42e-3（相对 9.90e-3） 判据 0.2625 斜率 0.757 ± 0.026 vs 理论 0.750（16 格、残差 0.14kT、F 跨 4.1kT）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · γ→∞ 时 ad48Deposit 与 ad47Deposit 逐位相同（本章没有另起炉灶）：栅格最大逐位差</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 栅格最大逐位差 0（241 格、6 次沉积）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · 自限制的红利是 ESS：同一 hill 数下 wt 18.6% vs γ→∞ 的 0.2%</th><td>wt 18.6%（2234/12000）vs std 0.2%；两者 hill 数同为 600，差别只在每个的高度</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · ΔT=(γ−1)T 与渐近系数 γ/(γ−1)、(γ−1)/γ 互为倒数（ΔT 的定义式）</th><td>实测 0.45 公认 0.45 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 γ=4 ⇒ ΔT=0.4500=3.00T</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · ΔT=(γ−1)T 与渐近系数 γ/(γ−1)、(γ−1)/γ 互为倒数（两系数之积 = 1）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-14 反演系数 1.3333，斜率理论 0.7500</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · 同一位置连落两个 hill：第二个按 e^(−V/ΔT) 自我抑制</th><td>实测 0.1075083 公认 0.1075083 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 w1=0.150000ε、落完第一个后该处 V=0.149880ε ⇒ 预测 w2=0.107508，实测 0.107508</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · γ→∞ 时 ad48Deposit 与 ad47Deposit 逐位相同（本章没有另起炉灶）：栅格最大逐位差</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 栅格最大逐位差 0（241 格、6 次沉积）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · γ→∞ 极限下两条沉积路径的累计泵入相同</th><td>实测 0.09 参照 0.09 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 泵入 0.09000000 vs 0.09000000ε</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · 偏置已收敛：末段 hill 明显矮于首段（平台比 ≤0.5）：末段/首段之比 vs 标定带</th><td>实测 0.1493199 参照 0.000e+0 绝对差 1.49e-1 判据 0.5 首 1/4 0.229kT → 末 1/4 0.034kT ⇒ 比值 0.149（判据 0.5）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · 渐近关系可证伪：拟合斜率落在 (γ−1)/γ 的 3σ/35% 带内</th><td>实测 0.7574229 公认 0.75 绝对差 7.42e-3（相对 9.90e-3） 判据 0.2625 斜率 0.757 ± 0.026 vs 理论 0.750（16 格、残差 0.14kT、F 跨 4.1kT）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · 两条重建路径给出同一张 F：重加权与 −γ/(γ−1)·V 反演的 RMSE 都 &lt;0.9kT（两条互差，判据 0.3kT）</th><td>实测 0.0307113 参照 0.03229932 绝对差 1.59e-3（相对 4.92e-2） 判据 0.045 重加权 0.20kT vs 反演 0.22kT（系数 1.333）；垒高 5.97 对精确 5.96kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · 两条重建路径给出同一张 F：重加权与 −γ/(γ−1)·V 反演的 RMSE 都 &lt;0.9kT（重加权那条自己的上限）</th><td>实测 0.0307113 参照 0.000e+0 绝对差 3.07e-2 判据 0.135 重加权 RMSE 0.20kT、验收带 0.1350ε（=0.9kT）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · 两条重建路径给出同一张 F：重加权与 −γ/(γ−1)·V 反演的 RMSE 都 &lt;0.9kT（反演那条自己的上限）</th><td>实测 0.03229932 参照 0.000e+0 绝对差 3.23e-2 判据 0.135 反演 RMSE 0.22kT、验收带 0.1350ε（=0.9kT）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · 系数写错只红一行，且其余七行与正解逐位相同（形状查不出幅度错）：七行账本读数的最大逐位差</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 七行账本读数的最大逐位差 0.00e+0（判据 1e-12）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+          <tr><th scope="row">第 48 章 · 同种子重跑：斜率、平台比与 hill 高度序列逐位一致（斜率互差，判据 0＝逐位）</th><td>实测 0.7574229 参照 0.7574229 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 斜率 0.75742287 对上一帧 0.75742287，11 次调用</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 48</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c49">
+        <summary><b>第 49 章</b><span class="claim-count">17 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 49 章 · 解析条件平均力：按"箱内玻尔兹曼加权 ⟨−dU/dx⟩"的定义重推对表（168 箱的最大不符）</th><td>实测 0.003736344 参照 0.000e+0 绝对差 3.74e-3 判据 0.005 95 个"有平衡质量"的箱（质量 ≥1e-6）最大不符 3.74e-3；73 个井外薄箱（质量小到头两位求积就不一致，最大 1.9e-2）不参加比对（两套求积：4000 中点 vs 6001 点梯形）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · nobias 模式逐位等于按定义重推的普通 Metropolis（对称随机游走 σ=0.25）：400 步最大互差</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 400 步逐位一致（同种子 490049）、最大互差 0</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · 八种子：−V 的 RMSE ≤0.40kT、重加权 ≤1.8kT、垒高在精确值 ±1.5kT 内（−V 那条路的实测上限）</th><td>实测 0.2993548 参照 0.000e+0 绝对差 2.99e-1 判据 0.4 RMSE 0.15–0.30kT、判据 0.4kT、测到格 30–31/56</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · 粗端：8 箱的 RMSE 比 56 箱差一个量级，垒高被低估</th><td>8 箱 2.30kT／垒 3.11kT ⇒ 56 箱 0.10kT／垒 5.89kT（6 000 步）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · 分箱几何：箱宽 = 窗口/箱数，窗口外返回 −1（箱宽那一半：对定义式 (xmax−xmin)/bins）</th><td>实测 0.06666667 公认 0.06666667 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 箱宽 0.066667（=11.2/168），第 0 箱起于 -5.6、最后一箱含 5.6</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · 解析条件平均力：按"箱内玻尔兹曼加权 ⟨−dU/dx⟩"的定义重推对表（168 箱的最大不符）</th><td>实测 0.003736344 参照 0.000e+0 绝对差 3.74e-3 判据 0.005 95 个"有平衡质量"的箱（质量 ≥1e-6）最大不符 3.74e-3；73 个井外薄箱（质量小到头两位求积就不一致，最大 1.9e-2）不参加比对（两套求积：4000 中点 vs 6001 点梯形）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · 条件力的箱内质量之和 = 窗口内的平衡概率</th><td>实测 1 公认 1 绝对差 1.44e-15（相对 1.44e-15） 判据 0.0001 Σ_b 质量 = 1.000000 ⇒ 窗口 [−5.6,5.6] 外的平衡质量 1.44e-15 不参加比对</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · V 的逐段差分 = 该处应用的平均力（插值 × 热身因子），按文档重推对表</th><td>实测 1.346e-15 参照 0.000e+0 绝对差 1.35e-15 判据 1.000e-12 240 个栅格间隔上的最大不符 1.35e-15（栅格步长 0.0500）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · 偏置重建是纯函数：同一批计数两次重建逐位一致（栅格最大互差，判据 0＝逐位）</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 241 个栅格点、最大互差 0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · earlybind 模式：接入因子恒为 1（热身被跳过）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 168/168 个箱的接入因子非 0，它们与 1 的最大偏差 0.00e+0（判据 1e-12）⇒ min(1,N/N_full) 那条线不起作用</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · nobias 模式逐位等于按定义重推的普通 Metropolis（对称随机游走 σ=0.25）：400 步最大互差</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 400 步逐位一致（同种子 490049）、最大互差 0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · 同种子两次完整跑逐位复现（轨迹校验和一致）：末态 x 互差，判据 0＝逐位</th><td>实测 1.185748 参照 1.185748 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 末态 x 1.185748 vs 1.185748</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · 八种子：最坏一箱的实测平均力都在 3σ 内，且够格箱不少于 60（|z| 那半：八种子最坏箱）</th><td>实测 0.2086443 参照 0.000e+0 绝对差 2.09e-1 判据 3 max|z|=0.21σ、判据 3σ、max|漂移|=0.20σ（SE 已按 τ_int 放大 √(2τ)）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · 八种子：垒高对精确值的最大偏离 ≤1.5kT（八种子 vs ad47ExactF 参照表）</th><td>实测 0.004432942 参照 0.000e+0 绝对差 4.43e-3 判据 1.5 垒 5.96–5.96（精确 5.96）、最大偏离 0.00kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · 八种子：−V 的 RMSE ≤0.40kT、重加权 ≤1.8kT、垒高在精确值 ±1.5kT 内（−V 那条路的实测上限）</th><td>实测 0.2993548 参照 0.000e+0 绝对差 2.99e-1 判据 0.4 RMSE 0.15–0.30kT、判据 0.4kT、测到格 30–31/56</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · 八种子：重加权直方图那条路的实测上限（标定带 1.8kT）</th><td>实测 0.2919535 参照 0.000e+0 绝对差 2.92e-1 判据 1.8 重加权 0.10–0.29kT、判据 1.8kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+          <tr><th scope="row">第 49 章 · CV 直方图在测到的箱上接近平直（变异系数 ≤0.55）：平均力真被抵消了</th><td>实测 0.3877776 参照 0.000e+0 绝对差 3.88e-1 判据 0.55 87 个够格箱、均值 240、σ 93 ⇒ CV=0.388（判据 0.55；普通 MD 基线是同数量级的偏斜）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 49</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c50">
+        <summary><b>第 50 章</b><span class="claim-count">24 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 50 章 · 热力学恒等式：∫⟨∂H/∂λ⟩dλ = ΔF（21 点梯形）</th><td>实测 3.141041 参照 3.143783 绝对差 2.74e-3（相对 8.72e-4） 判据 0.01 积分 0.4712ε 对 ΔF=3.144kT ⇒ 差 -0.00274kT（纯网格离散误差）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 耗散按 1/τ 落：τ=40 的耗散 &gt; 20× τ=3000</th><td>τ=40 38.78kT 对 τ=3000 0.28kT（倍率 138.3，界限 20×）；耗散 38.78 / 9.52 / 2.80 / 0.81 / 0.28 / 0.26kT（τ=40/120/400/1200/3000/8000)</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · Crooks：斜率在 0.45~1.45 之间、交叉点在 ΔF±0.35kT 内（斜率区间主张）</th><td>斜率 0.51~0.96（区间 0.45~1.45）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 一条长链切 N 段：第二定律被"违反"（耗散为负）、Jarzynski 偏 8σ 以上</th><td>耗散 -1.56kT、偏 -2.50kT=8.7σ | 耗散 -1.55kT、偏 -2.23kT=11.0σ | 耗散 -1.57kT、偏 -2.47kT=8.9σ | 耗散 -1.64kT、偏 -2.43kT=10.8σ</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 本章最锋利的对照：独立性行（ACF(1)）抓不到切段错误</th><td>ACF(1)=-0.084（判据 max(0.15, 3/√N)=0.265）⇒ 坏掉的是系综，不是独立性 | ACF(1)=0.050（判据 max(0.15, 3/√N)=0.265）⇒ 坏掉的是系综，不是独立性 | ACF(1)=-0.123（判据 max(0.15, 3/√N)=0.265）⇒ 坏掉的是系综，不是独立性 | ACF(1)=0.034（判据 max(0.15, 3/√N)=0.265）⇒ 坏掉的是系综，不是独立性</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · Z(λ) 归一自洽（cdf 末值 = norm 的梯形和）：λ_A 端 Σ梯形 − norm</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 total=0.525771224015、norm=0.525771224015</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · Z(λ) 归一自洽（cdf 末值 = norm 的梯形和）：λ_B 端 Σ梯形 − norm</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 total=0.552991711757、norm=0.552991711757</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 热力学恒等式：∫⟨∂H/∂λ⟩dλ = ΔF（21 点梯形）</th><td>实测 3.141041 参照 3.143783 绝对差 2.74e-3（相对 8.72e-4） 判据 0.01 积分 0.4712ε 对 ΔF=3.144kT ⇒ 差 -0.00274kT（纯网格离散误差）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 端点处阱正好坐在井底：⟨∂H/∂λ⟩≈0（λ=λ_A 端）</th><td>实测 -0.002253951 参照 0.000e+0 绝对差 2.25e-3 判据 0.05 λ_A 时 ⟨∂H/∂λ⟩=-0.0023（阱心与平均位置几乎重合）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 端点处阱正好坐在井底：⟨∂H/∂λ⟩≈0（λ=λ_B 端）</th><td>实测 0.02956413 参照 0.000e+0 绝对差 2.96e-2 判据 0.05 λ_B 时 ⟨∂H/∂λ⟩=0.0296（阱心与平均位置几乎重合）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 热力学恒等式逐点成立：dF/dλ = ⟨∂H/∂λ⟩_λ</th><td>实测 1.885e-5 参照 0.000e+0 绝对差 1.89e-5 判据 0.002 四个 λ 上数值微分与密度加权求和的最大差 1.89e-5ε/ε（步长 0.01）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 逆 CDF 抽样的起点分布 = 该 λ 的精确平衡分布（KS 与均值双查）：KS 距离对本站写的 1.63/√n 带</th><td>实测 0.01054742 参照 0.000e+0 绝对差 1.05e-2 判据 0.02577256 n=4000、max|ΔF|=0.0105、临界带 0.0258=1.63/√n</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 逆 CDF 抽样的起点分布 = 该 λ 的精确平衡分布（KS 与均值双查）：⟨x⟩ 对网格解析矩</th><td>实测 -2.057837 参照 -2.058873 绝对差 1.04e-3（相对 5.03e-4） 判据 0.05954146 ⟨x⟩=-2.0578 对解析 -2.0589（σ/√n=0.0198）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 功的两种写法（能量跳变 vs −k(x−λ)Δλ+½kΔλ²）在同一条轨迹上一致</th><td>实测 2.067801 参照 2.067801 绝对差 1.33e-15（相对 6.44e-16） 判据 1.000e-9 τ=120：引擎 2.067800817ε、重推 2.067800817ε ⇒ 差 1.33e-15</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · Jarzynski：ESS/N ≥ 25%、点估计偏 ≤0.3kT 且 ≤1.5σ（八种子最大偏，kT）</th><td>实测 0.1856905 参照 0.000e+0 绝对差 1.86e-1 判据 0.3 ΔF̂=3.05kT 对 ΔF=3.14kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · Jarzynski：ESS/N ≥ 25%、点估计偏 ≤0.3kT 且 ≤1.5σ（八种子最大偏，按 σ 计）</th><td>实测 1.150219 参照 0.000e+0 绝对差 1.15e+0 判据 1.5 σ̂_JF=0.14kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · Crooks 交叉点在 ΔF±0.35kT 内（八种子 W* 对 ΔF 的最大偏离）</th><td>实测 0.1581251 参照 0.000e+0 绝对差 1.58e-1 判据 0.35 W* 3.03~3.30kT（精确 3.14kT）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · TI 第二意见：八个种子的积分与 ΔF 的差都在误差棒内（σ≈0.2kT）：最大 gap 对误差棒</th><td>实测 0.1944272 参照 0.000e+0 绝对差 1.94e-1 判据 0.5682826 判据 max(3σ, 地板)=0.57kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · TI 第二意见：八个种子的积分与 ΔF 的差都在误差棒内（σ≈0.2kT）：σ_TI 的上界</th><td>实测 0.1896808 参照 0.000e+0 绝对差 1.90e-1 判据 0.3 σ_TI 0.18~0.19kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 精确 TI 参照逐位可读：refs.exactIntegral ≈ ΔF（八种子最大差）</th><td>实测 0.00274147 参照 0.000e+0 绝对差 2.74e-3 判据 0.01 引擎自己算的 ∫⟨∂H/∂λ⟩^精确 dλ = 3.141kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 快端分布不重叠 ⇒ Crooks 判不可比；慢端可判且 |W*−ΔF|&lt;0.6kT（τ=1200）</th><td>实测 3.285584 参照 3.143783 绝对差 1.42e-1（相对 4.51e-2） 判据 0.6 τ=1200：W*=3.29、ΔF=3.14kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 快端分布不重叠 ⇒ Crooks 判不可比；慢端可判且 |W*−ΔF|&lt;0.6kT（τ=8000）</th><td>实测 3.19423 参照 3.143783 绝对差 5.04e-2（相对 1.60e-2） 判据 0.6 τ=8000：W*=3.19、ΔF=3.14kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 第二意见最硬的证据：signflip 的 TI 积分与正解逐位相同（八种子最大互差）</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 八个种子全部逐位相等（例：3.1353kT 两边一致）——TI 从不碰功</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+          <tr><th scope="row">第 50 章 · 同种子两次完整跑：功序列逐位复现（校验和互差，判据 0＝逐位）</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 128 条正向功，校验和 675777767457296 vs 675777767457296</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 50</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c51">
+        <summary><b>第 51 章</b><span class="claim-count">31 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 51 章 · 有效位垒 = 裸位垒 − Emax（阱与鞍都在阈值之下）：裸位垒对本站量的 5.98kT</th><td>实测 5.977891 参照 5.98 绝对差 2.11e-3（相对 3.53e-4） 判据 0.05 裸位垒实测 5.9779kT、有效位垒 2.9779kT、阱的 boost vw=3.000kT（位垒 5.98kT 削掉 3.00kT）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 二阶 = 一阶 + Var/2T 恒等</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 一阶 0.913 + 0.514 = 二阶 1.427kT</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 误差棒确实按 τ_int 放大（不放大就会假通过）：inflate 对 √(2τ_int) 逐位</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 τ_int(x)=1143 ⇒ √(2τ)=47.8025，引擎 inflate=47.8025</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · κ 大了是假象：一阶误差与 ESS 同时"变好"，但面其实没削平（κ=2 的削幅对 Emax/T）</th><td>实测 3 参照 3 绝对差 1.80e-7（相对 5.99e-8） 判据 1.000e-6 削幅 3.000000kT 对 Emax/T=3.000000kT（Emax=3kT）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · K 的定义让 V(Ũ=0)=Emax 精确成立</th><td>实测 0.45 参照 0.45 绝对差 5.55e-17（相对 1.23e-16） 判据 1.000e-15 V_thr=0.4196，K=2.55532</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · V 在阈值处归零且左导为零：阈值处 V(V_thr) 逐位为 0</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 V 与 V′ 一起连续</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · V 在阈值处归零且左导为零：阈值右侧 V(V_thr+1e-6) 逐位为 0</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 阈值之上一个 boost 都不给</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · V 在阈值处归零且左导为零：阈值左侧差商 |V(V_thr−1e-6)|/1e-6</th><td>实测 2.555e-6 公认 0.000e+0 绝对差 2.56e-6 判据 0.001 左导为零（步长 1e-6）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 采样里 max V 恰好在势能最低点附近取到 Emax（max V/Emax 对定义值 1）</th><td>实测 1 公认 1 绝对差 8.86e-9（相对 8.86e-9） 判据 0.0001 比值 1.000000（账本 bias.shape 行的参照就是 1）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 有效位垒 = 裸位垒 − Emax（阱与鞍都在阈值之下）：裸位垒对本站量的 5.98kT</th><td>实测 5.977891 参照 5.98 绝对差 2.11e-3（相对 3.53e-4） 判据 0.05 裸位垒实测 5.9779kT、有效位垒 2.9779kT、阱的 boost vw=3.000kT（位垒 5.98kT 削掉 3.00kT）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 裸位垒减去有效位垒恰好是 Emax/T（阱被满 boost、鞍不被 boost 的定义推论）</th><td>实测 3 参照 3 绝对差 1.80e-7（相对 5.99e-8） 判据 1.000e-6 削掉 3.000000kT 对 Emax/T=3.000000kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 鞍点坐在阈值之上：它拿到的 boost 严格为 0（判据 0＝逐位）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 V(saddle)=0，V_thr=0.4196、Ũ(saddle)=0.8967</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 阈值由解析矩给出，跨种子逐位相同（首种子对测试重算的解析矩）</th><td>实测 0.4196463 参照 0.4196463 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 引擎 0.419646 对 ad51Moments 重算 0.419646</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · weak 模式（k=0）的 boost 腿与手写普通链逐位相同（FNV 哈希互差，判据 0＝逐位）</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 30000 步轨迹，引擎哈希 2387067332、重推哈希 2387067332</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · weak 模式（k=0）的 boost 腿与手写普通链逐位相同（链上当前 boost 严格为 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 st.v=0（κ 取负 ⇒ 一个点都不 boost）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · weak 模式（k=0）的 boost 腿与手写普通链逐位相同（全链 maxV 严格为 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 st.maxV=0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 归一化比值对常数因子失明（一阶错常数与精确重加权重合）：⟨x⟩ 两法互差</th><td>实测 -9.934e-13 参照 0.000e+0 绝对差 9.93e-13 判据 1.823e-11 ⟨x⟩=-1.82284239、一阶法 -1.82284239、判据 1e-11·|⟨x⟩|=1.82e-11</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 归一化比值对常数因子失明（一阶错常数与精确重加权重合）：⟨U⟩ 两法互差</th><td>实测 -7.713e-14 参照 0.000e+0 绝对差 7.71e-14 判据 1.411e-12 ⟨U⟩=-0.14109653、一阶法 -0.14109653、判据 1e-11·|⟨U⟩|=1.41e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · Kish ESS、⟨V⟩、Var(V) 与逐帧定义独立重算一致：⟨V⟩</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 重算 0.1369351558、引擎 0.1369351558、n=30000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · Kish ESS、⟨V⟩、Var(V) 与逐帧定义独立重算一致：Var(V)</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 重算 0.023126230772、引擎 0.023126230772</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · Kish ESS、⟨V⟩、Var(V) 与逐帧定义独立重算一致：Kish ESS</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-6 重算 12192.1804、引擎 12192.1804、n=30000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · Kish ESS、⟨V⟩、Var(V) 与逐帧定义独立重算一致：⟨w⟩</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 重算 0.2215413676、引擎 0.2215413676</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 二阶 = 一阶 + Var/2T 恒等</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 一阶 0.913 + 0.514 = 二阶 1.427kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 采样矩母与解析 Δ 只差一点点（裁判与链条对得上）</th><td>实测 0.01554875 参照 0.000e+0 绝对差 1.55e-2 判据 0.05 采样 1.493kT、解析 1.477kT ⇒ 0.016kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 精确矩母把 ⟨U⟩ 拉回正则值，朴素值偏出去一个 ⟨V⟩（重加权 ⟨U⟩ 对正则值）</th><td>实测 0.01202334 参照 0.000e+0 绝对差 1.20e-2 判据 0.2 ⟨U⟩=-0.1411 对正则 -0.1393（上界 0.2kT）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 精确矩母把 ⟨U⟩ 拉回正则值，朴素值偏出去一个 ⟨V⟩（朴素偏差与 ⟨V⟩ 的互差）</th><td>实测 0.320968 参照 0.000e+0 绝对差 3.21e-1 判据 0.35 朴素 1.234kT、⟨V⟩=0.913kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · 误差棒确实按 τ_int 放大（不放大就会假通过）：inflate 对 √(2τ_int) 逐位</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 τ_int(x)=1143 ⇒ √(2τ)=47.8025，引擎 inflate=47.8025</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · freeErr：二阶比一阶至少好一倍，且两侧都不贴判据（二阶误差对本站判据 freeMax）</th><td>实测 0.1811912 参照 0.000e+0 绝对差 1.81e-1 判据 0.3 二阶最大 0.18kT、判据 0.3kT（AD51_FREE_MAX，本站自标）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · freeErr：二阶比一阶至少好一倍，且两侧都不贴判据（一阶误差的绝对上界 0.75kT）</th><td>实测 0.6818321 参照 0.000e+0 绝对差 6.82e-1 判据 0.75 一阶最大 0.68kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · first 模式：只有归一化那一行红，其余可比行全绿（⟨x⟩ 偏差的 |z| ≤ 3）</th><td>实测 0.02698129 参照 0.000e+0 绝对差 2.70e-2 判据 3 z=0.03（判据 AD51_REW_Z=3，本站标的 σ 倍数）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+          <tr><th scope="row">第 51 章 · κ 大了是假象：一阶误差与 ESS 同时"变好"，但面其实没削平（κ=2 的削幅对 Emax/T）</th><td>实测 3 参照 3 绝对差 1.80e-7（相对 5.99e-8） 判据 1.000e-6 削幅 3.000000kT 对 Emax/T=3.000000kT（Emax=3kT）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 51</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c52">
+        <summary><b>第 52 章</b><span class="claim-count">27 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 52 章 · Smoluchowski 锚与独立重推的 ⟨τ⟩ 一致：引擎 k 对测试重推 k 的比值</th><td>实测 1 参照 1 绝对差 2.76e-9（相对 2.76e-9） 判据 0.001 重推 k=1.5179e-4、引擎 k=1.5179e-4 每步（⟨τ⟩ 网格 20000 点）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 每次重分箱 Σw 严格不变（200 次逐次核对）</th><td>实测 1.998e-15 参照 0.000e+0 绝对差 2.00e-15 判据 1.000e-12 最大相对漂移 2.00e-15、引擎侧 wcons.split 读数 1.97e-15（判据 1e-12）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 端点净跨越之比不会超过 1，且随段长单调不升（τ=首档之比逐位等于 1）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 τ=1 档 ratio=1（比的是同一条链自己）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · nobias 的三个诚实事实：配额、事件数、占据（配额 ≤35% 的上界）</th><td>实测 0.224125 参照 0.000e+0 绝对差 2.24e-1 判据 0.35 配额 22%（上界 35%）、正解 93%</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 精确按箱质量归一且与采样折法一致：Σπ = 1（归一化定义）</th><td>实测 1 公认 1 绝对差 1.22e-15（相对 1.22e-15） 判据 1.000e-9 Σ=1.000000000、箱数 12、最小 9.05e-4、最大 0.4541</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 箱内条件均值可独立重算（梯形法）</th><td>实测 0.001266555 参照 0.000e+0 绝对差 1.27e-3 判据 0.002 逐箱重算条件均值最大不符 1.27e-3（4001 点梯形、12 个箱）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 鞍点与井底：分界面落在垒顶（鞍点 x‡ 对本站标的 0.189）</th><td>实测 0.189 参照 0.189 绝对差 5.55e-17（相对 2.94e-16） 判据 0.005 x‡=0.189000、位垒 5.98kT</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 鞍点与井底：分界面落在垒顶（井底 x 对本站标的 −2.088）</th><td>实测 -2.08775 参照 -2.088 绝对差 2.50e-4（相对 1.20e-4） 判据 0.005 x_well=-2.087750</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 鞍点与井底：分界面落在垒顶（位垒高度对本站标的 5.98kT）</th><td>实测 5.977891 参照 5.98 绝对差 2.11e-3（相对 3.53e-4） 判据 0.05 ΔU=5.9779kT（a=0.12）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · Smoluchowski 锚与独立重推的 ⟨τ⟩ 一致：引擎 k 对测试重推 k 的比值</th><td>实测 1 参照 1 绝对差 2.76e-9（相对 2.76e-9） 判据 0.001 重推 k=1.5179e-4、引擎 k=1.5179e-4 每步（⟨τ⟩ 网格 20000 点）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 锚常数 1.517e-4 对独立重推的 k（相对偏差的上界，本站写的锚）</th><td>实测 0.000598603 参照 0.000e+0 绝对差 5.99e-4 判据 0.02 k_SM=1.5179e-4 对讲义锚 1.517e-4 ⇒ 相对 0.06%</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 扩散系数按 Einstein 关系 D=σ²/2 定义（判据 0＝逐位）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 D=0.03125000、σ=0.25（引擎里 sm.D=0.03125）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 播种：每箱恰好配额个、权重按 π 分配（Σw 对 walker 总数）</th><td>实测 -5.684e-14 参照 0.000e+0 绝对差 5.68e-14 判据 1.000e-9 Σw=72.000000000000、walkers=72</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 播种：每箱恰好配额个、权重按 π 分配（每箱权重对 π̂ 的最大相对误差）</th><td>实测 2.220e-16 参照 0.000e+0 绝对差 2.22e-16 判据 1.000e-9 播种即满足 π̂≡π，最大相对误差 2.22e-16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 普通 MD 对照从井底等权播种（离井底最远的 walker 对 0.3 的上界）</th><td>实测 0.20025 参照 0.000e+0 绝对差 2.00e-1 判据 0.3 全体 72 个 walker 里离井底最远 0.2003（上界 0.3）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 每次重分箱 Σw 严格不变（200 次逐次核对）</th><td>实测 1.998e-15 参照 0.000e+0 绝对差 2.00e-15 判据 1.000e-12 最大相对漂移 2.00e-15、引擎侧 wcons.split 读数 1.97e-15（判据 1e-12）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 每个 walker 的能量都等于 U(x)（合并没有伪造构型）</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 max |u−U(x)| = 0.00e+0（66 个 walker，判据 1e-12）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 占据求和为 1（时间平均的权重比就是概率）</th><td>实测 1 公认 1 绝对差 5.55e-16（相对 5.55e-16） 判据 1.000e-9 Σ占据=1.000000000000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · L1 可由 occ 与 π 独立重算</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 重算 L1=0.0194679186、引擎 0.0194679186（账本判据 ≤0.1）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 端点净跨越之比不会超过 1，且随段长单调不升（τ=首档之比逐位等于 1）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 τ=1 档 ratio=1（比的是同一条链自己）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 长段那一档的跨越比塌到 0.45 以下（对理想 0 的上界）</th><td>实测 0.2666667 参照 0.000e+0 绝对差 2.67e-1 判据 0.45 τ=128 档 ratio=0.2667（上界 0.45）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 平衡比与命中比、锚与 k̂/权重比 都按定义成立：平衡比 = hitsF/hitsR</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 账本 9.7449e-1、重算 9.7449e-1（命中 303.31289366040585/311.2516752383801）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 平衡比与命中比、锚与 k̂/权重比 都按定义成立：垒顶占据比 = occ̄/π̄</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 账本 1.168399、重算 1.168399（箱 6）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 平衡比与命中比、锚与 k̂/权重比 都按定义成立：锚 = (k̂/deep)/k_SM</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 账本 0.781943、重算 0.781943（k̂=1.387e-4、k_SM=1.518e-4）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · Σw 收尾仍等于播种值、walker 数不超过 bins×配额：Σw 互差</th><td>实测 -5.542e-13 参照 0.000e+0 绝对差 5.54e-13 判据 1.000e-9 Σw=72.000000000、播种 72（判据 1e-9）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · 配额行按箱数判（不是权重口径）：engine 与 stats.coverCount 互差</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-15 engine=0.925604167、coverCount=0.925604167</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+          <tr><th scope="row">第 52 章 · nobias 的三个诚实事实：配额、事件数、占据（配额 ≤35% 的上界）</th><td>实测 0.224125 参照 0.000e+0 绝对差 2.24e-1 判据 0.35 配额 22%（上界 35%）、正解 93%</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 52</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c53">
+        <summary><b>第 53 章</b><span class="claim-count">27 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 53 章 · 白化阵满足 W C W = I（这是本页真实踩过的坑：向量按列取）</th><td>实测 9.548e-15 公认 0.000e+0 绝对差 9.55e-15 判据 1.000e-8 判的是 max|W C(0) W − I|</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · CK 的 χ 在纯噪声量级（零假设=1）且与独立重算一致：χ 对本地重算逐位</th><td>实测 0.8925586 参照 0.8925586 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 χ=0.89 最大 z=3.0 条目 144</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 步级关联的 t₁ 与箱矩阵的 t₁ 对上（|比−1|≤0.25）：比值对 1</th><td>实测 0.9360861 参照 1 绝对差 6.39e-2（相对 6.39e-2） 判据 0.25 箱 740 对 步级 790 ⇒ 比 0.936（引擎该行判定=绿）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · TICA 慢时间尺度 ≥ 只用 x 的 Rayleigh 商（变分下界）</th><td>t₁ 553.1 对 x 175.8 步</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 指示函数下 TICA 逐项落回 MSM（两条独立代码路径）：最大逐元差对 0</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-9 最大逐元差 0.0e+0</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 对称化后的 S 严格对称、T 逐行和为 1、元素非负：T 行和对 1 的最大偏差（理想值 0）</th><td>实测 2.220e-16 公认 0.000e+0 绝对差 2.22e-16 判据 1.000e-14 n=12、S 对称偏差 0、负元素 0 个</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · πᵀT=πᵀ 与 π 归一独立重算：最大相对残差（恒等式理想值 0）</th><td>实测 3.897e-16 公认 0.000e+0 绝对差 3.90e-16 判据 1.000e-10 Σπ=1.000000000000000</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · π 的归一性 Σπ=1（归一化定义的理想值 1）</th><td>实测 1 公认 1 绝对差 1.11e-16（相对 1.11e-16） 判据 1.000e-12</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 特征向量满足 M·v=λ·v 且互相正交（白化用到向量，写错方向必炸）：‖Mv−λv‖/‖v‖ 的理想值 0</th><td>实测 1.998e-15 公认 0.000e+0 绝对差 2.00e-15 判据 1.000e-10 最大正交偏差 7.22e-16</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 特征向量的互相正交偏差对 0（正交归一的理想值 0）</th><td>实测 7.216e-16 公认 0.000e+0 绝对差 7.22e-16 判据 1.000e-10</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 白化阵满足 W C W = I（这是本页真实踩过的坑：向量按列取）</th><td>实测 9.548e-15 公认 0.000e+0 绝对差 9.55e-15 判据 1.000e-8 判的是 max|W C(0) W − I|</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 慢时间尺度换算 t=−τ/ln λ 与引擎一致：最大逐位差对 0</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-9 t₁ 引擎 739.672062 本地 739.672062</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · λ₀=1 且谱全为实数（无复共轭对）：λ₀ 对 Perron 根 1</th><td>实测 1 公认 1 绝对差 2.44e-15（相对 2.44e-15） 判据 1.000e-12 对称残差 0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · π̂ 就是计数行和的归一（口径逐字对齐）：max|π̂_引擎 − π̂_本地重算| 对 0</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-15 π 直接由对称化计数重算</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · π̂ 对配分函数的精确按箱质量：L1 达标且逐态对得上：Σmass/total 回到 1</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-9</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 精确按箱质量的 L1 与本地重算逐位（实测＝引擎 piL1）</th><td>实测 0.004294994 参照 0.004294994 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 L1 引擎 0.004295 本地 0.004295</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 最空态转出计数：引擎与本地逐字同一数</th><td>实测 1405 参照 1405 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 st.minRow=1405 M.minRow=1405</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · CK 的 χ 在纯噪声量级（零假设=1）且与独立重算一致：χ 对本地重算逐位</th><td>实测 0.8925586 参照 0.8925586 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 χ=0.89 最大 z=3.0 条目 144</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · CK 的最大 z 对本地重算逐位</th><td>实测 3.023233 参照 3.023233 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 最大 z 引擎 3.02 本地 3.02</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 隐含时间尺度跨 lag 走平（取最长两档对比）：最长档 t₁ 对次长档 t₁</th><td>实测 708.2228 参照 711.2702 绝对差 3.05e+0（相对 4.28e-3） 判据 56.90162 lag=320 对 lag=160：708.2 对 711.3，比 0.996</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 步级关联的 t₁ 与箱矩阵的 t₁ 对上（|比−1|≤0.25）：比值对 1</th><td>实测 0.9360861 参照 1 绝对差 6.39e-2（相对 6.39e-2） 判据 0.25 箱 740 对 步级 790 ⇒ 比 0.936（引擎该行判定=绿）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · A 侧占据与两态 lumping 的 π_B 一致（同一分界面）：p_B 对 π_right</th><td>实测 0.04621528 参照 0.04676837 绝对差 5.53e-4（相对 1.18e-2） 判据 0.01 p_B=0.0462 对 π_right=0.0468</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · TICA 谱：λ₀≈1 且其余全在 (−1,1) 内（白化没炸）：λ₀ 对 1</th><td>实测 0.9996668 公认 1 绝对差 3.33e-4（相对 3.33e-4） 判据 0.001 λ=[0.999667 0.930235 0.033677 0.002696]</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 指示函数下 TICA 逐项落回 MSM（两条独立代码路径）：最大逐元差对 0</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-9 最大逐元差 0.0e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 跨链不成对：每条链的产出段独立重数：每链 visits 对名义 steps</th><td>实测 120000 参照 120000 绝对差 0.00e+0（相对 0.00e+0） 判据 120000 每链 120000 对 名义 120000（链切换后访问计数按链归零）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 课文里的读数是量出来的而不是编的：箱矩阵 t₁ 对课文记的 740</th><td>实测 739.6721 参照 740 绝对差 3.28e-1（相对 4.43e-4） 判据 30 实测 740 步</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+          <tr><th scope="row">第 53 章 · 课文里的读数是量出来的而不是编的：步级关联 t₁ 对课文记的 790</th><td>实测 790.1752 参照 790 绝对差 1.75e-1（相对 2.22e-4） 判据 60 实测 790 步</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 53</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c54">
+        <summary><b>第 54 章</b><span class="claim-count">20 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 54 章 · delta method 换算与独立重算逐位一致：ΔA=−T ln(m_B/m_A) 对 0</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-14 三组配置 (0.48,0.05,400,40,0.15)/(0.9,0.02,900,20,0.1)/(0.3,0.3,7,11,0.15)</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · 参考 ΔA 与独立玻尔兹曼积分相符（不用引擎函数）：引擎参考 ΔA 对独立网格积分</th><td>实测 0.4606422 参照 0.4606311 绝对差 1.11e-5（相对 2.41e-5） 判据 0.0002 独立网格 0.4606 对引擎 0.4606（N=200001、dx=9.00e-5）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · 门槛对算力单调：预算 ×4 后常规 MD 进表且落在参考 ±3σ 内</th><td>se 0.124→0.060ε、z -0.2</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · 两两 z 矩阵与独立重算一致（只用可比腿）</th><td>最打架 2.02σ（remd↔wtmeta）</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · bars.inflated 量的是口径：最窄的腿也被自相关撑宽 ≥1.5 倍</th><td>各腿 se/se_naive 7.10 10.26 2.51 16.93 86.91 25.38，最小 2.51</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · fair 模式算力极差在 16× 内、uneven 当场破</th><td>fair 14.5× 对 uneven 48.5×</td><td>✓ 本轮判绿　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · delta method 换算与独立重算逐位一致：ΔA=−T ln(m_B/m_A) 对 0</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-14 三组配置 (0.48,0.05,400,40,0.15)/(0.9,0.02,900,20,0.1)/(0.3,0.3,7,11,0.15)</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · delta method 的误差棒公式 se=T√(1/n_A+1/n_B) 对 0</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-14</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · split 的三块质量互斥且和为 1（等权与带权同一函数）：等权三块之和回到 1</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · split 的带权三块之和回到 1（归一定义）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · split 等权 A 侧质量 = 2/7（7 个点里 2 个在 A 侧）</th><td>实测 0.2857143 公认 0.2857143 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · split 等权 B 侧质量 = 2/7</th><td>实测 0.2857143 公认 0.2857143 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · split 带权 A 侧质量 = 2/14（权重口径把 A 侧压到 2/14）</th><td>实测 0.1428571 公认 0.1428571 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · split 带权 B 侧质量 = 6/14（权重口径把 B 侧抬到 6/14）</th><td>实测 0.4285714 公认 0.4285714 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · 参考 ΔA 与独立玻尔兹曼积分相符（不用引擎函数）：引擎参考 ΔA 对独立网格积分</th><td>实测 0.4606422 参照 0.4606311 绝对差 1.11e-5（相对 2.41e-5） 判据 0.0002 独立网格 0.4606 对引擎 0.4606（N=200001、dx=9.00e-5）</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · 独立玻尔兹曼积分的左质量与参考一致</th><td>实测 0.9397225 参照 0.9397432 绝对差 2.07e-5（相对 2.20e-5） 判据 0.0002 左质量 独立 0.9397 对 引擎 0.9397</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · 参考垒高与两侧质量对得上第 46/47 章的解析件：左质量逐位</th><td>实测 0.9397225 参照 0.9397225 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · 参考右质量与第 46/47 章解析件逐位</th><td>实测 0.04358167 参照 0.04358167 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · 参考垒高与第 46/47 章解析件逐位</th><td>实测 0.8940793 参照 0.8940793 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：本站参考记录，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+          <tr><th scope="row">第 54 章 · nosem 模式里撑宽倍数恰为 1（这一行的定义就是它）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 min(se/seNaive)</td><td>✓ 本轮判绿　装载层闭合比较行（期望值出处：公认，自动登记）　重跑：<code>node _mdtests.js 54</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      </div>
+    </section>
+
+
+
+
+  </main>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

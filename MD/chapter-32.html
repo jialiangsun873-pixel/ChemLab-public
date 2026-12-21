@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MD Lab · PIMD 与 Ring Polymer</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="32">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">研究级扩展实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：chapter.js</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" role="img" aria-label="PIMD bead 与闭合路径视图"></canvas></div>
+        <div class="controls">
+          <div class="control"><label>环聚合物时间步 <output id="dtValue">0.008</output></label><input id="dt" type="range" min="0.002" max="0.060" step="0.002" value="0.008"></div>
+          <div class="control"><label>温度 T <output id="temperatureValue">1.00</output></label><input id="temperature" type="range" min="0.20" max="2.00" step="0.05" value="1.00"></div>
+          <div class="control"><label>bead 数 P <output id="cutoffValue">16</output></label><input id="cutoff" type="range" min="1" max="32" step="1" value="16"></div>
+        </div>
+        <div id="metrics" class="metrics"><div class="metric"><span>步数</span><strong id="stepMetric">0</strong></div><div class="metric"><span>质心 q̄</span><strong id="energyMetric">0.00</strong></div><div class="metric"><span>路径展宽</span><strong id="tempMetric">0.00</strong></div><div class="metric"><span>环聚合物能量</span><strong id="speedMetric">0.00</strong></div></div>
+        <canvas id="chartCanvas" role="img" aria-label="PIMD 质心、路径展宽、物理势能和弹簧能历史曲线"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="../_graphics.js?v=20261220B"></script>
+<script src="chapter.js?v=20261220D"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

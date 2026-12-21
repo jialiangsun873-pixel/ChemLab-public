@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QM Lab · 从零开发第一性原理电子结构引擎</title>
+  <link rel="stylesheet" href="styles.css?v=20260921">
+<link rel="stylesheet" href="practice.css?v=20261220B"><link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body>
+  <main class="home-shell">
+    <header class="home-hero">
+      <div class="sister-nav"><a href="../index.html">← 物理引擎实验室</a><span> · <a href="../learning-path.html">零基础导读（按依赖排的路线）</a></span><span>七站一条链路：电子结构 → 力与轨迹 → 反应动力学 → 多体波函数 → 用数据代替方程 → 连续介质的场 → 用随机数造系综与临界点。姊妹站：<a href="../MD/index.html">MD Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab（科学机器学习）</a> · <a href="../CFD/index.html">CFD Lab 数值流体</a> · <a href="../MC/index.html">MC Lab 蒙特卡洛与统计物理</a></span></div>
+      <div class="eyebrow">QM LAB · FROM FIRST PRINCIPLES</div>
+      <h1>从零开发一个第一性原理电子结构引擎</h1>
+      <p>这不是先推完薛定谔方程再放动画，而是在软件开发过程中理解量子化学：每一章都实现一个小模块——传播子、对角化、矩阵元、自洽循环——运行一个可验证实验，再用能量、密度和收敛曲线解释它为什么成立。</p>
+    </header>
+    <nav class="qm-entry"><a href="topic-methods.html"><b>理论方法与基组</b><span>选软件，生成输入文件 →</span></a><a href="topic-methods.html?chapter=13">DFT 单点能</a><a href="topic-methods.html?chapter=16">结构优化与频率</a><a href="topic-methods.html?chapter=21">电离能</a></nav>
+    <section class="course-roadmap" aria-label="课程开发路线">
+      <div class="roadmap-heading"><div><div class="eyebrow">COURSE PIPELINE</div><h2>一条从波函数到 ab initio、DFT 与量子计算的开发路线</h2></div><p>每个阶段把前一阶段的输出继续用起来：FFT 传播子服务于隧穿实验，Jacobi 对角化服务于 LCAO 与 SCF，SCF 轨道服务于 CI 与 MP2，玩具 xc 泛函暴露 DFT 的边界，高斯分子积分让引擎算出可对标教科书的 H₂、并进一步优化几何、预测振动频率，最终在量子比特上重演同一个变分原理。</p></div>
+      <div class="roadmap-grid">
+        <a class="roadmap-stage" href="chapter-00.html"><span>A · 第 0-2 章</span><strong>波函数引擎</strong><small>复数网格态、split-operator 传播、范数与能量守恒对账</small></a>
+        <a class="roadmap-stage" href="chapter-03.html"><span>B · 第 3-4 章</span><strong>本征问题与散射</strong><small>虚时冷却求基态、波包隧穿与吸收边界探测</small></a>
+        <a class="roadmap-stage" href="chapter-05.html"><span>C · 第 5-6 章</span><strong>基组、变分与解析解</strong><small>矩阵化薛定谔方程、基组收敛台阶、氢原子闭式解对照</small></a>
+        <a class="roadmap-stage" href="chapter-07.html"><span>D · 第 7-9 章</span><strong>分子、SCF 与相关能</strong><small>H₂⁺ LCAO 势能曲线、Hartree 自洽场、组态相互作用级联</small></a>
+        <a class="roadmap-stage" href="chapter-10.html"><span>E · 第 10 章</span><strong>走向量子计算机</strong><small>Jordan-Wigner 映射、参数化 ansatz、含噪声测量下的 VQE</small></a>
+        <a class="roadmap-stage" href="chapter-11.html"><span>F · 第 11-13 章</span><strong>泛函与近似的边界</strong><small>自相互作用误差、MP2 与 FCI 收敛对决、Kohn-Sham DFT 玩具泛函</small></a>
+        <a class="roadmap-stage" href="chapter-14.html"><span>G · 第 14-15 章</span><strong>真实 ab initio 引擎</strong><small>高斯乘积定理、四类分子积分闭式、H₂ RHF 对标教科书与解离危机的 FCI 拯救</small></a>
+        <a class="roadmap-stage" href="chapter-16.html"><span>H · 第 16 章</span><strong>性质计算：优化与光谱</strong><small>势能面外循环、牛顿步几何优化、力常数与振动频率对标实验</small></a>
+        <a class="roadmap-stage" href="chapter-17.html"><span>I · 第 17 章</span><strong>动力学：与 MD 握手</strong><small>Ehrenfest 电子-核耦合传播、玻尔振荡、能量守恒对账</small></a>
+        <a class="roadmap-stage" href="chapter-18.html"><span>J · 第 18 章</span><strong>响应性质：有限场极化率</strong><small>加一行 F·z 重解 SCF，量出电子云软硬与红外选择定则</small></a>
+        <a class="roadmap-stage" href="chapter-19.html"><span>K · 第 19 章</span><strong>异核世界：HeH⁺</strong><small>不对称拯救 RHF 解离极限，永久偶极点亮红外，Mulliken 电荷分账</small></a>
+        <a class="roadmap-stage" href="chapter-20.html"><span>L · 第 20 章</span><strong>完备基极限：基组阶梯</strong><small>嵌套 even-tempered 阶梯上变分单调收敛，逐级结清 Rₑ/ωₑ/能量三张基组账单</small></a>
+        <a class="roadmap-stage" href="chapter-21.html"><span>M · 第 21 章 终章</span><strong>电离能：从轨道到谱</strong><small>Koopmans、垂直与绝热三个定义，双势能面直接对齐实验</small></a>
+        <a class="roadmap-stage" href="chapter-22.html"><span>N · 第 22 章 附录</span><strong>毕业桥：对接真实软件</strong><small>PySCF/Psi4/ORCA 生态地图，模块级对照表与"算法差 vs 模型差"对账台</small></a>
+        <a class="roadmap-stage active" href="chapter-23.html"><span>O · 第 23 章</span><strong>误差预算：双轴决算</strong><small>方法轴与基组轴放上同一张秤——"换基组还是换方法"从此有据可依</small></a>
+      </div>
+      <div class="advanced-roadmap"><span>姊妹课程：MD Lab 从牛顿方程走到路径积分核；本课程从薛定谔方程走到量子计算——两边共用同一套"先实现、再验证"的开发方法。</span><span><a href="topic-methods.html">方法与基组全景 →</a> <a href="anchor-board.html">课程账本·数值锚点 →</a> <a href="https://arxiv.org/abs/1701.00650" rel="noopener">VQE 综述（arXiv）→</a> <a href="https://doxqs.ufl.edu/projects/esqc/" rel="noopener">精确量子化学 →</a></span></div>
+    </section>
+    <section class="course-grid" aria-label="课程章节">
+      <a class="course-card featured" href="chapter-00.html"><span>第 0 章</span><h2>如何使用这门开发型课程</h2><p>认识波函数网格、单步、运行、参数和守恒量对账。</p><b>开始学习 →</b></a>
+      <a class="course-card" href="chapter-01.html"><span>第 1 章</span><h2>波函数、复数概率幅与动量谱</h2><p>|ψ|²、傅里叶动量谱与不确定性关系。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-02.html"><span>第 2 章</span><h2>时间演化与 split-operator 方法</h2><p>三步 FFT 完成一次量子推广，验证波包扩散公式。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-03.html"><span>第 3 章</span><h2>本征态、虚时传播与基态投影</h2><p>把时间换成虚数：任意初态自动冷却到基态。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-04.html"><span>第 4 章</span><h2>量子隧穿：低于势垒也有透射</h2><p>波包散射、指数衰减尾巴与吸收边界探测器。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-05.html"><span>第 5 章</span><h2>变分原理与基组展开</h2><p>把量子力学写成矩阵本征值问题，看 E₀(M) 单调收敛。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-06.html"><span>第 6 章</span><h2>氢原子：能级、径向分布与节点定理</h2><p>解析解当"标准答案"，校准引擎与直觉。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-07.html"><span>第 7 章</span><h2>H₂⁺：LCAO 与化学键的量子起源</h2><p>2×2 广义本征值扫出成键/反键势能曲线。</p><b>进入分子实验室 →</b></a>
+      <a class="course-card" href="chapter-08.html"><span>第 8 章</span><h2>SCF：当哈密顿量依赖于它自己的解</h2><p>Hartree 平均场自洽循环，一切量子化学程序的心脏。</p><b>进入自洽场实验室 →</b></a>
+      <a class="course-card" href="chapter-09.html"><span>第 9 章</span><h2>相关能：从 Hartree-Fock 到组态相互作用</h2><p>把双激发组态一块块加进变分空间，看相关能落回来。</p><b>进入 CI 实验室 →</b></a>
+      <a class="course-card" href="chapter-10.html"><span>第 10 章 · 量子计算篇</span><h2>VQE：把分子放在量子比特上</h2><p>哈密顿量映射、参数化线路、含噪声测量下的变分收敛。</p><b>进入量子计算实验室 →</b></a>
+      <a class="course-card" href="chapter-11.html"><span>第 11 章 · 研究级扩展</span><h2>自相互作用误差</h2><p>单电子实验台：Hartree 的虚假自排斥 ½J 与精确交换的逐项抵消。</p><b>进入误差实验室 →</b></a>
+      <a class="course-card" href="chapter-12.html"><span>第 12 章 · 研究级扩展</span><h2>MP2：一步拿下相关能</h2><p>微扰部分和 vs FCI 变分阶梯，看非变分方法何时砸穿安全带。</p><b>进入微扰实验室 →</b></a>
+      <a class="course-card" href="chapter-13.html"><span>第 13 章 · 研究级扩展</span><h2>Kohn-Sham DFT：泛函黑箱</h2><p>一个 λ 的玩具泛函，拧出 DFT 的全部力量与全部脆弱。</p><b>进入泛函实验室 →</b></a>
+      <a class="course-card" href="chapter-14.html"><span>第 14 章 · 真实 ab initio</span><h2>高斯基组与分子积分</h2><p>STO-3G 四类解析积分，把 H₂ RHF 算到和教科书逐位吻合。</p><b>进入第一性原理引擎 →</b></a>
+      <a class="course-card" href="chapter-15.html"><span>第 15 章 · 真实 ab initio</span><h2>解离危机与最小 FCI</h2><p>拉断 H₂：RHF 的 50% 离子项误差与 {σg²,σu²} 的拯救。</p><b>进入断键实验室 →</b></a>
+      <a class="course-card" href="chapter-16.html"><span>第 16 章 · 性质计算</span><h2>几何优化与振动频率</h2><p>把 RHF 挂进外循环：牛顿步找 Rₑ，二阶导出 ωₑ，直接对标实验。</p><b>进入优化台 →</b></a>
+      <a class="course-card" href="chapter-17.html"><span>第 17 章 · 动力学</span><h2>Ehrenfest 电子-核动力学</h2><p>电子走薛定谔、核走牛顿：把电子塞进反键轨道，看分子当场飞散。</p><b>进入非绝热实验室 →</b></a>
+      <a class="course-card" href="chapter-18.html"><span>第 18 章 · 响应性质</span><h2>极化率与红外选择定则</h2><p>有限场法测电子云软硬；同核 H₂ 的 μ(R)≡0 让它红外隐身。</p><b>进入光谱实验室 →</b></a>
+      <a class="course-card" href="chapter-19.html"><span>第 19 章 · 异核世界</span><h2>HeH⁺：宇宙第一分子</h2><p>轨道能级不对称让 RHF 自动正确解离，永久偶极点亮红外带。</p><b>进入异核实验室 →</b></a>
+      <a class="course-card" href="chapter-20.html"><span>第 20 章 · 完备基极限</span><h2>基组阶梯与 CBS 外推</h2><p>1→7 个高斯逐级爬：变分单调、收益递减、看见算不到的极限。</p><b>进入收敛阶梯 →</b></a>
+      <a class="course-card" href="chapter-21.html"><span>第 21 章 · 终章</span><h2>电离能的三个定义</h2><p>Koopmans vs 垂直 vs 绝热：一张双势能面图收束整门课。</p><b>进入终章 →</b></a>
+      <a class="course-card featured" href="chapter-22.html"><span>第 22 章 · 附录</span><h2>毕业桥：对接真实软件</h2><p>你的 21 章引擎 ≈ PySCF 前五行；模块对照表 + 算法差 vs 模型差对账台。</p><b>毕业上路 →</b></a>
+      <a class="course-card next-frontier" href="chapter-23.html"><span>第 23 章 · 误差预算</span><h2>换基组还是换方法？</h2><p>两条误差轴放上同一张秤：HF 地板、MP2 平台、FCI 斜坡各归谁管。</p><b>进入决算台 →</b></a>
+    </section>
+  </main>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script><script src="../_visuals.js?v=20261220E"></script>
+<script src="practice.js?v=20261220D"></script><script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

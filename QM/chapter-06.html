@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QM Lab · 氢原子：能级、径向分布与节点定理</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="practice.css?v=20261220B"><link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="6">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">解析体系实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（FFT / split-operator / 虚时传播 / Jacobi 对角化 / DVR 网格）
+课程与实验控制器：chapters-a.js、chapters-b.js
+运行、暂停、单步和重置控件由 engine.js 的 QM.boot 装配。</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="量子模拟实验窗口"></canvas></div>
+        <div class="controls"><div class="control"><label>主量子数 n <output id="nValue">2</output></label><input id="n" type="range" min="1" max="4" step="1" value="2"></div><div class="control"><label>角量子数 l <output id="lValue">0</output></label><input id="l" type="range" min="0" max="3" step="1" value="0"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>Eₙ (Ha)</span><strong id="m1">—</strong></div><div class="metric"><span>⟨r⟩ (a₀)</span><strong id="m2">—</strong></div><div class="metric"><span>径向节点</span><strong id="m3">—</strong></div><div class="metric"><span>ΔE → 1s</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="170" role="img" aria-label="物理量历史曲线"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220C"></script><script src="chapters-b.js?v=20261220A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_line-notes.js?v=20261220B"></script><script src="practice.js?v=20261220D"></script><script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

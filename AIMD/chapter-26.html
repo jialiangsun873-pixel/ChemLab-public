@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMD Lab · 低秩的账：方向数、符号，和一个被闭式判死刑的 56 维读数</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="26">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">秩、符号与假读数 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（AM.plot / AM.frame / AM.RS.lnQ·qFromQ·postOf·postVar / AM.jacobi / AM.chol / AM.BX.box·machine）
+本章新增 AM.LR——"秩的账"三件套，全部是可复用的线性代数，不含任何近似：
+  AM.LR.acc(P, m) —— 后验 Σ＝A⁻¹ 的账本：逐格杠杆 ℓ_j＝1−Σ_jj/(α m_j)（Σ_jj 走两条独立通路：Cholesky 列解 对 Woodbury 的 α m_j−gᵗC⁻¹g）、
+    白化收缩矩阵 G＝P^{1/2}(diag(α m)−Σ)P^{1/2} 的谱与迹（tr G＝Σℓ＝数据买到的方向数）、
+    相关度量 B＝I−R 的惯性（正支／负支／tr B≡0）、非对角部分 Off(Σ) 的秩、R 的本征谱（针的谱版本 √λ_min）；
+  AM.LR.sov(R, nu, tol) —— 分离变量那台机器本身：R＝I−VβVᵗ 截断到 β＞tol，x＝w＋Vk y、w 当独立，
+    同时交出"留下的正支质量"与"丢掉的正质量"（tr(I−R)≡0 ⇒ 两者恒等），这样它的错可以在有闭式的地方当场量出来；
+  AM.LR.maxPivot(R) —— 22/23/25 章那把静态贪心，顺手记每一步之后剩余块的最大条件相关（解耦体检）
+对照通路（本章处处拿它打假）：23 章的条件连乘 E_Q[Π Q(a_j)]、25 章的 AM.BX 区间机器、p＝2 的闭式 1/4＋arcsin(ρ)/2π
+本章不做的事：Genz 的自适应二分／递归分割（那条才可能真的收窄 25 章的口）、把约束旋到 G 的值域上的锥积分、
+  认证宽度随子集位置的下界（引理 2^−p 没用上"选在哪几格"的信息）、tr G 与体积之间那条不等式</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="400" role="img" aria-label="上横条：本档进度（档 4 沿 p 阶梯走）；上左与上右随档位变：档 0＝白化收缩矩阵的本征值阶梯／逐格杠杆的位置剖面；档 1＝I−R 的谱（正支与负支分色）／截断账的两根柱（留下 对 丢掉）；档 2＝最大主元序的条件 sd 剖面／独立尾近似随 p 的代价；档 3＝p＝2 各 ρ 档闭式对 SoV 读数／误差与误差的 se 倍数；档 4＝四把选格尺子的认证上下界／覆盖率与最大单盒体积对 2^−p"></canvas></div>
+        <div class="controls"><div class="control"><label>档（0 方向数随旋钮的账 · 1 符号与截断的账 · 2 没有自由因子 · 3 一个假读数的解剖 · 4 换子集＝换墙） <output id="modValue"></output></label><input id="mod" type="range" min="0" max="4" step="1" value="0"></div><div class="control"><label>相对噪声（档 0 沿它走阶梯 0.5→30 %） <output id="nsValue"></output></label><input id="ns" type="range" min="0" max="30" step="0.5" value="1"></div><div class="control"><label>Matsubara 行数 M（数据项的秩上限；阶梯 6→48） <output id="MValue"></output></label><input id="M" type="range" min="6" max="48" step="6" value="24"></div><div class="control"><label>温度 T（K；Matsubara 间隔 2πk_BT） <output id="TValue"></output></label><input id="T" type="range" min="100" max="800" step="50" value="300"></div><div class="control"><label>真线宽 γ（= 1e-4 + v·2e-5） <output id="gamValue"></output></label><input id="gam" type="range" min="0" max="24" step="1" value="20"></div><div class="control"><label>截断阈值 tol（10⁻²→10⁻¹⁰，β＞tol 的方向留下） <output id="tolValue"></output></label><input id="tol" type="range" min="0" max="4" step="1" value="2"></div><div class="control"><label>档 4 每把尺子的刀数（800→12800，按 p² 封顶） <output id="budValue"></output></label><input id="bud" type="range" min="0" max="2" step="1" value="1"></div></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>第一条账（秩）</span><strong id="m1">—</strong></div><div class="metric"><span>第二条账（符号）</span><strong id="m2">—</strong></div><div class="metric"><span>第三条账（谁被量死了）</span><strong id="m3">—</strong></div><div class="metric"><span>代价与口径</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="300" role="img" aria-label="四格随档位变：档 0＝tr G 随 M（对 y＝M 那条假想线）／随噪声／随温度与线宽／两条数法之差与秩；档 1＝Off(Σ) 的本征谱／对角 1/(1−ℓ) 对 1／R 的本征值升序／符号账的八行字；档 2＝消元路上剩余块最大相关／下三角每行非零系数／偏差对 0.13·p／头尾相关与尾的抖动；档 3＝ρ 档的绝对错／错的 se 倍数／56 维那条曲线的 cv 与 se／被丢质量随 tol；档 4＝上下界随 p／覆盖率与最大盒对 2^−p／定理比读数松多少／杠杆剖面并把选中的格标出来"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261011A"></script><script src="chapters-c.js?v=20261011A"></script><script src="chapters-d.js?v=20261011A"></script><script src="chapters-e.js?v=20261011A"></script><script src="chapters-f.js?v=20261011A"></script><script src="chapters-g.js?v=20261011A"></script><script src="chapters-h.js?v=20261011A"></script><script src="chapters-i.js?v=20261011A"></script><script src="chapters-j.js?v=20261011A"></script><script src="chapters-k.js?v=20261011A"></script><script src="chapters-l.js?v=20261011A"></script><script src="chapters-m.js?v=20261011A"></script><script src="chapters-n.js?v=20261011A"></script><script src="chapters-o.js?v=20261011A"></script><script src="chapters-p.js?v=20261011A"></script><script src="chapters-q.js?v=20261011A"></script><script src="chapters-r.js?v=20261011A"></script><script src="chapters-s.js?v=20261011A"></script><script src="chapters-t.js?v=20261011A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

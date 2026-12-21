@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MC Lab · 课程账本：全 9 页 · 172 项数值锚点</title>
+  <link rel="stylesheet" href="styles.css?v=20261006F"><link rel="stylesheet" href="lesson.css?v=20261006F">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"><style>
+/* 分级跳转：账本页 267 行不该靠滚；nav 被 _motion.js 明确排除，不参与渐入，永远可见 */
+.stage-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 6px; }
+.stage-jump a { font: inherit; font-size: .78rem; text-decoration: none; color: #b9cbe6;
+  border: 1px solid #24395e; border-radius: 999px; padding: 4px 11px; background: rgba(13, 24, 43, .6); }
+.stage-jump a:hover { color: #eaf3ff; border-color: #55d9ef; }
+.stage-jump a b { color: #7fe3f2; font-weight: 600; margin-left: 5px; font-variant-numeric: tabular-nums; }
+.stage-jump a.sub { border-style: dashed; font-size: .74rem; }
+.stage-jump a.sub::before { content: "└ "; color: #6b83a8; }
+.topic-section { scroll-margin-top: 14px; }
+tr[id] { scroll-margin-top: 14px; }</style></head>
+<body>
+  <main class="topic-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">THE VERIFICATION LEDGER</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a></span></div>
+    <header class="topic-hero">
+      <div>
+        <div class="eyebrow">全 9 页 · 172 项锚点</div>
+        <h1>课程账本：随机过程里没有"看着收敛"这回事</h1>
+        <p>蒙特卡洛最难验：它产出的是分布，而分布可以无限接近却从不等于样本；任何一次运行都能"看起来平了"。所以本站每一章的每个数字都必须先撞一条定理、一个可全举的小盒子，或者一套独立动力学。本页把锚点连同<b>引擎实算值</b>一起列出——全部可在浏览器里逐条复现，不含任何外部科学计算库。</p>
+      </div>
+      <div class="topic-hero-actions">
+        <a class="topic-action primary" href="chapter-01.html">细致平衡怎么审</a>
+        <a class="topic-action" href="../CFD/anchor-board.html">CFD 站账本</a>
+      </div>
+    </header>
+    <nav class="stage-jump" aria-label="账本分级跳转">
+      <a href="#stage-a">A · 随机数与统计检验（第 0 章）<b>11</b></a> <a href="#stage-b">B · 一维环：全举、谱与细致平衡（第 1 章）<b>8</b></a> <a href="#stage-c">C · 二维 Ising：枚举、两种动力学与 Onsager（第 2 章）<b>8</b></a> <a href="#stage-d">D · 有限尺寸标度与动力学指数（第 3、4 章）<b>9</b></a> <a href="#stage-e">E · Wang–Landau 与重加权（第 5 章）<b>6</b></a> <a href="#stage-f">F · 一阶相变与遍历性破缺（第 6 章）<b>20</b></a> <a href="#stage-g">G · 自避行走与采样器体检（第 7 章）<b>14</b></a> <a href="#stage-h">H · 成核与首通时间（第 8 章）<b>12</b></a> <a href="#stage-fb">F · 承重判据（计入锚点）<b>84</b></a>
+      <a class="sub" href="#claim-f-c0">第 0 章<b>7</b></a> <a class="sub" href="#claim-f-c1">第 1 章<b>14</b></a> <a class="sub" href="#claim-f-c2">第 2 章<b>8</b></a> <a class="sub" href="#claim-f-c3">第 3 章<b>6</b></a> <a class="sub" href="#claim-f-c4">第 4 章<b>8</b></a> <a class="sub" href="#claim-f-c5">第 5 章<b>7</b></a> <a class="sub" href="#claim-f-c6">第 6 章<b>12</b></a> <a class="sub" href="#claim-f-c7">第 7 章<b>9</b></a> <a class="sub" href="#claim-f-c8">第 8 章<b>13</b></a>
+    </nav>
+    <script>(function(){var n=document.querySelector(".stage-jump");if(!n)return;n.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var id=(a.getAttribute("href")||"").slice(1);var el=document.getElementById(id);if(!el)return;e.preventDefault();var d=el.closest?el.closest("details"):null;if(d)d.open=true;el.scrollIntoView({behavior:"instant",block:"start"});history.replaceState(null,"","#"+id);});})();</script>
+    
+    
+
+    <section class="topic-principles" aria-label="三条对账纪律">
+      <div><span>01 先能全举，再谈采样</span><strong>把参考解做穷</strong><p>一维环 2^L 个态、二维 4×4 的 65536 个态全部枚举：g(E)、(E,|M|) 联合表、−∂lnZ/∂β 都是精确整数运算。L 一大就没有裁判了——这时才退到"两种动力学互证"。</p></div>
+      <div><span>02 恒等式优先于收敛</span><strong>本账本出现七次</strong><p>细致平衡 ⟹ ln ĝ+βE 必须回到 ln g；Perron λ₁=1；⟨σ_iσ_j⟩=P(i↔j) 把 χ 写成团簇二阶矩；Parseval 式的 2·C(L,k)；1−e^{−2βc}=2−√2；Onsager 的 1/8；扁直方图的 min/avg。</p></div>
+      <div><span>03 采样对了，估计器还是能错</span><strong>第 0、1 章的两课</strong><p>RANDU 一维 χ²=55.2 完美通过，三维只落在 43 个平面上；τ_int 的 3τ 窗缺 0.71，把样本乘 8 倍还缺 0.53——它不是噪声。"多跑一会儿"治不了这两类病。</p></div>
+    </section>
+
+    <section id="stage-a" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE A · 随机数与统计检验（第 0 章）</div><h2>先证明手里的数能用</h2></div><p>这一层不过关，后面每一条恒等式都只是在测量发生器的缺陷。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">u() 的一维均匀性（0）</th><td>χ²=94.2（100 桶、40 万个数）</td><td>χ²_{99}：99±14.1</td><td>✓ 落在 1σ 内；mulberry32 通过</td></tr>
+          <tr><th scope="row">桶计数的泊松比（0）</th><td>Var/Mean = 0.9511</td><td>1（Poisson(E)）</td><td>✓ 免费拿到第二条判据，测的是桶间独立性</td></tr>
+          <tr><th scope="row">极化法的三矩（0）</th><td>sd=0.99980 · g₁=0.0030 · g₂=−0.0030</td><td>1 · 0 · 0</td><td>✓ 成对缓存写坏时 sd 会跳到 1/√2 或 √2，而 g₁、g₂ 察觉不到</td></tr>
+          <tr><th scope="row">中心极限定理（0）</th><td>批量均值 sd=3.7440×10⁻² · g₂=−0.0124</td><td>σ/√60=3.7268×10⁻² · 0</td><td>✓ 差 0.46 %；形状与标度同时到位</td></tr>
+          <tr><th scope="row">LCG 的截断与低位周期（0）</th><td>2 万次抽样 17182 个不同值；bit0 严格交替；低 3 位只有 8 个值</td><td>上限 2¹⁶；低 k 位周期 2^k</td><td>✓ 取高 16 位修掉了低位，修不掉 2¹⁶ 的输出上限</td></tr>
+          <tr><th scope="row">LCG mod 2¹⁶ 的周期（0）</th><td>χ²=11.7（64 桶、9.8 万个数，期望 63±11）；首次重复 @65537</td><td>满周期 2¹⁶ ⇒ 65537</td><td>✓ <b>低 4.6σ 也是拒绝</b>：确定性轮换让每桶几乎一样高</td></tr>
+          <tr><th scope="row">RANDU 的三维格结构（0）</th><td>一维 χ²=55.2 通过；(9,−6,1) 组合只给 15 个不同值（900 组三元）</td><td>a²≡6a−9 (mod 2³¹) ⇒ 43 个平面</td><td>✓ mulberry32 同口径给 898/900 ⇒ 没有任何短整数关系</td></tr>
+          <tr><th scope="row">AR(1) 的自相关时间（0）</th><td>12 条独立链平均 8.789±0.043</td><td>同 3τ 窗的不动点 8.919</td><td>✓ 差 1.5 %；<b>跟全求和的 9.50 比就错了</b>——见 OPEN ITEMS 第三笔</td></tr>
+          <tr><th scope="row">块平均的平台（0）</th><td>bs=1→4.1e-3，bs=1024→1.64e-2（nb=58）</td><td>朴素 4.07e-3 × √((1+ρ)/(1−ρ))=4.36 ⇒ 1.77e-2</td><td>✓ 差 7 %；曲线一条：先爬到平台再抖</td></tr>
+          <tr><th scope="row">bootstrap 的天真（0）</th><td>4.16×10⁻³</td><td>朴素 4.07×10⁻³，真值 1.77×10⁻²</td><td>✓ 相关序列上它和朴素值一起低估 4.3 倍</td></tr>
+          <tr><th scope="row">Gelman–Rubin R̂（0）</th><td>同一条链对半切 1.0001；两条独立链 0.9999</td><td>1</td><td>✓ 判据本身不敏感 ⇒ 只能当辅助，不能当主锚</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-b" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE B · 一维环：全举、谱与细致平衡（第 1 章）</div><h2>唯一能把"马尔可夫链"整块写下来的地方</h2></div><p>2^L 个态 ⇒ 转移矩阵、Perron 特征值、精确 C(t) 全是线代。采样的责任只剩一件事：对上它。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">转移矩阵配枚举（1）</th><td>L=4/8 × β=0.2/0.6：⟨E⟩ 差 ≤1×10⁻⁶ · Cv 差 ≤3×10⁻⁶</td><td>Z=λ₊^L+λ₋^L 的解析导数</td><td>✓ 两条独立路径给出同一个 lnZ 导数</td></tr>
+          <tr><th scope="row">畴壁的组合恒等式（1）</th><td>L=16：9 个可达能级逐个等于 2·C(16,k)，奇数 k 一个都没有</td><td>g(−L+2k)=2·C(L,k)，k 偶</td><td>✓ 最大一项 2·C(16,8)=51480 也在 64 位整数里精确</td></tr>
+          <tr><th scope="row">微正则 vs 正则（1）</th><td>½ln((L−k)/k) 对 β 的相对误差：4.26 % / 1.07 % / 0.27 %（L=16/64/256）</td><td>0（L→∞）</td><td>✓ 按 1/L 收敛；有限盒子里两个系综本来就不等</td></tr>
+          <tr><th scope="row">Perron 特征值（1）</th><td>λ₁ = 1.000000000000</td><td>1（概率守恒）</td><td>✓ 细致平衡 ⟹ S=D^{1/2}PD^{−1/2} 实对称 ⟹ 谱全实</td></tr>
+          <tr><th scope="row">τ_int：谱 vs 采样（1）</th><td>实测 2.473 vs 精确 2.400（扫描单位）；λ₂ 给 2.571</td><td>−1/ln|λ₂|</td><td>✓ 差 3 %；<b>先换算时间单位</b>，逐提议比是 19.258 对 19.203</td></tr>
+          <tr><th scope="row">χ 的两种写法（1）</th><td>采样 1.3582 vs 转移矩阵 1.3535</td><td>(β/N)Σ⟨σ_iσ_j⟩</td><td>✓ 0.3 %，环上关联函数的闭式参与</td></tr>
+          <tr><th scope="row">细致平衡的可判据形式（1）</th><td>L=12、β=0.45、3×10⁵ 步：ln ĝ 偏差 0.169、TV 0.14 %、p≥10⁻⁴ 的能级漏 0</td><td>ln g(E) −lnZ（枚举）</td><td>✓ 残差由泊松噪声支配（最稀那级 66 次访问 ⇒ 1/√66=0.12）</td></tr>
+          <tr><th scope="row">贪心对照组（1）</th><td>覆盖 1/7、漏 5 级、TV 0.967，但"访问过的能级"偏差 = 0.000</td><td>—</td><td>✓ <b>只看有数的桶会被骗</b>：必须同时记覆盖与总变差</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-c" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE C · 二维 Ising：枚举、两种动力学与 Onsager（第 2 章）</div><h2>L=4 是本站最后的解析阵地</h2></div><p>2^16=65536 个态可全举；再大一格就没有闭式热力学量可引用，只剩"两种动力学互证 + 无限大 Onsager"。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">枚举闭合（2）</th><td>Σg = 65536 = 2¹⁶</td><td>态总数</td><td>✓ 简并表没有漏态、没有重态</td></tr>
+          <tr><th scope="row">⟨E⟩/N 对枚举（2）</th><td>β=0.3/0.6/1.2：差 1.9×10⁻³ · 2.6×10⁻³ · 1.1×10⁻⁴</td><td>−∂lnZ/∂β（枚举）</td><td>✓ 冷端最准：能级越稀，样本越"够"</td></tr>
+          <tr><th scope="row">Cv/N 对枚举（2）</th><td>差 3.4×10⁻³ · 7.6×10⁻³ · 1.4×10⁻³（值 0.44/0.32/0.008）</td><td>β²∂²lnZ/∂β²</td><td>✓ β→0 时 Cv→0，不是趋于常数</td></tr>
+          <tr><th scope="row">两种动力学互证（2）</th><td>Wolff 与 Metropolis 的 ⟨E⟩/N 差 ≤3×10⁻³</td><td>同一系综 ⇒ 0</td><td>✓ 无参考解时的主证据；顺带把 FK 键概率钉住</td></tr>
+          <tr><th scope="row">FK 恒等式（2、4）</th><td>L=12、β=0.35：5.093 vs 5.225；L=24、βc：127.3 vs 124.7</td><td>χ/β = ⟨Σ_C|C|²⟩/N（定理）</td><td>✓ 差 2.6 % / 2.1 %，全是有限采样</td></tr>
+          <tr><th scope="row">⟨|m|⟩ 对 Onsager（2）</th><td>L=16、β=0.7：0.99017 vs M=0.99016 ⇒ 比值 1.000</td><td>[1−sinh(2β)⁻⁴]^{1/8}</td><td>✓ 冷端吻合；临界附近比值升到 1.02~1.06（有限尺寸涨落）</td></tr>
+          <tr><th scope="row">Kramers–Wannier 对偶（2）</th><td>sinh(2βc)=1.00000000000000 · Tc=2.269185</td><td>βc=ln(1+√2)/2</td><td>✓ 10⁻¹⁴；临界点本身是解析给的，不是测出来的</td></tr>
+          <tr><th scope="row">Onsager 的 1/8 是渐近的（2）</th><td>Δβ=4×10⁻³→1×10⁻³ 给 0.12329；10⁻⁴→2.5×10⁻⁵ 给 0.12496</td><td>1/8 = 0.125</td><td>✓ 但 β=0.6/0.55 处拟合只给 <b>0.0542</b>：远离临界点的"指数"没有意义</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-d" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE D · 有限尺寸标度与动力学指数（第 3、4 章）</div><h2>三个命中、一个失手、一个张冠李戴</h2></div><p>指数是最容易被"测出来"的东西：把窗口挪一挪，什么数都能出来。所以每条都注明统计量与窗口。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">γ/ν（3）</th><td>ln χ_max vs ln L：长运行 1.740（Wolff 复算 1.755）· 页面默认 1.811</td><td>7/4 = 1.750</td><td>✓ 振幅 χ_max/L^{7/4} = 0.0458…0.0500，散 ±5 % 内</td></tr>
+          <tr><th scope="row">β/ν 的强判据（3）</th><td>⟨|m|⟩(βc)·L^{1/8} = 1.02 / 1.02 / 1.01 / 1.03 / 1.00（L=6→16）</td><td>常数</td><td>✓ 漂移 &lt;3 %；同批数据直接拟合斜率给 −0.145（−0.111 长运行）⇒ 弱判据</td></tr>
+          <tr><th scope="row">ν：U4 交叉（3）</th><td>β* = 0.4428（页面）· 0.4408（每点 3000 次更新）</td><td>βc = 0.440687</td><td>✓ 差 2.2×10⁻³ / 1×10⁻⁴；U4(βc) 逐 L 全在 0.61~0.62</td></tr>
+          <tr><th scope="row">α/ν = 0（3）</th><td>Cv(βc)：1.0（L=6）→1.54（L=16）；幂律拟合 x≈0.06</td><td>只按 ln L 发散</td><td>✓ 两种拟合都得摆出来：只报 x 会让人以为测到正的 α</td></tr>
+          <tr><th scope="row">反面判据：峰位移动（3）</th><td>斜率 −0.25 ~ −0.61（随种子变号）；|Δβ|·L = 0.18 0.24 0.30 0.48 0.32</td><td>应为 −1（ν=1）</td><td>✗ <b>不命中，且这就是结论</b>：χ(β) 顶部太平，峰位被噪声搬走 ⇒ 换 U4 交叉</td></tr>
+          <tr><th scope="row">自对偶键概率（4）</th><td>1−e^{−2βc} = 0.5857864376269049</td><td>2−√2 = √q/(1+√q)，q=2</td><td>✓ 差 &lt;10⁻¹⁵；e^{−2βc}=√2−1 同样成立</td></tr>
+          <tr><th scope="row">簇尺寸指数（4）</th><td>L=16/24/32 窗口 [2,60]：2.29 / 2.18 / 2.22；窗口挪到 [5,80] 涨到 2.3~2.5；剔掉最大簇几乎不变</td><td>τ = 2+1/δ = 2.0667</td><td>△ 偏 5~11 % 且对窗口敏感 ⇒ <b>只报趋势，不作门限</b></td></tr>
+          <tr><th scope="row">临界慢化 z（4）</th><td>|m|：Metropolis 9.0→86.7（L=8→24）拟合 z=2.19（页面 6000 点缓冲给 1.98）；Wolff 1.37→2.42 给 z=0.49</td><td>z_M=2.1667 · z_W≈0.25~0.5</td><td>✓ 比值 16~23 倍；<b>带符号 m 会再翻 15 倍</b>（230→496 对 0.50），那笔账是穿隧不是慢化</td></tr>
+          <tr><th scope="row">巨簇频率（4）</th><td>βc 处 0.85~0.89 的组态里最大簇 &gt; N/2</td><td>—</td><td>✓ 只在 n(s) 的窗口与拟合里把它剔掉，不当成指数证据</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-e" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE E · Wang–Landau 与重加权（第 5 章）</div><h2>把熵当被测量的对象</h2></div><p>ln g(E) 一旦拿到手，温度轴上的一切都是求和。收敛判据、能级可达性、两端偏差——三处最容易翻车。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ln g 对枚举（5）</th><td>L=4、3×10⁴ 扫描、27 次降阶：对齐常数后最大偏差 0.119（页面默认 3.2 万次给 0.385）</td><td>枚举 ln g，跨度 9.24</td><td>✓ 偏差 &lt;2 % 的跨度；两端最大、中间最小</td></tr>
+          <tr><th scope="row">重加权 ⟨E⟩（5）</th><td>9 个 β（0.15~1.4）：⟨E⟩/N 最大差 0.0375；引擎层 6 个点差 0.071</td><td>枚举 −∂lnZ/∂β</td><td>✓ 一次行走换九次模拟：β=0.6 处 −30.544 对 −30.529</td></tr>
+          <tr><th scope="row">重加权 Cv（5）</th><td>9 个 β 的 Cv/N 最大差 0.051（枚举 β=0.6：Cv=5.05 总量）</td><td>β²∂²lnZ/∂β²</td><td>✓ 二阶导对 ln g 的两端误差最敏感，仍能对上</td></tr>
+          <tr><th scope="row">能级可达性（5）</th><td>15 个可达桶全部访问 · min/avg = 0.77（判据 0.8）· max/min = 1.8</td><td>E ≡ −2N (mod 4)</td><td>✓ 桶宽 2 会让一半天数永远空着 ⇒ 判据永不满足，f 永不下降</td></tr>
+          <tr><th scope="row">拒绝也加 ln f（5）</th><td>修正后 27 次降阶、f→1.0000</td><td>—</td><td>✓ 第一版漏掉这一步时停在 16.2 个自然对数的偏差上（详见 OPEN ITEMS）</td></tr>
+          <tr><th scope="row">2D 微正则温度计（5）</th><td>E=−24→−20 的 ΔS/ΔE = 0.173，而 βc=0.441</td><td>1/T = ∂S/∂E</td><td>△ 能级间隔 4 与正则宽度同量级 ⇒ 割线 ≠ 切线，只当趋势；干净版本在 1D（第 1 章）</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-f" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE F · 一阶相变与遍历性破缺（第 6 章）</div><h2>把裁判换成不算就能得到的东西</h2></div><p>完全图上的 q 态 Potts：能量只依赖颜色计数 ⇒ g(B) 可精确枚举、共存点有闭式。于是"采样对不对"第一次有一个完全独立的答案。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">共存点温度（6）</th><td>数值联立驻点+等自由能，q=5…100 九档</td><td>T*=(q−2)/[2(q−1)ln(q−1)]</td><td>✓ 最大差 1×10⁻¹⁶；q=10 给 T*=0.202275384</td></tr>
+          <tr><th scope="row">有序支与鞍点（6）</th><td>x_ord=0.800000/0.900000/0.975000（q=5/10/40）；鞍 x=0.5000000</td><td>x*=(q−1)/q；<b>鞍点恒在 x=1/2</b></td><td>✓ |φ′(½)|≤2.2×10⁻¹⁶ 与 q 无关——把 T* 代进驻点条件两边同时为零</td></tr>
+          <tr><th scope="row">潜热（6）</th><td>双峰间距/N：0.386/0.360/0.382/0.383（N=40/60/80/96）</td><td>Δu=(q−2)²/[2q(q−1)]=0.355556（q=10）</td><td>✓ 高 1~8 %：有限盒子里两相本身就被移过，闭式是 N→∞ 值</td></tr>
+          <tr><th scope="row">g(B) 的组合公式（6）</th><td>(q!/Πm_j!)·N!/Πn_c! 按非增占据数枚举</td><td>暴力枚举 q^N 个组态（7 档，含 N=5、q=26 的 1.19×10⁷）</td><td>✓ ln g 最大偏差 8.9×10⁻¹⁵；Σg=q^N 到 12 位有效数字</td></tr>
+          <tr><th scope="row">q=2 塌回二项式（6）</th><td>N=8/12/20/30 逐能级比 ln[2^δ·C(N,(N+M)/2)]</td><td>B=(N²+M²)/2−N 给 B↔|M| 双射</td><td>✓ 最大偏差 3.6×10⁻¹⁵、对不上的能级 0</td></tr>
+          <tr><th scope="row">Curie–Weiss 自洽方程（6）</th><td>T=0.25、N=20/40/80/160 的 ⟨m²⟩=0.8951/0.9074/0.9124/0.9147</td><td>m=tanh(m/2T) ⇒ m*²=0.91681（有效 J=½ ⇒ Tc=½）</td><td>✓ 差 ×N = −0.43/−0.38/−0.36/−0.35 ⇒ 干净地按 1/N 收敛</td></tr>
+          <tr><th scope="row">等权重点 → 闭式（6）</th><td>q=10：β*(N)=4.9704/4.9560/4.9515/4.9499（N=40…96）</td><td>β*(∞)=4.943755</td><td>✓ 差 ×N = 1.07/0.74/0.62/0.59；q=26 同序（0.0117→0.0075）</td></tr>
+          <tr><th scope="row">滞后带半宽（6）</th><td>精确解出 2%/98% 两点：q=26 给 0.238（N=40）、0.151（N=60）</td><td>ln49/(N·Δu) = 8.78/N</td><td>✓ 预报 0.220 / 0.146，差 8 % / 3 % ⇒ 共存区宽度 ∝1/N 是可预报的</td></tr>
+          <tr><th scope="row"><b>遍历性破缺（6）</b></th><td>β=β*、N=60、q=26：无序种子 ⟨B⟩=158.8；有序种子 ⟨B⟩=1401.0（各 7.2×10⁶ 次翻转）</td><td>同一 β 的精确系综 ⟨B⟩=1693.0、序权重 0.50</td><td>✗→✓ <b>两个稳定分支并存</b>；β=4 与 β=10 处两方向都吻合（67.4/67.3、1555.6/1555.4）⇒ 失败被局限在共存区内</td></tr>
+          <tr><th scope="row">直方图单桶势垒（6）</th><td>N=40、q=10：单桶 8.58 → ±3 窗 8.90；N=60、q=26：27.3 → 23.8</td><td>由 τ 反推 ≈1（q=10）</td><td>✗ <b>B=Σn²−N 有数论空隙</b>：B=922 只有 (29,11,0…) 一类 ⇒ ln g 比左右两桶各低 6。在坐标格点上找单点极小，测到的是算术不是物理</td></tr>
+          <tr><th scope="row">解析势垒 N·Δφ（6）</th><td>q=6/10/26 给 0.383/0.866/1.903（N=60）</td><td>实测 τ：31.5 / 236 / &gt;4.4×10⁵ 次扫描</td><td>△ q≤10 与 τ 反推差 &lt;1 nat ✓；q=26 低估 ~4 nat ✗ ⇒ x=主色占比不是真反应坐标（见 OPEN ITEMS 七）</td></tr>
+          <tr><th scope="row"><b>1/g 在同算力下的穿隧成本（6）</b></th><td>每次穿隧要多少提议（β=β*、总预算 4×10⁵）：N=60,q=10 —— Metropolis 有序种子 1.1×10⁴ / 随机种子 4.4×10³、9 链回火 &gt;4×10⁵（0 事件、交换率 0.80）、<b>1/g 精确权重 3.2×10²</b>、1/g 现学 2.7×10²；N=40,q=26 —— Metro 两种种子都 0 事件、回火 0 事件、<b>1/g 4.9×10²</b> / 现学 7.7×10²；N=60,q=26 —— 1.2×10³ / 3.4×10³</td><td>第 5 章的 1/g 权重：P(ω)∝1/g(E) ⇒ 能级平坦</td><td>✓ <b>穿隧便宜 34~&gt;800 倍</b>。所以"同算力下回火没赢"不是"换机器没用"，是回火这一种机器没用（OPEN ITEMS 七就此收窄）</td></tr>
+          <tr><th scope="row">Wang–Landau 学到 ln g 要付多少（6）</th><td>放宽覆盖后：2.1×10⁷ 次访问 ⇒ 10 次降阶、f=1.0010、ln ĝ 对精确 ln g（各自对齐常数）最大偏差 <b>1.17 nat</b>（N=60,q=10，谱 1139 档）；1.5×10⁷ ⇒ 2.06 nat（N=40,q=26，524 档）；N=60,q=26 跑满 4×10⁷ 只到 8 次降阶、偏差 18.8 nat ⇒ 现学权重的穿隧成本从 2.7×10² 退化到 3.4×10³</td><td>精确枚举 g(B) 只要 0.3 秒（第 6 章的预算表）</td><td>△ <b>在能枚举的模型上，"学"是贵得多的那条路</b>；可学出来的权重照样把穿隧降 3 个量级 ⇒ ln ĝ 差十几 nat 不影响它解决遍历性。WL 的价值只在枚举不动的模型上</td></tr>
+          <tr><th scope="row"><b>一个饿桶锁死降阶（6）</b></th><td>严格判据（可达集必须全覆盖）：4×10⁷ 次访问、<b>0 次降阶</b>、f 恒为 e、ln ĝ 偏差 9.0×10² ~ 8.0×10³ nat（ln g 全谱才跨 125~189 nat）；放宽到 99.5 % 覆盖 ⇒ 同预算 8~10 次降阶、偏差 1.2~19 nat。饿桶 = 1139 档里的 <b>1 档</b>（N=60,q=10 的 B=2136，<b>在精确支撑集之内却从未被落到</b>）</td><td>—</td><td>✗→✓ 判据必须容得下少数饿死的桶并把 starved 数摆出来（引擎加了 cover 与 starved，默认仍是全覆盖 ⇒ 已发布的数字不动）。<b>为什么偏偏那一档动力学到不了，未解</b>（OPEN ITEMS 十三）</td></tr>
+          <tr><th scope="row">平坦行走的重加权预算（6）</th><td>把序权重从扁直方图重加权回 β*（枚举 0.4523 / 0.4587），5 个独立种子：4×10⁵ 提议 0.3734±0.1866 / 0.5253±0.1439（偏 −17 % / +15 %）；2×10⁶ 0.4447±0.1600 / 0.4954±0.0951；1×10⁷ 0.4662±0.0403 / 0.4700±0.0181（+3.1 % / +2.5 %）；<b>单条链</b>在 1×10⁷ 上仍偏 6~9 %</td><td>同一个 g(B) 直接求和即精确</td><td>✓ 会收敛，但要 <b>10⁷ 次提议再加多链平均</b>。<b>穿隧便宜 1000 倍，把两个峰的权重比重加权出来并不便宜</b>——两个成本是分开的两件事，别用前者暗示后者</td></tr>
+          <tr><th scope="row">回火的同算力收益（6）</th><td>N=60、q=10：单链 1863 次穿隧/4.4×10⁵ 扫描；9 链 ±4 % 给 151 次/4.9×10⁴（=同翻转数）；±12 % 给 58；跨 spinodal 给 107</td><td>—</td><td>✗ <b>同算力下回火没有一列赢</b>（亏 12~32 倍）；q=26、N=40 同样 26 对 13/3/0。交换率 0.78~0.99 ⇒ 相邻链大多同相（见 OPEN ITEMS 八）</td></tr>
+          <tr><th scope="row">短程 2D Potts 的免费裁判（6）</th><td>q=2 的 g(E) 逐能级等于第 2 章已定版的 Ising 枚举（E_Ising=2E_P+2N，偏差 0）；ln(1+√2)/2 对 MC.betaC 差 3×10⁻¹⁷</td><td>δ=(1+σσ′)/2 的仿射映射</td><td>✓ Potts 实现直接继承 Ising 那套已验证代码的裁判</td></tr>
+          <tr><th scope="row">WL 搬到 Potts（6）</th><td>ln g 对齐常数后最大偏差 0.008（L=2,q=10）· 0.042（L=3,q=3）· 0.050（L=3,q=4）</td><td>q^{L²} 全举</td><td>✓ 降阶 41~50 次、f→1.0；<b>但可达集没有宇称规律</b>：q≥3 畴壁可终结 ⇒ 死偏移只有 {1,2,3,5}，判据必须用实测可达集</td></tr>
+          <tr><th scope="row">回火各链守自己的 β（6）</th><td>L=3、q=3、5 条链、3×10⁴ 步：⟨E⟩ 对枚举最大差 0.0232，交换率 0.843</td><td>交换只是重排标签 ⇒ 边缘分布不变</td><td>✓ nT=1 时交换尝试数恰为 0 ⇒ "单链 vs 回火"是同一份代码的两个读数</td></tr>
+          <tr><th scope="row">枚举预算（6）</th><td>叶子数=划分数 P(N,≤q)：2.0×10⁵（N=60,q=10）· 9.1×10⁵（N=60,q=26）· 9.3×10⁷（N=96,q=26）</td><td>预算 2×10⁶</td><td>✓ 页面在超预算时明说"能谱枚举不起"，并退回只画采样——判据降级要写在脸上</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-g" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE G · 自避行走与采样器体检（第 7 章）</div><h2>能数出来的东西，就别只靠采样</h2></div><p>c_N 是有限整数：N=10 有 44100 条、N=12 有 324932 条。有了这个裁判，三种标准算法各自的毛病就藏不住了。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">c_N 的整除结构（7）</th><td>N=1…16 全部 c_N mod 4 = 0</td><td>绕原点 90° 旋转对行走是自由作用</td><td>✓ 一条不需要理论的算术裁判（本站背的表里 N=14 那档 2374447 就死在这里）</td></tr>
+          <tr><th scope="row">旋转轨道数（7）</th><td>71 / 195 / 543 / 1479 / 11025 / 81233（N=5…10,12）</td><td>c_N/4</td><td>✓ 逐条典范签名去重后精确命中 ⇒ "转个方向算同一条"的轨道集可枚举</td></tr>
+          <tr><th scope="row">小 N 的 ⟨R²⟩（7）</th><td>2.666666666667 / 4.555555555556 / 7.040000000000</td><td>8/3 · 41/9 · 176/25（可手推）</td><td>✓ 12 位一致，作为 ⟨R²⟩ 类观测量的锚</td></tr>
+          <tr><th scope="row"><b>pivot 的轨道覆盖（7）</b></th><td>N=6/8/10：<b>100 %</b>；N=12：<b>59260/81233 = 73 %</b></td><td>二维普通 pivot 不遍历（Sosnović 1996）</td><td>✓ 在可算尺寸上现形；<b>而 ⟨R²⟩ 只偏 −0.58 %</b>——漏掉的两成轨道是紧缠构型，对观测量贡献本来就小</td></tr>
+          <tr><th scope="row">pivot ⟨R²⟩ vs 精确值（7）</th><td>N=6/8/10/12：+0.21 % / −0.34 % / −0.49 % / −0.58 %（3×10⁵ 样本）</td><td>枚举直接平均</td><td>✓ 全在 0.6 % 内，接受率 0.63~0.68</td></tr>
+          <tr><th scope="row"><b>reptation 覆盖 ≠ 混合（7）</b></th><td>N=6：<b>195/195 = 100 % 覆盖</b>，⟨R²⟩ 却 <b>−9.6 %</b>；N≥8：覆盖 <b>1/1479</b>、⟨R²⟩ −79 %、接受率 0.002</td><td>同一个精确 ⟨R²⟩</td><td>✗→✓ <b>轨道集合是拓扑对象，采样看的是测度</b>：可达与可用差一个混合时间；从随机 Rosenbluth 初值起步同样是 1 个轨道 ⇒ 不是初值问题</td></tr>
+          <tr><th scope="row">重叠检验的写序（7）</th><td>旧尾巴没腾空就判碰撞：接受率 0.635→<b>0.355</b>，⟨R²⟩ 偏差 −0.20 %（比正确版还小）</td><td>—</td><td>✗ <b>一个让采样慢一半的错，在观测量上完全隐形</b> ⇒ 接受率做成常驻体检条</td></tr>
+          <tr><th scope="row">Rosenbluth 无偏性（7）</th><td>4×10⁵ 次采样：N=6/8/10/12 的 ⟨W⟩/c_N = 0.99963 / 1.00080 / 1.00009 / 0.99993</td><td>E[W] = c_N（恒等式）</td><td>✓ 全部落在自身 σ 的 1.3 倍内</td></tr>
+          <tr><th scope="row">权重方差爆炸（7）</th><td>Var(W)/⟨W⟩² = 2.2×10⁻²(N=4) → 1.5×10⁻¹(N=8) → 7.1×10⁻¹(N=16)</td><td>按指数长</td><td>✓ 无偏估计量的可用性被方差吃掉 ⇒ 这才需要 pivot</td></tr>
+          <tr><th scope="row">μ（六角格）（7）</th><td>ln(c_N/c_{N−1})=lnμ+a/N 拟合：N=12…18 给 <b>1.845772</b>，N=8…20 给 1.845081</td><td><b>√(2+√2)=1.847759065022…</b>（已证）</td><td>✓ 相对偏差 <b>1.1×10⁻³</b> / 1.4×10⁻³——本站唯一一个"连接常数有证明"的锚</td></tr>
+          <tr><th scope="row">μ（方格）（7）</th><td>N=12…16 → 2.68965；N=10…16 → 2.69723；N=8…16 → 2.70532</td><td>无闭式（只有界与数值估计）</td><td>△ 窗口挪 0.016 ⇒ <b>只报读数不报命中</b>；页面在方格那一档明写"无闭式"</td></tr>
+          <tr><th scope="row">γ（六角格，μ 用严格值）（7）</th><td>N=6…18 给 1.3044</td><td>43/32 = 1.34375</td><td>△ 偏 −2.8 %：修正到标度项在这个窗口还没退场。<b>γ 只有在 μ 已知的格子上才量得动</b></td></tr>
+          <tr><th scope="row">ν（7）</th><td>pivot 扫 N=32…512：全局 0.7464；逐对 2ν_eff = 1.4589/1.4946/1.5180/1.4863</td><td>Nienhuis 3/4 ⇒ 2ν = 1.5</td><td>✓ 有效指数在 1.5 两边摆，全局偏 −0.5 %；窗口与摆幅一起报</td></tr>
+          <tr><th scope="row">生存概率（7）</th><td>c_N/(4·3^{N−1})：N=10 给 0.5601，N=16 给 0.3005</td><td>非回溯游走 4·3^{N−1} 条里自避者的比例</td><td>✓ 精确比值；<b>对照：普通随机游走 ⟨R²⟩=N 实测 63.953 对 64</b></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-h" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE H · 成核与首通时间（第 8 章）</div><h2>山顶的高度就是速率的指数——连同它的不确定度一起量出来</h2></div><p>固定 + 边界的盒子里，临界核是约束剖面 f(M) 的山顶，而壁能走的是有闭式的格点等周问题。于是"势垒多高、核多大、亚稳相活多久"三件事第一次能同时校准。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">液滴能量 ΔW=4J(a+b)−2|h|ab（8）</th><td>7 个矩形 × 3 个场逐个精确；h=−0.7：1×1=6.60、3×3=11.40、4×3=11.20</td><td>数键即可（O(1) 翻转增量累加）</td><td>✓ 逐位命中 ⇒ 驻点 a=b=s*=2J/|h|=2.857、ΔG*=8J²/|h|=11.429</td></tr>
+          <tr><th scope="row">临界核是鞍点（8）</th><td>W(s*)=11.429；沿 a=b 的邻点 11.079（下坡）、沿 a=−b 的邻点 11.779（上坡）</td><td>鞍点判据</td><td>✓ <b>山顶不是谷底</b>：一个方向极大、另一个方向极小，所以"找极小"的算法在这里会直接找错</td></tr>
+          <tr><th scope="row">格点方形核 vs 连续 CNT 圆盘（8）</th><td>(8J²/|h|)/(πJ²/|h|) = 2.5465；实测 ΔΩ_格点/(8J²/|h|) = 1.27 / 1.32 / 1.33 / 1.17 / 0.94</td><td>8/π = 2.5465</td><td>△ 恒等式 ✓，但连续式在 |h|→1 时低 30 %、到 h=−2.5（临界核只剩一个自旋）反而<b>高 6 %</b> ⇒ 成核理论只给"指数是 ΔΩ"，不给定量</td></tr>
+          <tr><th scope="row">固定边界盒的 g(E₀,M)（8）</th><td>L=4/5/6 给 6 / 29 / 99 个 (E₀,M) 档，Σg = 2⁴ / 2⁹ / 2¹⁶，最慢 0.04 s</td><td>恒等式（态数）</td><td>✓ 精确到整数；<b>L=7（2²⁵）引擎直接返回 null</b>——本站最后一个还能全枚举的相变舞台</td></tr>
+          <tr><th scope="row">离散等周闭式（8）</th><td>17 档 M 的基态 ΔE(a) = 0,8,12,16,16,20,20,24,24,24,28,28,28,32,32,32,32</td><td>4J⌈2√a⌉</td><td>✓ <b>逐档一位小数不差</b>；平台（3↔4、5↔6、7↔8↔9）是性质不是 bug</td></tr>
+          <tr><th scope="row">T=0 山顶（8）</th><td>β=2000 时枚举 ΔΩ 对 max_a[4J⌈2√a⌉−2|h|a]，8 个场：h=−1.02…−3.5</td><td>同上闭式</td><td>✓ 相对差 2.0×10⁻⁴ ~ 1.4×10⁻³，<b>残差恰好是 −T·Δln g 的熵修正</b>；h=−1 时 argmax 并列 {3,5,7} ⇒ 核尺寸在格点上不唯一</td></tr>
+          <tr><th scope="row"><b>盒内共存场不是 0（8）</b></th><td>h=−4J/(L−2) 上枚举给两端驱动力 F(全+)−F(全−) = 0.0000（L=4/5/6 都是）；h=−0.7 在 L=6 给 <b>−9.60</b></td><td>|h_coex| = 4J/(L−2) = 2.000 / 1.333 / 1.000（L=8→0.667、L=10→0.500）</td><td>✓ 精确简并。<b>我最初把窗口设在 h=−0.7，量到的"势垒 14.20"根本不是成核</b>——+ 相才是稳定相，液滴必然缩小</td></tr>
+          <tr><th scope="row">势垒随温度的账（8）</th><td>h=−1.4：ΔΩ 7.598(β=2000)→4.277(β=1.2)，a* 恒为 3，驱动力恒为 12.80</td><td>一份 g(E₀,M) 重加权整个温区</td><td>✓ <b>动的不是势垒是 βΔΩ</b>：15196 → 5.1，四个数量级全在乘积里；两端唯一态 ⇒ 熵修正对驱动力恰好为 0</td></tr>
+          <tr><th scope="row">指前因子（8）</th><td>三个未截尾点 lnτ−βΔΩ = 3.27 ± 0.26 nats（τ 从 680 跨到 3.5×10⁴）</td><td>Kramers：τ = A⁻¹e^{βΔΩ}</td><td>✓ 散布只有因子 1.3 ⇒ <b>山顶只预报斜率</b>；为什么 A≈26 次单翻转尝试（盒内 16 格）而不是 1 次，未解（OPEN ITEMS 十一）</td></tr>
+          <tr><th scope="row">势垒 ⇔ 可达（8）</th><td>6 个 (β,h) 点的成核链数 20/20、20/20、20/20、1/20、0/20、0/20 对二项预报 20.0、20.0、20.0、1.9、0.2、0.0</td><td>P = 1−e^{−窗口/τ}</td><td>✓ <b>|z| 全部 ≤ 0.75</b>；βΔΩ=5.1 与 18.8 之间 τ 差七个数量级，"再跑久一点"根本不是同一个问题</td></tr>
+          <tr><th scope="row">遍历性破缺被量化（8）</th><td>βΔΩ=11.2：⟨M⟩ 精确 −15.97±0.25 vs 采样 +16.00（<b>130σ</b>）、⟨E₀⟩ −8.00±0.01 vs −40.00（<b>2295σ</b>）、接受率 0.000；βΔΩ=5.1 时 0.0σ</td><td>同一个枚举系综</td><td>✓ 与第 6 章同一现象，这里势垒是逐档算出来的 ⇒ 失守能写成 σ 而不是印象</td></tr>
+          <tr><th scope="row"><b>判据陷阱与体积标度（8）</b></th><td>拿 M≤0 当"成核"：L=4…8 的 τ 平坦——<b>假</b>，那判据本身要翻完半个盒子。换成"最大团簇 ≥ a*+2"：L=5/6/7/8/10/12 给 2.88/2.63/2.88/1.99/2.81/2.74×10⁴，24/24 越鞍</td><td>若速率 ∝ 体积则 τ·n 应为常数</td><td>✗ 体积跨 11.1× 而 τ 极差只有 1.45（τ·n 涨 10.6×）⇒ 未解。<b>另一条代价是实打实的：L≥7 只剩闭式，7.60 对枚举的 4.958 差 35 %，指数放大成 92 倍的寿命误差</b></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">OPEN ITEMS · 没通过与被改写的</div><h2>账本必须留着的十三笔</h2></div><p>本站上线时留下的差额、改判与记错的公式，不擦掉。</p></div>
+      <div class="plan"><div>
+        <p><b>一、τ_int 的分歧是时间单位，不是物理。</b>把 2^8×2^8 转移矩阵算出的 τ=19.203 与采样量到的 2.465 放在一起，看起来像"谱算错了"。差的就是 L=8 倍：矩阵的一步是<b>一次随机选点提议</b>，链走的一步是<b>一扫描 = L 次提议</b>。换算之后：逐提议取样 19.258 对精确 19.203（0.3 %）。<b>所有"数值验证"的第一步是对钟，不是加样本。</b></p>
+        <p><b>二、只看有数的桶会被骗。</b>把接受规则换成"只收下坡"，链在 3×10⁵ 步里锁进基态：访问过的能级只剩 1 个，于是"ln ĝ 对 ln g 的最大偏差"= 0.000——比 Metropolis 的 0.169 还漂亮。补上另外两笔账才现形：p≥10⁻⁴ 的能级漏 5/7，总变差距离 0.967。<b>可判据的等式只在有样本的点上可评估，这本身就是一条必须写进判据的限制。</b></p>
+        <p><b>三、3τ 窗的缺口不随样本量消失。</b>AR(1)（r=0.9）的 τ_int 全求和闭式是 9.50，同一个 3τ 截断窗的不动点是 8.92。12 条独立链平均给 8.789（se 0.043），把 N 乘到 1.2×10⁶ 还缺 0.53。<b>这是估计器定义的一部分</b>——把它当统计误差去"多跑一会儿"，跑死也不会好；对表时必须让理论值截到同一个窗。</p>
+        <p><b>四、187/96 张冠李戴。</b>写第 4 章时把簇尺寸指数写成"Fisher τ=187/96=1.948"，实测 2.18~2.29 怎么都对不上。真相是：187/96 在 2D 里有<b>两个身份</b>——它是普通渗流的 τ，也是 Ising FK 簇的分形维数 d_f；Ising FK 簇的尺寸指数是 τ = 2+1/δ = 2+1/15 = 2.0667。改用正确目标后实测仍偏 5~11 %，且换拟合窗口就挪 0.1 ⇒ 这条从"锚"降级为"趋势"，硬锚换成对窗口免疫的恒等式（FK 恒等式、自对偶点）。</p>
+        <p><b>五、峰位移动法当锚失败。</b>|β_peak(L)−βc| ∝ L^{−1} 是教科书判据，实测拟合给 −0.25 ~ −0.61，逐点振幅 0.18/0.24/0.30/0.48/0.32 完全不常数，换种子还会变号。原因不在标度律，而在 χ(β) 顶部太平：峰的位置被噪声搬来搬去。<b>同一个 βc，用 U4 交叉量到 10⁻³~10⁻⁴，用峰位只到 2×10⁻²。</b>判据的灵敏度必须和判据一起报告。</p>
+        <p><b>六、解析势垒只在一个 q 上管用。</b>把自由能面沿"单主色 + 其余均分"这条路径取鞍点，得 ΔF=N·Δφ：q=6、10 时与 τ 反推的势垒差在 1 个自然对数内（0.38/0.87 对 实测 τ=31.5/236 次扫描），可以直接当预报用；q=26、N=40 给 1.27，而 τ=8264 次扫描反推 ≈5.4 ✗ 低估 4 个自然对数。原因是 <b>x=主色占比不是真反应坐标</b>：它允许鞍点处"其余颜色一律均分"这种真实动力学几乎走不到的组态类，于是将了动力学的军。结论写在页面上——<b>τ 是量，ΔF 是模型</b>；两个都报，且注明哪个能重复。</p>
+        <p><b>七、平行回火在这里没有收益，机理未查实。</b>配平总翻转数后，9 链/17 链的梯子在所有测过的 (N,q) 上都比单链差（q=10、N=60：1863 对 151 事件；q=26、N=40：26 对 13/3/0）。交换率 0.78~0.99 说明相邻链大多落在同一相里，交换只是在搬运标签；把窗口拉到跨过两个伪 spinodal（q=26、N=40 的 6.479…6.948）反而更差。<b>"一阶相变就上回火"这句口头禅在本站预算内被实测否掉，但没有做出机理性反证</b>（例如按 (β,能量重叠) 自适应布链、或把观测量换成团簇大小）——留作 MC 后半程第一笔。后来把对症的那条补测了（账本 STAGE F 补了四行）：1/g 权重在同算力下把穿隧成本从 10⁴~10⁵+ 提议降到 10²~10³（34~&gt;800 倍），<b>所以"回火没赢"是回火这一种机器的问题，不是"换权重没用"</b>。但两件事没赢回来：重加权回 β* 的序权重要 10⁷ 次提议加多链平均才进 3 %，而 WL 现学 ln ĝ 在这个模型上要 2×10⁷ 次访问——枚举 g(B) 只要 0.3 秒。<b>PT 为什么 specifically 失效仍未查实</b>，只是范围收窄了。</p>
+        <p><b>八、我背的自避行走计数表从 N=11 起就是错的。</b>写第 7 章时按记忆列了 c_11=119868、c_14=2374447、c_16=17073052，枚举给的是 120292、<b>2374444</b>、17245332。一条定理当场判出我背的那份不可能对：<b>绕原点 90° 的旋转对 N 步行走是自由作用 ⇒ c_N 必被 4 整除</b>，而 2374447 是奇数。<b>结论：引用任何"文献表"之前，先给它配一条能算的裁判；记在脑子里的数不是锚。</b>现在页面上的 c_N 全部由枚举当场算，"文献值"一栏只留 mod 4 与小 N 分数（8/3、41/9、176/25）。</p>
+        <p><b>九、我猜的恒等式 Σ(1/W)=生存概率是错的。</b>Rosenbluth 有两种变体：(a) 只在空位里选 ⇒ 永不死、权重 W=Π free_k；(b) 在非回溯方向里选 ⇒ 会撞死、权重是 3 的幂。我给 (a) 写了 <code>Σ_ω 1/W(ω) = c_N/(4·3^{N−1})</code>，枚举给的是 1.0000 / 0.9973 / 0.9494（N=8/12/16）——它其实是<b>"没被自己的圈困住"的概率</b>，右边那个生存概率属于变体 (b)。两个概率不是一回事，我却把它们当成同一个写了半页推导。<b>恒等式要么给两边都配上独立的算法，要么别写进讲义。</b></p>
+        <p><b>十、全举的墙写在脸上。</b>转移矩阵是稠密 + 循环 Jacobi：L=7（128×128）在浏览器里 0.35 秒，L=8（256×256）要 2.0 秒，L=10 要 70 秒。同一份 L=8 计算在 Node 里只要 0.66 秒——差 3 倍，原因未查，所以页面的精确谱开关按最慢的机器定在 L≤7，其余尺寸只给 2^L 的能级枚举（那部分便宜得多）。<b>"能算谱"不是算法优势，是尺寸特权 × 机器特权</b>；两条一起写进指标文字，不藏。</p>
+        <p><b>十一、指前因子是个好常数，但没人解释它。</b>第 8 章量到 lnτ−βΔΩ = 3.27 ± 0.26 nats（τ 跨两个数量级、三个未截尾点）；换成"最大团簇越过鞍点"这个体积无关的判据后，它又几乎不随盒子变：体积跨 11.1 倍、τ 极差只有 1.45。两件事都不对味——<b>A⁻¹≈26 次单翻转尝试凭什么近似是常数</b>（盒内才 16 个格点，而 Kramers 理论里它还带着鞍点曲率与势阱内弛豫时间），以及<b>为什么速率不 ∝ 体积</b>（大盒子的起核位点多 11 倍）。要做对大概需要：把 τ 的分布而不是中位数拿去拟合（见第十二笔）、测 a*±1 上的鞍点通行时间、再用第 5 章的 1/g(E) 抽样重跑一遍。<b>本章把 A 当实测常数用，没有假装把它推出来了。</b></p>
+        <p><b>十二、首通时间是不是几何分布，我只看了分位数。</b>β=1.2、h=−1.4 的 40 条链给 Q1 1.6×10³ / 中位 5.1×10³ / Q3 1.1×10⁴；纯指数分布的对应间距是均值的 0.288/0.693/1.386 倍，换算成比值是 2.41 与 2.00，实测是 3.2 与 2.2。<b>看起来略偏重尾，但既没做 KS，也没测它与初始条件的无关性。</b>"成核是泊松事件"是本章整套速率公式的隐含前提——写在账本上而没有检验，就是还没有。</p>
+        <p><b>十三、平坦直方图里那一档"到不了的能级"没被解释。</b>平均场 Potts（N=60、q=10）的 g(B) 精确支撑集有 1139 档，其中 <b>B=2136 这一档在 4×10⁷ 次访问里一次都没被落到过</b>：它不是算术上不可达（枚举给它的权重非零），却像动力学上的孤岛，于是"所有可达桶都访问过"这条平坦判据永不成立，f 卡在 e 不动、ln ĝ 无界长到 9×10² nat。<b>本站的处理是工程性的</b>：判据放宽到 99.5 % 覆盖，并强制把 starved 数摆进指标。物理解释——是 B 轴上真有一个真空隙，还是我的提议规则在某类占据数向量上退化了——<b>没查</b>。这条留给下一个在本站做非玻尔兹曼采样的人。</p>
+      </div></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">REPRODUCE · 怎么复现</div><h2>页面本身就是复现器</h2></div><p>不需要任何依赖。上线时的临时回归脚本（引擎层 62+48+9+34+14 项 + 章节层 35+17+12+21 项 = 167+85 = 252 条断言）按本站惯例在交付后删除，留下的就是本页与每章指标里的实算值。</p></div>
+      <div class="plan"><div>
+        <p>逐条复现的办法就是打开对应章节、把滑块拖到本表写的参数（例如第 1 章 L=12、β=0.45、跑满 3×10⁵ 扫描），指标行读出的数应与"引擎实算"列同量级。<b>章节层的断言是从 <code>metrics()</code> 返回的字符串里把数抠出来判定的</b>——"页面显示的数"与"被验证的数"是同一个数，不存在测试跑另一套代码。维护时用 <code>node _gen.js</code> 重生成 8 份外壳；改过 JS 就把外壳里的 <code>?v=</code> 后缀加一位，否则浏览器给你的还是旧引擎，验证全部作废。</p>
+        <p>要重建那份回归脚本：用 <code>vm.createContext</code> + 桩 <code>document</code> + Proxy 假 2D 上下文加载 <code>engine.js</code> 与四个 chapters 文件，先直接审引擎类（χ²、三矩、τ_int 闭式、块平均、ring1d 对枚举、g=2·C(L,k)、Perron、细致平衡、2D 枚举↔Metropolis↔Wolff、FK 恒等式、K–W/Onsager、WL 与重加权、平均场 Potts 的 q^N 暴力枚举与二项式裁判、闭式共存点与鞍点、SAW 的 c_N 枚举/轨道数/μ 与已证严格值，再 <code>MC.chapters[id].sim(cfg,api)</code> 逐步 <code>step()</code> 并正则解析指标字符串；最后一轮的结果就是本表那 88 行。</p>
+      </div></div>
+    </section>
+                            <!--lab-stage-t--><section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE T · 引擎 harness 跑批状态（不算锚点）</div><h2>每一份测试各自跑成了什么样</h2></div><p>这一表登记的是 harness <b>自己给出的东西</b>：退出码、绿红条数、闭合比较条数、用时、重跑命令。它<b>不叫数值锚点</b>——数"N 项锚点"的那把尺（<code>_anchorrows.js</code>）按 class 把这张表排除，因为一行状态不是一个可复算的数，混进去就是把宣称虚增。判定行全部出自全站唯一的打印器 <code>_kitprint.js</code>（装载层 <code>_labkit.js</code> 照页面自己的装配走，控件默认档从该章页面读，不在测试里另抄参数）。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix harness-status">
+        <thead><tr><th>章</th><th>harness</th><th>退出码</th><th>绿／红</th><th>闭合比较</th><th>用时</th><th>重跑</th></tr></thead>
+        <tbody>
+          <tr><td>第 0 章</td><td><code>ch00_engine_test.js</code></td><td>0</td><td>12／0</td><td>7</td><td>2 s</td><td><code>node _labtests.js MC 0</code></td></tr>
+          <tr><td>第 1 章</td><td><code>ch01_engine_test.js</code></td><td>0</td><td>19／0</td><td>14</td><td>1 s</td><td><code>node _labtests.js MC 1</code></td></tr>
+          <tr><td>第 2 章</td><td><code>ch02_engine_test.js</code></td><td>0</td><td>20／0</td><td>8</td><td>0 s</td><td><code>node _labtests.js MC 2</code></td></tr>
+          <tr><td>第 3 章</td><td><code>ch03_engine_test.js</code></td><td>0</td><td>8／0</td><td>7</td><td>5 s</td><td><code>node _labtests.js MC 3</code></td></tr>
+          <tr><td>第 4 章</td><td><code>ch04_engine_test.js</code></td><td>0</td><td>13／0</td><td>10</td><td>4 s</td><td><code>node _labtests.js MC 4</code></td></tr>
+          <tr><td>第 5 章</td><td><code>ch05_engine_test.js</code></td><td>0</td><td>12／0</td><td>8</td><td>1 s</td><td><code>node _labtests.js MC 5</code></td></tr>
+          <tr><td>第 6 章</td><td><code>ch06_engine_test.js</code></td><td>0</td><td>15／0</td><td>13</td><td>6 s</td><td><code>node _labtests.js MC 6</code></td></tr>
+          <tr><td>第 7 章</td><td><code>ch07_engine_test.js</code></td><td>0</td><td>17／0</td><td>9</td><td>2 s</td><td><code>node _labtests.js MC 7</code></td></tr>
+          <tr><td>第 8 章</td><td><code>ch08_engine_test.js</code></td><td>0</td><td>19／0</td><td>13</td><td>0 s</td><td><code>node _labtests.js MC 8</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="stage-fb" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE F · 承重判据（计入锚点）</div><h2>每一章讲义里那句带数值的结论，harness 是怎么判的</h2></div><p>登记口径只有一条：<b>凡 <code>实测｜公认或参照｜绝对差｜判据</code> 四段齐全的闭合比较行一律入表</b>，不需要人挑，也就没有挑与不挑的口味问题。每行的判据与实测都从该章 harness 的标准输出里<b>逐字取回</b>，本页不转述、不改写、不四舍五入——重跑 <code>node _labtests.js MC 章号</code> 后再跑 <code>node _labledger.js MC --write</code>，数字就跟着刷新。两个词的分工是<b>出处</b>：<b>公认</b> = 解析式、定义常量、恒等式的理想值（第三方查得到），<b>参照</b> = 本站自己的参考记录、另一条代码路径、另一档参数——自家的数不许冒充文献的数。"0 对 0"的自证不算锚点：剥掉阈值与期望值之后必须还剩一个非零实测数。本章 harness 另有 <b>17</b> 条判定行是<b>布尔判定</b>（打印器没有为它们打出处字段，例如"单步必须真推进 — 台阶从 4 走到 18"），按上面的口径<b>不登记成锚点</b>——出处说不清的行不配当数值锚点，宁可少这些行。随机源由装载层钉成固定种子（默认种子 = 章号 × 1000 + 7），所以同一份代码连跑两遍必须逐行相同。<br>本轮合计 <b>9 章 / 84 行</b>（第 <span>0、1、2、3、4、5、6、7、8</span> 章）。每一章是一个可折叠的组，收起时只占一行——<b>页高由章数决定，不由行数决定</b>，跳转与通读都因此可用。红行照常登记、不遮掩：整轮跑批状态看 STAGE T，本页只保证"这一行是 harness 自己这么说的"。</p></div>
+      <div class="software-matrix-wrap harness-claims">
+      <details class="claim-group" id="claim-f-c0">
+        <summary><b>第 0 章</b><span class="claim-count">7 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 0 章 · 均匀源 1–4 阶矩对定义值 1/(k+1) 的标准化偏差 max|Δ|/se（理想 0，|z|≤3 即统计上通过）</th><td>实测 1.330824 公认 0.000e+0 绝对差 1.33e+0 判据 3 n=3276800 · m1=0.500134/1/2 · m2=0.333526/1/3 · m3=0.250201/1/4 · m4=0.200196/1/5</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · CLT 面板：60 个均匀数取均值后的 sd 对理论 σ/√60</th><td>实测 0.03734626 公认 0.0372678 绝对差 7.85e-5（相对 2.11e-3） 判据 0.0007922436 理论 3.726780e-2 实测 3.734626e-2 · 组数 40000（sd 的 se=1.32e-4）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 极化法给标准正态：sd 对定义值 1</th><td>实测 1.00005 公认 1 绝对差 4.98e-5（相对 4.98e-5） 判据 0.009486833 n=200000 · sd 的 se=1/√(2n)=1.58e-3</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 极化法给标准正态：偏度对定义值 0</th><td>实测 -0.001016062 公认 0.000e+0 绝对差 1.02e-3 判据 0.05477226 超额峰度=0.0199（判据 √(24/n)=0.0110）· n=200000</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 极化法的接受率对几何闭式 π/4（单位圆面积/外切正方形面积）</th><td>实测 0.7858731 公认 0.7853982 绝对差 4.75e-4（相对 6.05e-4） 判据 0.004878926 254494 次撒点 · 实测 0.785873 π/4=0.785398</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 页面打印的一维 χ² 与 harness 独立桶计数重算的 χ² 之差</th><td>实测 0.04739583 参照 0.000e+0 绝对差 4.74e-2 判据 0.05 页面 38.2 另算 38.247 · n=24576 · 桶 32</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · χ² 自由度 = 桶数−1（"计数之和恒等于 n"吃掉一个约束 ⇒ 理想差 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 nb=32 · 页面打印 dof=31 · 期望 31±7.9</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 0</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c1">
+        <summary><b>第 1 章</b><span class="claim-count">14 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 1 章 · ⟨E⟩ 对转移矩阵闭式 −J·∂lnZ/∂K，Z=(2coshK)^L+(2sinhK)^L</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-7 β=0.5 · L=7 闭式 -3.288194166874 引擎 -3.288194166874（引擎对 lnZ 做 dK=1e-5 中心差 ⇒ O(dK²) 截断）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · λ± 的定义式 2coshK、2sinhK 残差</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 λ₊=2.255251930413 · λ₋=1.042190610987</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 每行概率守恒 max|Σ_b P(a→b)−1|（随机矩阵的定义 ⇒ 公认 1）</th><td>实测 3.331e-16 公认 0.000e+0 绝对差 3.33e-16 判据 1.000e-12 2^7=128 个态 · Metropolis 一步 = 一次随机选点提议</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 细致平衡残差 max|π_a P(a→b) − π_b P(b→a)|（讲义标题句，理想逐位 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-15 π∝e^{−βE} · β=0.5 · P 含"拒绝原地不动"那 1/L</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · S=D^{1/2}PD^{−1/2} 的对称性 max|S_ab−S_ba|（细致平衡 ⟹ 相似于对称阵 ⇒ 谱全实）</th><td>实测 6.939e-18 公认 0.000e+0 绝对差 6.94e-18 判据 1.000e-14 N=128 · 引擎随后还做一次数值对称化</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · Perron 特征值 max λ = 1（随机矩阵谱半径的定义定理）</th><td>实测 1 公认 1 绝对差 2.62e-14（相对 2.62e-14） 判据 1.000e-12 打印到第 15 位：1.000000000000026 · |λ₂|=0.946139450894</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 谱不变式 |Σλ − tr S|（迹是相似不变量 ⇒ 理想 0）</th><td>实测 5.933e-13 公认 0.000e+0 绝对差 5.93e-13 判据 1.000e-9 tr S=27.6692709364 · N=128</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 谱不变式 |Σλ² − ‖S‖_F²|（Frobenius 范数在正交相似下不变 ⇒ 理想 0）</th><td>实测 7.354e-13 公认 0.000e+0 绝对差 7.35e-13 判据 1.000e-9 ‖S‖_F²=20.6336264399</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 长 lag 下 ρ(t+1)/ρ(t) → |λ₂|（τ=−1/ln|λ₂| 是定理，不是拟合）</th><td>实测 0.9461395 公认 0.9461395 绝对差 3.32e-14（相对 3.51e-14） 判据 0.0002 t=300 给 0.94613945 · t=360 给 0.94613945 |λ₂|=0.94613945 · τ(提议)=18.0619 ⇒ τ(扫描)=2.5803</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · ⟨E⟩：枚举 g(E) 的玻尔兹曼平均（系综定义）对转移矩阵闭式，L=7</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 枚举 -3.288194166874 闭式 -3.288194166874 · β=0.5</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · ⟨E⟩ 同一条对表推到 L=16（2^16 个态仍然举得动）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-11 枚举 -7.393992295568 闭式 -7.393992295568</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · lnZ：枚举 Σ_E g·e^{−βE}（平移因子按 −β·e_min 补回）对闭式 L·ln(2coshK)+ln(1+t^L)</th><td>实测 1.776e-15 公认 0.000e+0 绝对差 1.78e-15 判据 1.000e-11 枚举 13.012191325754 闭式 13.012191325754 · 注意 MC.boltzmannFromDos 里那处 lnZ 的平移符号（见报告）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 涨落–耗散恒等式 Cv=β²·Var(E)（枚举侧）对 ring1d 的 −β²d⟨E⟩/dβ</th><td>实测 5.509e-11 公认 0.000e+0 绝对差 5.51e-11 判据 1.000e-8 枚举 3.1465153692 引擎 3.1465153691（引擎对同一解析式再数值求一次导 ⇒ 判据放到它的差分误差）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 页面打印的 τ_int 实测值与转移矩阵精确值之差（相对）</th><td>实测 0.03319502 参照 0.000e+0 绝对差 3.32e-2 判据 0.25 实测 2.330 精确 2.410 扫描 · 采样 73 次点击 × nsw=8 · 讲义的长运行给 3 %（短链的估计器噪声支配）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 1</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c2">
+        <summary><b>第 2 章</b><span class="claim-count">8 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 2 章 · ⟨E⟩：系综定义 ΣEg e^{−βE}/Z 对 MC.thermoFromDos 的 −∂lnZ/∂β 之差</th><td>实测 2.441e-9 公认 0.000e+0 绝对差 2.44e-9 判据 1.000e-7 定义 -30.529112445297 引擎 -30.529112442856（引擎用 d=1e-5 中心差 ⇒ 舍入地板 ~ε/d=2.2e-11）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · Cv：β²Var(E)（涨落–耗散恒等式）对引擎的二阶中心差</th><td>实测 9.816e-6 公认 0.000e+0 绝对差 9.82e-6 判据 0.0001 恒等式侧 5.0488607532 引擎 5.0488509373（二阶差分的舍入放大 ~ε/d²=2.2e-6）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · ⟨E⟩/N 在 β→0 的极限（高温每个键独立 ⇒ −tanh(K)/... →0）</th><td>实测 -2.000e-6 公认 0.000e+0 绝对差 2.00e-6 判据 0.0001 β=1e-6 · 高温下 ⟨E⟩/N→0（键的两态等权）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · χ=β⟨M²⟩/N：本 harness 直接按联合表加权 对 MC.thermoFromM 的 chi</th><td>实测 1.110e-16 公认 0.000e+0 绝对差 1.11e-16 判据 1.000e-12 h=0 ⇒ ⟨M⟩=0 不用减均值 · β=0.6 · χ/N=0.5717388348</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · Binder 累积量 U4=1−⟨M⁴⟩/(3⟨M²⟩²) 两条路径之差</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 U4=0.6607535638 · 低温极限 2/3、高温极限 0（第 3 章的交叉判据）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · βc 的定义式 sinh(2βc)=1（Kramers–Wannier 对偶 ⇒ 理想值 1）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 βc=ln(1+√2)/2=0.440686793510 · T_c=2/ln(1+√2)=2.269185314</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · Onsager M(β)=[1−sinh(2β)^{−4}]^{1/8} 在 sinh(2β)=√2 处的闭式 (3/4)^{1/8}</th><td>实测 0.9646786 公认 0.9646786 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 β=0.573107917390 · M=0.964678629960</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · Metropolis 的 ⟨E⟩ 对枚举系综均值（理想 0），判据=3×块平均标准误</th><td>实测 0.01844578 公认 0.000e+0 绝对差 1.84e-2 判据 0.3908422 采样 3000 个组态 · 块长 64 → se=1.30e-1 · 偏差 1.84e-2 · N=16（L≤4 ⇒ 页面才给得出这条对照）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 2</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c3">
+        <summary><b>第 3 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 3 章 · β=0 时 ⟨m²⟩ 对独立自旋的精确值 1/N（N=L²=36）</th><td>实测 0.02791481 公认 0.02777778 绝对差 1.37e-4（相对 4.93e-3） 判据 0.001643355 iid ±1 ⇒ ⟨M²⟩=N、Var(m²)=(2N−2)/N³ · 实测 0.027915</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · β=0 时 U4 对闭式 2/(3N)（⟨M⁴⟩=3N²−2N ⇒ U4=2/(3N)，就是"高温趋于 0"的有限尺寸形）</th><td>实测 0.02649805 公认 0.01851852 绝对差 7.98e-3（相对 4.31e-1） 判据 0.05 实测 0.02650 闭式 0.01852 · 差值是被 m⁴ 的方差放大的采样噪声 ⇒ 判据 5%</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · β=1.5、L=6 的 U4 对低温闭式 2/3（两阱各自高斯 ⇒ m²≈m⁴≈1）</th><td>实测 0.6666667 公认 0.6666667 绝对差 1.11e-16（相对 1.67e-16） 判据 0.001 实测 0.666667 · 激发态权重 ~e^{−8β}=6.1e-6 ⇒ 偏差可忽略</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · Kramers–Wannier 对偶点的定义 sinh(2βc)=1（βc=ln(1+√2)/2 是**公认**值）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 βc=0.440686793510 · 页面画的橙虚线就是它 · 窗口 β∈[0.4007,0.4807]</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · U4 交叉点 β* 对 Kramers–Wannier 的 βc（有限尺寸下交叉就该收敛到它 ⇒ 理想差 0）</th><td>实测 0.002113206 公认 0.000e+0 绝对差 2.11e-3 判据 0.005 β*=0.4428 βc=0.4407 · 页面自报差 0.0022 · 预算 45 点（5 尺寸 × 9 β × 1200 更新）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · harness 自己按前三个尺寸（L=6,8,10）拟合的 γ/ν 与页面全表拟合之差</th><td>实测 0.1148033 参照 0.000e+0 绝对差 1.15e-1 判据 0.5 本 harness 1.926（只用 3 个尺寸 ⇒ 统计上就该松） 页面 1.811（5 个尺寸）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 3</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c4">
+        <summary><b>第 4 章</b><span class="claim-count">8 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 4 章 · 1−e^{−2βc} 对闭式 2−√2（q=2 随机簇的自对偶键概率 = 方格渗流阈值 √2/(1+√2)）</th><td>实测 0.5857864 公认 0.5857864 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 βc=ln(1+√2)/2=0.440686793510 · 2−√2=0.585786437627</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · e^{−2βc} 对闭式 √2−1（与上一条等价：sinh(2βc)=1 的两边除以 cosh）</th><td>实测 0.4142136 公认 0.4142136 绝对差 5.55e-17（相对 1.34e-16） 判据 1.000e-15 √2−1=0.414213562373</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 页面打印的 p 对它自己的定义式 1−e^{−2β}（β=0.4407 是 βc 的四位舍入）</th><td>实测 0.5857974 公认 0.5857974 绝对差 9.71e-11（相对 1.66e-10） 判据 1.000e-9 打印 0.585797378 · 定义 0.585797378 · 与 2−√2 差 1.09e-5</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · FK 恒等式配对差 ⟨N⟨m²⟩−Σ|C|²/N⟩ 在 βc 的 L=12 上（理想 0，判据=3se）</th><td>实测 -0.02489815 公认 0.000e+0 绝对差 2.49e-2 判据 0.7374864 n=6000 · se=2.46e-1 · |差|/se=0.10（恒等式与动力学无关）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 同一条恒等式换 L=8、β=0.35（第二档参数，理想 0，判据=3se）</th><td>实测 -0.09144792 公认 0.000e+0 绝对差 9.14e-2 判据 0.3735597 n=6000 · se=1.25e-1 · |差|/se=0.73</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 同一条恒等式落在页面的默认档 L=12、β=0.4407（页面 m1 两式的**应有**关系，理想 0，判据=3se）</th><td>实测 -0.1777587 公认 0.000e+0 绝对差 1.78e-1 判据 0.6404178 n=8000 · se=2.13e-1 · |差|/se=0.83 同链配对的相对 se=2.54e-3（se 除以 χ/β=83.9）⇒ 比"两条独立链之商"的相对涨落小一个量级，所以恒等式的裁判只能摆在同链这一侧</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 页面打印的涨落式 χ 对 harness 重放同一条 Metropolis 链的 βL²⟨m²⟩（另一条代码路径）</th><td>实测 33.635 参照 33.6352 绝对差 2.03e-4（相对 6.05e-6） 判据 0.0005 页面 33.635 重放 33.635203 · 种子 8802+12 · 记 1160 个组态（热化 300 步后）· 判据=toFixed(3) 的显示舍入 5e-4</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 页面打印的 FK 式 χ 对 harness 重放同一条 Wolff 链的 β⟨Σ|C|²⟩/N（另一条代码路径）</th><td>实测 37.194 参照 37.19428 绝对差 2.78e-4（相对 7.47e-6） 判据 0.0005 页面 37.194 重放 37.194278 · 种子 8801+12 · 重放比值 0.9043 vs 页面 0.9043</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 4</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c5">
+        <summary><b>第 5 章</b><span class="claim-count">7 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 5 章 · 每步 Σ_B Δlnĝ 除以 N·ln f 对 1（拒绝留在 b0 的那一支也必须加 ln f ⇒ 定义值）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 累计 Δlnĝ=6,400 · 破坏步数 0/400 · 漏掉拒绝分支时这一项只加接受的那一半，缺口就是拒绝率（讲义第一版因此停在 16.2 个自然对数）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 重加权 ⟨E⟩：dos(β) 用精确 ln g 对系综定义 ΣEg e^{−βE}/Z 的最大偏差（5 个 β）</th><td>实测 1.776e-14 公认 0.000e+0 绝对差 1.78e-14 判据 4.547e-13 β=0.15 E=-5.136572781/-5.136572781 β=0.44 E=-25.005552450/-25.005552450 β=0.6 E=-30.529112445/-30.529112445 β=0.9 E=-31.895741415/-31.895741415 β=1.25 E=-31.994068473/-31.994068473 · 判据=64 ulp × |E|≲2N=4.55e-13</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 重加权 Cv：β²Var(E) 同一条对表的最大偏差（涨落–耗散恒等式）</th><td>实测 3.553e-13 公认 0.000e+0 绝对差 3.55e-13 判据 1.000e-9 判据按 Cv 的量级（≲1.6）放 1e-9，比 ③ 的 ⟨E⟩ 宽两个量级是因为它多减一次平方</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 重加权 Z：dos(β).Z 对 Σ g e^{−βE} 的最大相对偏差</th><td>实测 1.776e-15 公认 0.000e+0 绝对差 1.78e-15 判据 1.000e-12 一条 ln g 换一张相图：Z 是 ⟨E⟩、Cv 的共同分母（5 个 β，跨度 0.15→1.25）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · WL 接受率的细致平衡 max|πA(→′)−π′A(→) |·max(g,g′)（恒等式两边都是 1 ⇒ 理想 0）</th><td>实测 5.438e-16 公认 0.000e+0 绝对差 5.44e-16 判据 1.000e-9 210 个能级对 · 最大残差 @-24↔-8 = 5.44e-16（π∝1/g、A=min(1,g/g′)，提议分布对称 ⇒ 只差浮点）· 判据放 1e-9 是因为 exp(−ln g) 在 g 大到 65536 时本身带 ulp 级误差</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 页面打印的"ln g 最大偏差"对 harness 重放同一行走（同种子 20260922、同 496 次扫描）</th><td>实测 24.238 参照 24.23843 绝对差 4.27e-4（相对 1.76e-5） 判据 0.0005 页面 24.238 重放 24.238427 · 枚举 ln g 跨度 9.24/9.236203 · 降阶 1/1 · 扫描 496/496 · f 1.6487/1.6487 · 判据=toFixed(3) 的显示舍入 5e-4</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 页面打印的"9 个 β 上重加权 ⟨E⟩/N 最大差"对 harness 同一条重加权</th><td>实测 0.7504 参照 0.7503698 绝对差 3.02e-5（相对 4.02e-5） 判据 5.000e-5 页面 0.7504 重放 0.750370 · Cv/N 最大差 0.569/0.568516（这条读数是收敛过程中的量 ⇒ 只验"页面算的就是它宣称的那个"，不拿它的数值当裁判）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 5</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c6">
+        <summary><b>第 6 章</b><span class="claim-count">12 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 6 章 · MF 共存温度 T* 对闭式 (q−2)/[2(q−1)ln(q−1)]（q=26；推论：φ′(½)=0 的唯一非平凡解）</th><td>实测 0.1491204 公认 0.1491204 绝对差 2.78e-17（相对 1.86e-16） 判据 1.421e-14 引擎 0.149120384294307 闭式 0.149120384294307 · β*=1/T*=6.705991302（引擎取 beta=1/T，页面 m1 打印的就是它）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 有序相的主色占比 x* 对闭式 (q−1)/q</th><td>实测 0.9615385 公认 0.9615385 绝对差 1.11e-16（相对 1.15e-16） 判据 1.421e-14 引擎 0.961538461538461 闭式 0.961538461538462 · 无序相 x=1/q=0.038461538462</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 潜热 Δu 对闭式 (q−2)²/[2q(q−1)]（= φ 的能量差与熵差的公因子 (q−2)/q 消掉的量）</th><td>实测 0.4430769 公认 0.4430769 绝对差 1.11e-16（相对 2.51e-16） 判据 1.421e-14 引擎 0.443076923076923 闭式 0.443076923076923 · 页面 m3 的闭式两相 -0.462/-0.019</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 等自由能条件 φ((q−1)/q)=φ(1/q) 在闭式 T* 处的残差（理想 0 ⇒ 三式必须同时成立）</th><td>实测 1.110e-16 公认 0.000e+0 绝对差 1.11e-16 判据 1.421e-14 q=26 · 残差 1.11e-16 · φ 的两个自变量是 x*=0.961538462 与 1/q=0.038461538（判据 64 ulp，因为两项各自 ~0.5 量级）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 驻点条件 φ′(½)=0 在闭式 T* 处的残差 + 引擎鞍点位置（"鞍点恒在 x=½，与 q 无关"）</th><td>实测 2.776e-16 公认 0.000e+0 绝对差 2.78e-16 判据 1.000e-12 φ′(½) 残差 5.55e-17 · 引擎变号二分找到的鞍 x=0.500000000000000 · 势垒 Δφ=0.031717 ⇒ N·Δφ=1.903</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 方格 Potts 的自对偶点 e^{βt J}=1+√q 在 q=2 时给 ln(1+√2)=2·βc（第 2 章的 Kramers–Wannier 值）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 8.882e-16 pottsBetaC(2)=0.88137358701954294 2·betaC=0.88137358701954294 ⇒ Potts 实现不是游离的一套数</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · Σ_B g(B) 对态数定义值 q^N 的相对偏差（完全图每个自旋独立取 q 色 ⇒ 理想 0）</th><td>实测 5.773e-15 公认 0.000e+0 绝对差 5.77e-15 判据 1.000e-12 q=26、N=60 ⇒ 1253 个 B 档 · 叶子数（至多 q 部分的划分）9.125e+5 · q^N=7.9141e+84</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · q=2 的 g(B) 对二项式闭式 2·C(N,n)（正中 C(N,N/2)）的最大相对偏差（Curie–Weiss 那条退路）</th><td>实测 2.723e-15 公认 0.000e+0 绝对差 2.72e-15 判据 1.000e-12 N=60 · 对表 31/31 档 · 最大相对偏差 2.72e-15（C(60,30) 已越过 2^53 ⇒ 只能按相对判，逐位精确留给下面的小 N）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · harness 暴力枚举 q^N 个组态数出的 ln g 与 MC.mfPottsDos 的最大绝对偏差（N=8、q=3）</th><td>实测 8.882e-16 参照 0.000e+0 绝对差 8.88e-16 判据 1.000e-12 本 harness 10 档 · 引擎 10 档 · 引擎缺档 0 · 多档 0 · q^N=3^8=6561 个组态逐个累成整数 ⇒ 计数本身没有浮点误差</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 页面打印的 β* 对 harness 按闭式 (q−2)/[2(q−1)ln(q−1)] 取的倒数</th><td>实测 6.70599 参照 6.705991 绝对差 1.30e-6（相对 1.94e-7） 判据 5.000e-6 页面 6.70599 闭式 6.705991 · 等权重 6.71358（积分权=0.5 的点，比 β* 高 7.6e-3）· 判据=toFixed(5) 的显示舍入 5e-6</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 页面打印的"有序种子 ⟨u⟩"对 harness 重放同一条链（同种子 2026、同 82 扫描、切掉前 60）</th><td>实测 -0.4651 参照 -0.4650758 绝对差 2.42e-5（相对 5.21e-5） 判据 5.000e-5 页面 -0.4651 重放 -0.465076 · 记 22 个扫描 · 序占比 1.000/1.000 · 判据=toFixed(4) 的显示舍入 5e-5</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 页面打印的"无序种子 ⟨u⟩"对 harness 重放同一条链（同种子 7788）</th><td>实测 -0.0234 参照 -0.02337121 绝对差 2.88e-5（相对 1.23e-3） 判据 5.000e-5 页面 -0.0234 重放 -0.023371 · 序占比 0.000/0.000 · 闭式两相 -0.462/-0.019（bar.uOrd/uDis 精确 1/q 与 x* 代入 e(x) 的值）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 6</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c7">
+        <summary><b>第 7 章</b><span class="claim-count">9 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 7 章 · ⟨R²⟩_2 对分数 8/3（12 条两步链：4 条直走 R²=4、8 条转弯 R²=2 ⇒ (16+16)/12）</th><td>实测 2.666667 公认 2.666667 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 引擎 2.666666666666667 8/3=2.666666666666667 · 精确到 N=10 是 26.242540</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 第二趟 DFS 的 ΣR² 与 MC.sawEnum 的最大逐档偏差（N≤8，两边都是整数 ⇒ 判据 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 本 harness c=4,12,36,100,284,780,2172,5916 · ΣR² 最大档 112480 vs 引擎 112480 · 这条同时把讲义的 41/9、176/25 落地：4.555555555555555 与 7.04</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 同一趟 DFS 的 ⟨R²⟩_3 对分数 41/9（=rs[3]/cnt[3]，本 harness 自己数出来的）</th><td>实测 4.555556 公认 4.555556 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 Σ R²=164 / c_3=36 ⇒ 精确分数 164/36=41/9 · 引擎同一档 4.555555555556</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 同一趟 DFS 的 ⟨R²⟩_4 对分数 176/25（=rs[4]/cnt[4]）</th><td>实测 7.04 公认 7.04 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-15 Σ R²=704 / c_4=100 ⇒ 704/100=176/25 · 这两个分数是"数出来"的，不是拟合的</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 引擎存的六角格 μ 对已证严格值 √(2+√2)（Duminil-Copin–Smirnov 2012 ⇒ 定义常量）</th><td>实测 1.847759 公认 1.847759 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 hex.mu=1.84775906502257348 √(2+√2)=1.84775906502257348 · 页面 m3 的"严格"那一栏就是它</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 严格值满足的代数方程 μ⁴−4μ²+2=0 的残差（√(2+√2) 的最小多项式 ⇒ 理想 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 μ=1.847759065022573 ⇒ x⁴−4x²+2 在 double 下的残差 0.00e+0（判据按两项 ~18 的 ulp 放大给 1e-12）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · Rosenbluth 的 ⟨W⟩/c_N 对恒等式理想值 1（E[W]=c_N；判据=3×自己的相对标准误）</th><td>实测 1.001228 公认 1 绝对差 1.23e-3（相对 1.23e-3） 判据 0.003332848 N=10 · c_N=44100 · 抽样 200,000 条（困住 1.0 %，它们的 W=0 也进分母）· ⟨W⟩=44154.15 · 相对 se=1.11e-3 · |比−1|/se=1.11 · Var(W)/⟨W⟩²=0.247（无偏但方差按指数涨 ⇒ 这就是要有 pivot 的理由）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 页面打印的"⟨R²⟩ 精确"对 harness 的 r2[nmax]/c[nmax]（同一次枚举的第二个算法）</th><td>实测 26.2425 参照 26.24254 绝对差 3.97e-5（相对 1.51e-6） 判据 5.000e-5 页面 26.2425 枚举 26.242539683 = ΣR² 1157296/c_N 44100 · 判据=toFixed(4) 的显示舍入 5e-5</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 页面打印的"Rosenbluth ⟨W⟩/c_N"对 harness 重放同一条流（同种子 20260923、同 4,600 次生长）</th><td>实测 1.0106 参照 1.010557 绝对差 4.29e-5（相对 4.25e-5） 判据 5.000e-5 页面 1.0106 重放 1.010557 · Var(W)/⟨W⟩² 0.244/0.244481 · 困住 1.1/1.1 % · 判据=toFixed(4) 的显示舍入 5e-5</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 7</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c8">
+        <summary><b>第 8 章</b><span class="claim-count">13 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 8 章 · 盒内共存场 h_coex(L) 对闭式 4J/(L−2) 的最大相对偏差（壁能 8J(L−2) 与场功 2|h|(L−2)² 相消 ⇒ 理想 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 L=4:2.0000 · L=5:1.3333 · L=6:1.0000 · L=8:0.6667 · L=10:0.5000 闭式 2.0000 · 1.3333 · 1.0000 · 0.6667 · 0.5000 · 随 L→∞ 才回到体相的 0</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · h 摆在 −h_coex(L=6)=-1.000 时枚举剖面的驱动力 F(全+)−F(全−)（共存 ⇒ 两端精确简并，理想 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 β=1.2:0.0e+0 β=5:0.0e+0 β=2000:0.0e+0 · 三个 β 都是 0 ⇒ 与温度无关，因为两端各是唯一态（ln g=0）· 讲义那句"把相共存写进有限盒子，先问共存场被边界移到哪里"就是这条</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 等周闭式山顶 ΔΩ 对 max_a[4J⌈2√a⌉−2|h|a] 在 h=-1.4 的偏差 + argmax 并列集合之差（理想 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 引擎 7.6000000000 a∈{3} 本 harness 7.6000000000 a∈{3} · 逐项 7.60（=4⌈2√a⌉−2|h|a）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 等周闭式山顶 ΔΩ 对 max_a[4J⌈2√a⌉−2|h|a] 在 h=-1 的偏差 + argmax 并列集合之差（理想 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 引擎 10.0000000000 a∈{3,5,7} 本 harness 10.0000000000 a∈{3,5,7} · 逐项 10.00/10.00/10.00（=4⌈2√a⌉−2|h|a）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 等周闭式山顶 ΔΩ 对 max_a[4J⌈2√a⌉−2|h|a] 在 h=-0.7 的偏差 + argmax 并列集合之差（理想 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 引擎 14.2000000000 a∈{7} 本 harness 14.2000000000 a∈{7} · 逐项 14.20（=4⌈2√a⌉−2|h|a）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 等周闭式山顶 ΔΩ 对 max_a[4J⌈2√a⌉−2|h|a] 在 h=-2.5 的偏差 + argmax 并列集合之差（理想 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 引擎 3.0000000000 a∈{1} 本 harness 3.0000000000 a∈{1} · 逐项 3.00（=4⌈2√a⌉−2|h|a）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · β·(ΔΩ_iso−ΔΩ_enum) 在 β=2000、h=-1.4 对上 ln g_min(a*)=ln 52（T→0 时唯一剩下的熵项）</th><td>实测 3.951244 公认 3.951244 绝对差 5.93e-13（相对 1.50e-13） 判据 1.000e-8 实测 3.9512437186 ln52=3.9512437186 · 绝对差 5.93e-13 · 判据 1e-8：剩下的项是 e^{−β·ΔE_next}（ΔE_next≥4 ⇒ e^{−8000}）已低于 double ⇒ 这一项就是闭式；同一份 dos 在页面默认 β=1.2 上给 ΔΩ=4.277，它对闭式 7.600 那 43.7 % 的缺口就是 −T·Δln g，不是算错</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 闭式在"枚举剖面山顶那个 a*"处的 ΔW 必须等于并列集合上的最大值（枚举的山顶确实落在解析 argmax 上 ⇒ 理想 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 0.000e+0 枚举给 a*=3（M*=10，√a*=1.73）· 闭式并列 a∈{3} 含 a*? true · 该档逐项 4⌈2√a⌉−2|h|a=7.600000 vs max=7.600000 · 连续式 s*=2J/|h|=1.43（a=b 的驻点，鞍而非极值）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · ΔW(a,b)=4J(a+b)−2|h|ab 沿 a=b 的数值顶点对方形核闭式 8J²/|h|（三点抛物线，中心取在 0.4·s*）</th><td>实测 5.714286 公认 5.714286 绝对差 6.22e-15（相对 1.09e-15） 判据 1.000e-12 中心 s=0.571429、步长 0.171429 · 三点 ΔW=2.752000000/3.657142857/4.397714286 · 反解 A=-2.800000000（闭式 −2|h|=-2.800000000）B=4.800000000 · 顶点 5.714285714286 闭式 5.714285714286 · 残差 6.22e-15</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 方形核 8J²/|h| 对 CNT 圆盘 πJ²/|h| 之比等于 8/π（两个连续介质式之间的纯几何因子）</th><td>实测 2.546479 公认 2.546479 绝对差 0.00e+0（相对 0.00e+0） 判据 8.882e-16 8/π=2.546479089470326 · |h|=1.4000 · 页面 m1 把两根线都画在旁边（8J²/|h|=5.71、πJ²/|h|=2.24）· 格点实测 ΔΩ 对它的比是页面读数 ⇒ 不当锚</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 页面打印的"山顶 ΔΩ（枚举剖面）"对 harness 现算的 nucProfile.bUp</th><td>实测 4.277 参照 4.276959 绝对差 4.14e-5（相对 9.69e-6） 判据 0.0005 页面 4.277 现算 4.276959 · β=1.2 h=-1.4 · 判据=toFixed(3) 的显示舍入 5e-4</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 页面打印的"等周闭式"对 harness 现算的 nucIsoPeak.best</th><td>实测 7.6 参照 7.6 绝对差 1.78e-15（相对 2.34e-16） 判据 0.0005 页面 7.600 现算 7.600000 · a∈{3} · βΔΩ(枚举)=5.13 vs βΔΩ(闭式)=9.12（页面 m3 的 τ 预报就用前者 ⇒ 随 β 变，不取用）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 页面打印的"⟨M⟩ 精确±σ"对 harness 按同一份 dos 直接加权的矩</th><td>实测 -15.68 参照 -15.68187 绝对差 1.87e-3（相对 1.19e-4） 判据 0.005 页面 -15.68±0.86 现算 -15.681866±0.856055 · 判据=toFixed(2) 的显示舍入 5e-3 · 这一档 βΔΩ=5.1，链条采样给的 ⟨M⟩ 是页面读数（讲义：+ 相里出不来）⇒ 只报数不判</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js MC 8</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      </div>
+    </section>
+
+
+  </main>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计算化学 · 零基础导读：七站按依赖排成一条路</title>
+<style>
+  :root { --bg:#0b1220; --panel:#121c2e; --line:#20304a; --text:#e6edf3; --dim:#9db0c8; --amber:#fbbf24; --cyan:#22d3ee; --purple:#c084fc; --green:#4ade80; --red:#f87171; --blue:#60a5fa; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.75 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  .wrap { max-width:1080px; margin:0 auto; padding:38px 22px 90px; }
+  a { color:var(--cyan); text-decoration:none } a:hover { text-decoration:underline }
+  .crumbs { font-size:12.5px; color:var(--dim) }
+  h1 { font-size:25px; margin:14px 0 6px; line-height:1.4 }
+  .thesis { color:var(--dim); max-width:820px }
+  .thesis b { color:var(--amber) }
+  h2 { font-size:17.5px; margin:38px 0 4px }
+  .stage { border:1px solid var(--line); border-left:3px solid var(--cyan); background:#101a2b; border-radius:9px; padding:16px 18px 14px; margin:16px 0 10px }
+  .stage.q { border-left-color:var(--purple) } .stage.a { border-left-color:var(--amber) }
+  .stage.m { border-left-color:var(--green) } .stage.t { border-left-color:var(--red) }
+  .stage.z { border-left-color:var(--blue) }
+  .kicker { font-size:11.5px; letter-spacing:.1em; color:var(--dim); text-transform:uppercase }
+  .ask { margin:8px 0 10px } .ask b { color:var(--text) }
+  .pages { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px }
+  .pages a { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:3px 8px; font-size:12.5px; color:var(--text) }
+  .pages a span { color:var(--dim) }
+  .gate { font-size:13px; color:var(--dim); border-top:1px dashed var(--line); padding-top:9px; margin-top:6px }
+  .gate b { color:var(--green) }
+  .why { font-size:13.5px; color:var(--dim); margin:2px 0 0 }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin:10px 0 4px }
+  th,td { border-bottom:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top }
+  th { color:var(--dim); font-weight:600; font-size:12px }
+  .takeaways { counter-reset:tk; list-style:none; padding:0; margin:10px 0 0 }
+  .takeaways li { position:relative; padding:0 0 12px 34px; margin:0 }
+  .takeaways li::before { counter-increment:tk; content:counter(tk); position:absolute; left:0; top:2px; width:22px; height:22px; border:1px solid var(--line); border-radius:50%; text-align:center; line-height:21px; font-size:12px; color:var(--amber) }
+  .note { font-size:12.5px; color:var(--dim); border:1px dashed var(--line); border-radius:8px; padding:10px 12px; margin-top:14px }
+</style>
+<link rel="stylesheet" href="_theme.css?v=20261220N"></head>
+<body>
+<div class="wrap">
+  <div class="crumbs"><a href="primer.html">预备课 · 单位、对数轴与误差棒 →</a></div>
+  <h1>学习路线</h1>
+  <details class="chem-extra"><summary>路线依据与各阶段验收标准</summary>
+  <p class="thesis">七座实验室是<b>按建议阅读顺序</b>排的，不是按字母排的——这句话在站内有引用实据，但方向是单向的（<code>_xref.js</code> 实测：正文跨站链接共 153 条——课文层 77 条，MD 与 QM 的课文层一条不出；另有 76 条在目录／账本／专题页里）。走法只有一条规矩：<b>每一层都必须自己算出一个数，并拿一个解析结果或守恒律去对</b>——所以每站各配着一本数值锚点账本（<code>anchor-board.html</code>；<b>MD 站那份 2026-10-03 才起步，如今 536 项数值锚点</b>——55 章讲义的判据行已全部按 harness 输出<b>逐字</b>登记（自动登记的那一批走装载层，其余按定位片段挑）；第 39 章那组只有定性比较，没有一条带期望值出处的真界，这一页不替它编数），本页引用的每个数都能自己按出来。若你只有两小时：跳到每层最后一行的"验收"，那里就是这一层的全部理由。</p>
+  <p class="thesis">阶梯从<b>第 ⓪ 层</b>开始：那一层不属于任何一座站，只花一小时，做的是单位、对数轴、误差棒三件量具——下面六层的每一句验收都在用它们，所以它排在最前面而不是附在最后。</p>
+
+  <table>
+    <thead><tr><th>层</th><th>这一层要立住的东西</th><th>去哪座站</th><th>验收（自己按出来的数）</th></tr></thead>
+    <tbody>
+      <tr><th>⓪ 会换算</th><td>数量级、对数轴、误差棒这三件量具本身</td><td>预备页（本页同目录）</td><td>k_BT(300 K) 两套单位闭合；log 轴斜率 = −λ/ln10；σ̂/预言 ≈ 1</td></tr>
+      <tr><th>① 会跑</th><td>时间是被离散的，离散就有代价</td><td>MD</td><td>能量漂移应随 dt 按 dt² 收缩（每减半一次约 1/4）——<b>这个比例站内还没实测</b>，见本页 ① 层验收句</td></tr>
+      <tr><th>② 会算平均</th><td>"温度/压力/误差条"都是统计量，不是读数</td><td>MD · MC</td><td>Block Average 后 σ∝1/√n；细致平衡逐能级成立</td></tr>
+      <tr><th>③ 懂力</th><td>力来自波函数，而波函数是变分出来的近似</td><td>QM</td><td>基组阶梯向完备极限收敛（E₇=−1.1284 对拟合外推 −1.1287）；H₂ 极化率 −0.466579 与闭式逐位</td></tr>
+      <tr><th>④ 懂近似叠近似</th><td>边界、量子化、恒温器各有各的漏</td><td>AIMD</td><td>退回特例逐位相同 + 守恒律体检</td></tr>
+      <tr><th>⑤ 懂可观测量</th><td>谱与速率不是"量出来的"，是从关联里问出来的</td><td>AIMD</td><td>有效秩 6；先验改一档宽度差三倍（这两个数都在 AIMD 站内：chapters-m.js 与 chapters-l.js）</td></tr>
+      <tr><th>⑥ 会读软件</th><td>关键字背后是哪一层物理、哪一格根本不存在</td><td>毕业桥三座</td><td>本站数值与方言逐项对表</td></tr>
+    </tbody>
+  </table>
+  <p class="thesis"><b>这张表真正承重的是四座站：MD、MC、QM、AIMD。</b>TN／ML／CFD 不在这条阶梯上——⑤ 那一行从前挂着"AIMD · TN"，可那两个验收数都是 AIMD 自己的；把三座站画进阶梯会让读者以为必须走完前五层才碰得着它们，而事实是它们各自成课、入口就在各站 index。按 <code>_xref.js</code> 实测的课文层正文跨站链接数（AIMD 14／ML 19／CFD 16／MC 22／TN 6，MD 与 QM 的课文层 0 条），这三座站与主线是<b>并列</b>关系，不是下游：<em>谁都可以先学，但别假称"不学 MD 就不懂 MC"</em>——站内没有那样的实据。</p>
+
+  </details>
+  <!-- FASTTRACK:BEGIN 由 _fasttrack.js 生成，勿手改本块 -->
+<h2 id="fast-track">最短主线：照着点，走到"一个力到底是怎么算出来的"</h2>
+<p>下面这条不是新的一层，是把已有的页<b>排序并量出代价</b>：16 页、17,966 字，占全站 133 章 271,147 字的 6.6%。读入量是 <code>_lessonsize.js</code> 现场从课文里解析出来的实测值（剥掉标签与空白），不是估的；"到绿"那一列引的是<b>那一章课文里的原句</b>，本工具逐字核过才敢写。走到最后一步你就拿到了这台引擎的全部底层算法：状态、力、离散时间、周期边界、账本、恒温器、邻居表、统计误差，以及"力每步现算"之后守恒为什么需要论证。</p>
+<table>
+<thead><tr><th>步</th><th>打开哪一页</th><th>这一页只给你一件事</th><th>到绿：课文里就有这句话</th><th>要读多少字</th></tr></thead>
+<tbody>
+<tr><th>1 · 一个粒子如何运动</th><td><a href="MD/chapter-01.html">MD/chapter-01.html</a></td><td>没有外力时，速度不变。</td><td>「使速度向量保持不变，因此 K 不变」</td><td>1,106 字</td></tr>
+<tr><th>2 · 多个粒子和牛顿第二定律</th><td><a href="MD/chapter-02.html">MD/chapter-02.html</a></td><td>两个粒子相互施力，总动量保持不变。</td><td>「从内力成对抵消推导系统总动量守恒」</td><td>1,199 字</td></tr>
+<tr><th>3 · Lennard–Jones 势</th><td><a href="MD/chapter-03.html">MD/chapter-03.html</a></td><td>从势能曲线的斜率判断吸引和排斥。</td><td>「公式中 U 和 F 都与 ε 成正比」</td><td>1,614 字</td></tr>
+<tr><th>4 · Velocity Verlet 积分</th><td><a href="MD/chapter-04.html">MD/chapter-04.html</a></td><td>比较两种积分器的能量误差。</td><td>「解析运动方程必须转换成有限时间步」</td><td>1,550 字</td></tr>
+<tr><th>5 · 周期性边界条件</th><td><a href="MD/chapter-05.html">MD/chapter-05.html</a></td><td>跨过边界时，找最近的粒子镜像。</td><td>「屏幕上相距很远，物理上可能非常接近」</td><td>2,072 字</td></tr>
+<tr><th>6 · 能量、温度和动量</th><td><a href="MD/chapter-06.html">MD/chapter-06.html</a></td><td>看动能和势能如何互相转换。</td><td>「从牛顿第三定律理解总动量守恒」</td><td>461 字</td></tr>
+<tr><th>7 · 恒温器和 NVT 系综</th><td><a href="MD/chapter-08.html">MD/chapter-08.html</a></td><td>追踪瞬时温度与目标温度的差距。</td><td>「速度乘 α 后，动能乘 α²」</td><td>309 字</td></tr>
+<tr><th>8 · 邻居表</th><td><a href="MD/chapter-10.html">MD/chapter-10.html</a></td><td>只检查附近的粒子，什么时候要更新名单？</td><td>「理解邻居表何时必须重建」</td><td>306 字</td></tr>
+<tr><th>9 · Ewald/PME 长程静电概念模型</th><td><a href="MD/chapter-25.html">MD/chapter-25.html</a></td><td>比较直接截断和长程补偿。</td><td>「实空间快速衰减，倒空间处理长程部分」</td><td>1,924 字</td></tr>
+<tr><th>10 · 周期静电边界、净电荷与长程误差收敛</th><td><a href="MD/chapter-26.html">MD/chapter-26.html</a></td><td>观察网格和净电荷对误差的影响。</td><td>「参数收敛必须和体系总电荷、盒长及边界约定一起报告」</td><td>1,540 字</td></tr>
+<tr><th>11 · 误差条、Block Average 与统计收敛</th><td><a href="MD/chapter-27.html">MD/chapter-27.html</a></td><td>相邻样本有相关性，怎样估计均值误差？</td><td>「重新估计均值误差」</td><td>1,165 字</td></tr>
+<tr><th>12 · 自相关函数、积分平台与输运系数</th><td><a href="MD/chapter-28.html">MD/chapter-28.html</a></td><td>改变积分窗口，检查输运系数是否稳定。</td><td>「输运系数收敛诊断」</td><td>1,715 字</td></tr>
+<tr><th>13 · 变分原理与基组展开：把量子力学对角化</th><td><a href="QM/chapter-05.html">QM/chapter-05.html</a></td><td>增加平面波，观察基态能量收敛。</td><td>「势能越平滑，平面波基收敛越快」</td><td>524 字</td></tr>
+<tr><th>14 · H₂⁺：LCAO、广义本征值与化学键的量子起源</th><td><a href="QM/chapter-07.html">QM/chapter-07.html</a></td><td>改变核间距，找成键能量最低的位置。</td><td>「读出三条能量账」</td><td>628 字</td></tr>
+<tr><th>15 · 一个原子对的一生：先把三本账立起来</th><td><a href="AIMD/chapter-00.html">AIMD/chapter-00.html</a></td><td>测量步长对能量误差的影响。</td><td>「子步长 h = dt/3」</td><td>922 字</td></tr>
+<tr><th>16 · 力的三本账：数值梯度、Hellmann–Feynman、Pulay</th><td><a href="AIMD/chapter-03.html">AIMD/chapter-03.html</a></td><td>比较势能的负斜率和不含基组运动的力。</td><td>「用中心差分核对解析力」</td><td>931 字</td></tr>
+<tr><th>合计</th><td>—</td><td>先读 ⓪ 预备页（单位、对数轴、误差棒）再上这条路更省时间</td><td>全站对照：133 章 / 271,147 字</td><td>17,966 字（6.6%）</td></tr>
+</tbody>
+</table>
+<!-- FASTTRACK:END -->
+
+<h2>⓪ 预备：先把三件量具校准（一小时，本站目录内）</h2>
+  <section class="stage z">
+    <div class="kicker">Stage 00 · 预备页（不属于任何一座站）</div>
+    <p class="ask">要能回答：<b>为什么下面六层每一句验收都在量"斜率"？</b>——因为指数衰减、误差棒、数量级这三件事都只对数轴透明；不带这三件量具，第 ① 层第一句"漂移按 dt² 收缩"就只是一句咒语。</p>
+    <div class="pages">
+      <a href="primer.html#sec1"><span>⓪·①</span> 单位：把 300 K 变成一个能比较的数</a>
+      <a href="primer.html#sec2"><span>⓪·②</span> 对数轴：直线就是指数，弯曲才是"没那么快"</a>
+      <a href="primer.html#sec3"><span>⓪·③</span> 误差棒：σ/√N 里的 N 是独立样本数</a>
+      <a href="primer.html#check"><span>⓪·✓</span> 本页自检（四条当场判 PASS）</a>
+    </div>
+    <p class="why">三块都能拖滑块当场算：k_BT(300 K) 用 Ha 与 kJ/mol 两套单位必须闭合到 <b>2.494</b>；e<sup>−λx</sup> 画在 log 轴上拟合斜率必须等于 <b>−λ/ln10</b>；相关样本的实测散布对 σ/√n_eff 的比值必须≈<b>1</b>——而按步数报误差会把误差棒低估好几倍。</p>
+    <p class="gate">验收：走完点页面底部"本页自检"，四行全绿再上第 ① 层。这一层没有新物理，只有<b>会不会读轴、会不会换算、敢不敢信自己算出的平均</b>——后面六层的每一次对账都是这三件事的重复。</p>
+  </section>
+
+  <h2>① 先让一个粒子动起来（MD 00–06）</h2>
+  <section class="stage">
+    <div class="kicker">Stage 01 · MD Lab</div>
+    <p class="ask">要能回答：<b>为什么牛顿第二定律写成代码就会错？</b>——答案不在物理里，在"位置与速度不同时更新"这件小事上。</p>
+    <div class="pages">
+      <a href="MD/chapter-00.html"><span>00</span> 如何使用这门开发型课程</a>
+      <a href="MD/chapter-01.html"><span>01</span> 一个粒子如何运动</a>
+      <a href="MD/chapter-02.html"><span>02</span> 多个粒子与牛顿第二定律</a>
+      <a href="MD/chapter-03.html"><span>03</span> Lennard–Jones 势</a>
+      <a href="MD/chapter-04.html"><span>04</span> Velocity Verlet</a>
+      <a href="MD/chapter-05.html"><span>05</span> 周期性边界条件</a>
+      <a href="MD/chapter-06.html"><span>06</span> 能量、温度和动量</a>
+    </div>
+    <p class="why">顺带建立单位感：1 fs = 41.34 a.u.、1 Ha = 627.51 kcal/mol、k_B = 3.16681×10⁻⁶ Ha/K。这把尺<b>不是七站共用</b>——实测（<code>_units.js</code>）：41.341／627.5095／2625.4996 这三枚在 primer、MD 第 40 章（全精度 41.34137334、2625.499639480、627.509474）、AIMD 三处逐位相容（差在显示小数位）；而 <b>k_B 的 Ha/K 写法只出现在 primer 与 AIMD（16 处），MD／QM／MC／TN／ML／CFD 各 0 处</b>。QM 用 Hartree 原生单位（27.211386 eV），TN／ML／CFD／MC 走无量纲或自洽单位，<b>不靠这套换算</b>。</p>
+    <p class="gate">验收（2026-10-03 已实测）：在 MD 第 4 章的页面上用<b>它自己的</b> Velocity Verlet（默认 LJ 双粒子初态、同一初态复位、物理时间 T=20、读"相对误差"那一格的 max|ΔE/E₀|）：dt=0.020 → <b>1.67×10⁻²</b>，dt=0.010 → <b>4.09×10⁻³</b>，dt=0.005 → <b>1.02×10⁻³</b>，两次减半的比值 <b>4.08 与 4.01</b> ⇒ 二阶收缩，每减半一次误差约 1/4（减半两次约 1/16，不是 1/4）。这条已入 <a href="MD/anchor-board.html">MD 数值账本</a>。此后每一层都用同一招：先量斜率，再谈现象。</p>
+  </section>
+
+  <h2>② 会算平均，才敢报一个数</h2>
+  <section class="stage">
+    <div class="kicker">Stage 02 · MD Lab + MC Lab</div>
+    <p class="ask">要能回答：<b>这条轨迹跑多久才算"够"？</b> 系综、误差棒、自相关是一件事的三面。</p>
+    <div class="pages">
+      <a href="MD/chapter-07.html"><span>07</span> NVE 系综</a>
+      <a href="MD/chapter-08.html"><span>08</span> 恒温器与 NVT</a>
+      <a href="MD/chapter-11.html"><span>11</span> RDF 与 MSD</a>
+      <a href="MD/chapter-19.html"><span>19</span> 压力与 Virial</a>
+      <a href="MD/chapter-27.html"><span>27</span> 误差条与 Block Average</a>
+      <a href="MD/chapter-28.html"><span>28</span> 自相关与输运系数</a>
+      <a href="MC/chapter-00.html"><span>MC·00</span> 随机数可被审问</a>
+      <a href="MC/chapter-01.html"><span>MC·01</span> 细致平衡是等式</a>
+    </div>
+    <p class="gate">验收：<b>σ 应按 1/√(有效样本数) 走，而不是按 1/√步数</b>；MC 那边把细致平衡逐能级写成等式来审——"跑得久"永远不是证据。这两句是后面所有统计读数的地基。</p>
+  </section>
+
+  <h2>③ 力从哪里来：把 QM 当一台可拆的机器</h2>
+  <section class="stage q">
+    <div class="kicker">Stage 03 · QM Lab</div>
+    <p class="ask">要能回答：<b>Hartree–Fock 错在哪、错多少、能不能预告它错</b>。答案是"能"，而且错法很有规律。</p>
+    <div class="pages">
+      <a href="QM/chapter-05.html"><span>05</span> 变分原理与基组展开</a>
+      <a href="QM/chapter-07.html"><span>07</span> H₂⁺：LCAO 与化学键的量子起源</a>
+      <a href="QM/chapter-08.html"><span>08</span> SCF：哈密顿量依赖自己的解</a>
+      <a href="QM/chapter-09.html"><span>09</span> 相关能：HF → CI</a>
+      <a href="QM/chapter-14.html"><span>14</span> 高斯基组与分子积分</a>
+      <a href="QM/chapter-15.html"><span>15</span> 解离危机：拉断的 H₂ 戳爆平均场</a>
+      <a href="QM/chapter-16.html"><span>16</span> 几何优化与振动频率</a>
+      <a href="QM/chapter-20.html"><span>20</span> 基组阶梯与完备基极限</a>
+      <a href="QM/chapter-23.html"><span>23</span> 误差预算：换基组还是换方法</a>
+    </div>
+    <p class="why">中间别跳过 <a href="QM/chapter-11.html">11 自相互作用误差</a>、<a href="QM/chapter-13.html">13 Kohn–Sham DFT</a>、<a href="QM/chapter-12.html">12 MP2</a>：它们是"为什么软件默认那一项不是你想要的"的直接答案。</p>
+    <p class="gate">验收：<b>同一件事两条通路算，必须逐位对上</b>（解析导数 vs 差分、闭式 vs 对角化）；再拿误差预算台比较"基组轴"和"方法轴"谁贵——这是读论文里"我们用 CCSD(T)/aug-pVdz"这句话的唯一正确姿势。</p>
+  </section>
+
+  <h2>④ 近似叠近似：QM/MM、量子核与边界上的漏</h2>
+  <section class="stage a">
+    <div class="kicker">Stage 04 · AIMD Lab</div>
+    <p class="ask">要能回答：<b>把盒子切成两半，守恒律还成立吗？把电子换成珠子，热容怎么回来？</b></p>
+    <div class="pages">
+      <a href="AIMD/chapter-00.html"><span>00</span> 守恒账、精度账、代价账</a>
+      <a href="AIMD/chapter-03.html"><span>03</span> 三条力曲线的一致性审计</a>
+      <a href="AIMD/chapter-05.html"><span>05</span> Nosé–Hoover 与 Langevin 体检</a>
+      <a href="AIMD/chapter-09.html"><span>09</span> QM/MM：边界上的账必须能平</a>
+      <a href="AIMD/chapter-10.html"><span>10</span> 量子核：1/P² 与温度墙</a>
+      <a href="AIMD/chapter-12.html"><span>12</span> 伪键、排除表与旋转不变性</a>
+      <a href="AIMD/chapter-15.html"><span>15</span> 周期盒：声子谱与热回波</a>
+      <a href="AIMD/chapter-16.html"><span>16</span> 珠子环上的热容</a>
+    </div>
+    <p class="gate">验收：泛化的合法性只来自<b>退回特例逐位相同</b>（P=1 退回上一站、切键档对第 9 章差 0.0e+0）；先查守恒（ΣF、Στ、ΔE=ΣW）再查能量——"定律的适用域"要写进读数里。</p>
+  </section>
+
+  <h2>⑤ 懂可观测量：从轨迹到谱、到速率</h2>
+  <section class="stage m">
+    <div class="kicker">Stage 05 · AIMD Lab（后四页是全站最难也最值钱的）</div>
+    <p class="ask">要能回答：<b>我记录下来的这条关联究竟是谁？从它"读出"的谱里，有多少是数据、多少是先验？</b></p>
+    <div class="pages">
+      <a href="AIMD/chapter-07.html"><span>07</span> 蓝月亮：约束力积分出自由能</a>
+      <a href="AIMD/chapter-08.html"><span>08</span> 过渡态理论与 Kramers</a>
+      <a href="AIMD/chapter-17.html"><span>17</span> 实时间：质心＝Kubo、bead＝Matsubara 梳</a>
+      <a href="AIMD/chapter-18.html"><span>18</span> 关联→谱：π/T 地板、非负尖峰、先验线宽</a>
+      <a href="AIMD/chapter-19.html"><span>19</span> 解析延拓：虚时数据值几个数</a>
+      <a href="AIMD/chapter-20.html"><span>20</span> 延拓的裁判：证据、因果性、位置</a>
+      <a href="AIMD/chapter-21.html"><span>21</span> 分层贝叶斯：α 也边缘化，组内与组间</a>
+      <a href="AIMD/chapter-22.html"><span>22</span> 非负当约束：位置没动，体积掉 12 个量级</a>
+      <a href="AIMD/chapter-23.html"><span>23</span> 数体积：条件连乘、上界阶梯与那堵墙</a>
+      <a href="AIMD/chapter-24.html"><span>24</span> 一遍递推：行列式、Morse 指数与前置因子</a>
+      <a href="AIMD/chapter-25.html"><span>25</span> 认证的价格：区间算术数出针的体积</a>
+      <a href="AIMD/chapter-26.html"><span>26</span> 低秩的账：3.79 个方向、一个假读数、针只认选格</a>
+      <a href="AIMD/chapter-27.html"><span>27</span> 递归求积的价：三条通路互差 1e-11，墙是 48^p</a>
+      <a href="TN/chapter-00.html"><span>TN·00</span> 2^L：存储表就是第一性问题</a>
+      <a href="TN/chapter-04.html"><span>TN·04</span> 虚时 TEBD：dτ 与 χ 两台误差机器</a>
+      <a href="ML/chapter-02.html"><span>ML·02</span> 力 = −dV/dq：拟合能量还是梯度</a>
+    </div>
+    <p class="gate">验收：<b>速率公式里"e^{−S} 前面那个数"也是能算的</b>——第 26 章把"低秩前置"这条解药判掉（24 行数据只买到 3.79 个方向，且修正是对角<b>减去</b>低秩，恒等式 tr(I−R)≡0 让截断扔掉一半谱质量；那条在 56 维 cv＝0.48 的漂亮曲线在唯一有闭式的 2 维上差 194 个标准误）；第 24 章把行列式、惯性指数与零模收进同一个递推循环，并用一条已知闭式（β·parRate）零可调常数地标定它；通路的定义域（共轭点 βω‡＝πP/(P+1)）与被测死的教科书式子都写在页面上。另一句同样重要的话是：<b>把"很难"换成单位</b>——32 个虚时点的有效秩只有 6；把 α 也算进去之后，宽度与位置的组间/组内是 1.69 对 1.45，而峰位仍只差 0.75 个半宽——换先验一档，宽度差三倍而峰位分毫不动。第 20 章把这句话钉得更死：位置在"同一把尺量过真谱"之后是 0.99，宽度仍归旋钮；而<b>上半平面极点数＝0</b> 是一条不需要真值、你当场能算的判决。<b>第 21 章把"先验强度该报多少"也变成一个数</b>——给 α 放一层先验再边缘化之后，"谁在做主"成了不需要真值的比值：宽度与位置的组间/组内＝1.69 对 1.45，而点估计偏 68 % 时真值仍落在 95 % 区间内。<b>第 22 章再补一刀：近不等于常见</b>——把 S≥0 写成约束之后，可行集离无约束均值只有 1.19 个 σ、质量还剩 99.48 %，可正交象限本身是 10⁻¹² 量级的事件，而可行集沿随机方向的截面只剩 1.24×10⁻³ 个 σ：于是"截断后验算不动"是被量出来的，不是被宣称的（10 % 噪声那档逐位退回无约束，残差与位移恰好为 0）。<b>第 23 章把那句"算不动"换成一个能推进的数</b>——不再要求一条样本同时满足 56 个约束，而是逐坐标条件连乘：于是同一个 P(S≥0) 有了一条条<b>严格上界</b>（"子集的 P 是全集的上界"是定理，可算到 36 维：P ≤ 2.1×10⁻¹⁰）与一条<b>什么都不假设的下界</b>（P ≥ e^{−208}），中间那 186 nats 明写买不起；而"顺序无所谓"这种话也被当场检验——同一批 12 格重排极差只有 2.6×10⁻³ nats（收敛的地方），56 维却差出 13399 nats（没收敛的地方），且 cv 恒等于 √n 就是那堵墙的形状。<b>第 25 章把那句"买不起"换成一条可以推翻的不等式</b>——同一个连乘写成 (0,1)^p 上的积分，再对盒子做区间算术与 best-first 二分（u 上是均匀测度，所以深尾不需要截断，全靠 lnQ(±∞) 三个解析端点），本站第一次拿到<b>两头都是定理</b>的夹逼：p＝4 处 lnP ∈ [−2.273, −2.271]（23 章那个 −2.27 读数从此有了一条区间），以及一条不靠抽样的上界 lnP₅₆ ≤ −14.218（22 章的凸性定理只有 −0.7064）。而墙的原因也是组合的、可验的：<b>认证盒体积 ≤ 2^{−p} ⇒ 覆盖率 ≤ (刀数＋1)·2^{−p}</b>，实测覆盖率沿阶梯 1.0→0.72→0.13→0（p＝12 起下界不存在），宽度只按 盒^{−0.3} 收缩 ⇒ 那 186 nats 不是"没做"，是这条路买不起；同一章还顺手把"换序＝换量程"改口径成<b>换序＝换子集</b>。会问这五句，你就不会再相信任何一张"从模拟提取的谱"。</p>
+  </section>
+
+  <h2>⑥ 毕业：把每一格换成一次真实调用</h2>
+  <section class="stage t">
+    <div class="kicker">Stage 06 · 三座桥 + 两张地图</div>
+    <p class="ask">要能回答：<b>Gaussian/ORCA/CP2K/QE/LAMMPS/OpenMM 的这些关键字，各自对应本站哪一层物理？哪一格在生态里根本没有？</b></p>
+    <div class="pages">
+      <a href="AIMD/chapter-14.html"><span>AIMD·14</span> 毕业桥：软件对照台</a>
+      <a href="QM/chapter-22.html"><span>QM·22</span> 毕业桥：对接真实软件</a>
+      <a href="MD/chapter-44.html"><span>MD·44</span> 结课项目：与真实软件对照</a>
+      <a href="AIMD/topic-methods.html"><span>地图</span> AIMD 方法分层与选择表</a>
+      <a href="QM/topic-methods.html"><span>地图</span> QM 方法与基组全景</a>
+      <a href="MD/advanced-topics.html"><span>专题</span> MD 进阶专题</a>
+      <a href="AIMD/anchor-board.html"><span>账本</span> AIMD 444 项数值锚点</a>
+      <a href="QM/anchor-board.html"><span>账本</span> QM 锚点账本</a>
+      <a href="MC/anchor-board.html"><span>账本</span> MC 172 项锚点</a>
+    </div>
+    <p class="gate">验收：对照桥不引入新物理，所以它的每条期望值都必须是<b>前面某站已钉死的旧锚点</b>——桥要承重，先要保证接的还是原来那根梁。</p>
+  </section>
+
+  <h2>走完全程会带走的六件事</h2>
+  <ol class="takeaways">
+    <li><b>先校准量具，再看现象</b>：单位换算、对数轴、误差棒是第 ⓪ 层的三件量具——"按 dt² 收缩"要有 log 轴才看得出是直线，"σ/√N"里的 N 要数独立样本而不是步数。量具没校准时，下面每一层的验收都会读成一句咒语。</li>
+    <li><b>守恒律优先于曲线</b>：一条不对的力，能量可以守恒得很好；先看 ΣF、Στ、ΔE=ΣW，再看图好不好看。</li>
+    <li><b>泛化必须先退回特例逐位</b>：任何"我把它做广了"都要能退回旧例子差 0.0e+0，否则新现象只是新 bug 的化妆。</li>
+    <li><b>每个量都有可测范围</b>：βω≫1 处布居读成负数、单调势面拟不出键长、窗口内才谈"剩余份额"——越界要印在页面上，不是沉默外推。</li>
+    <li><b>先验必须具名</b>：迭代数、默认模型、窗长、平滑系数都是先验；报结果不报旋钮，等于把算法的自由说成自然的意见。</li>
+    <li><b>名字是可反驳的断言</b>："这条曲线是 Kubo 变换"、"这个谱满足细致平衡"都用一次积分就能判真伪——本站两次都被自己的探针翻过案。</li>
+  </ol>
+
+  <div class="note">用法建议：一层最多花两周，且以"验收那行自己按出来"为结业条件，不按阅读页数计进度。所有页面纯静态、无构建、无依赖——本地双击即开，改过任何 <code>.js/.css</code> 后记得把 <code>?v=</code> 后缀加一位，否则浏览器吃旧缓存。各站完整目录在 <a href="MD/index.html">MD</a> · <a href="QM/index.html">QM</a> · <a href="AIMD/index.html">AIMD</a> · <a href="MC/index.html">MC</a> · <a href="TN/index.html">TN</a> · <a href="ML/index.html">ML</a> · <a href="CFD/index.html">CFD</a>，总入口是 <a href="index.html">七站门户</a>。</div>
+</div>
+<script src="_catalog.js?v=20261220G"></script><script src="_workshop.js?v=20261220D"></script><script src="_campus.js?v=20261220K"></script><script src="_glossary.js?v=20261220A"></script>
+<script src="_i18n.js?v=20261220J"></script><script src="_motion.js?v=20261220C"></script></body>
+</html>

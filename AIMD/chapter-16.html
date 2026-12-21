@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMD Lab · 把周期盒放上 P 颗珠子：热容怎么从 1.0 走回 0.353</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="16">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">量子化的浴 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（AM.plot / AM.jacobi / AM.rng / AM.frame / AM.dots）
+新增 AM.PQ：把 AM.PH 那台盒子的每个原子换成 P 颗珠子——Ω(k,p)=√(ω²(k)+ν²_p)、ν_p=2ω_P sin(πp/P)、ω_P=P·k_BT（ħ=1）；
+  珠子质量 μ=m/P、势 V/P ⇒ 加速度=全力/m+ω_P²·(珠环二阶差分)；精确 OU 恒温（返回浴做的功）、
+  thermalDraw() 的 Kronecker 正则抽样、modalX2()/energyPerMode() 两条估计量、dynNP() 的 N·P 裁判矩阵、
+  闭式尺子 AM.PQ.x2q / Eq / nbar / Cq / rpX2 / rpE / rpC
+本章复用的东西：AM.PH 的力、质量、缺陷与基座（P=1 必须逐位退回第 15 章，这是本章的第一道闸）
+本章不做的事：staging 变量、实时间 RPMD 流–流关联、动力学生速率（只量静态二阶矩与热容）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="上横条：质心链与每根世界线的珠子展宽，右侧是 0 号原子的 P 颗珠子环；下左：本档主可观测量；下右：闭式与实测的同框"></canvas></div>
+        <div class="controls"><div class="control"><label>档（0 双谱与 Matsubara 梯 · 1 有限-P 收敛 · 2 热容 · 3 布居与细致平衡 · 4 局域模的量子地板） <output id="modValue"></output></label><input id="mod" type="range" min="0" max="4" step="1" value="0"></div><div class="control"><label>格点数 N <output id="NValue"></output></label><input id="N" type="range" min="24" max="96" step="12" value="24"></div><div class="control"><label>珠子数 P <output id="PValue"></output></label><input id="P" type="range" min="4" max="64" step="4" value="8"></div><div class="control"><label>探针波数 k（π/30 为单位） <output id="kkValue"></output></label><input id="kk" type="range" min="1" max="29" step="1" value="22"></div><div class="control"><label>硬键 K′/K（0–1 ⇒ 无缺陷；≥2 ⇒ K′/K=值/2） <output id="defValue"></output></label><input id="def" type="range" min="0" max="24" step="1" value="0"></div><div class="control"><label>非谐 g（0 ⇒ 纯谐，Bose 闭式覆盖本档） <output id="gValue"></output></label><input id="g" type="range" min="0" max="24" step="1" value="0"></div><div class="control"><label>温度 T (K) <output id="TValue"></output></label><input id="T" type="range" min="60" max="1200" step="20" value="300"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>本档第一条账</span><strong id="m1">—</strong></div><div class="metric"><span>第二条账（闭式 vs 实测）</span><strong id="m2">—</strong></div><div class="metric"><span>第三条账（谁的判断）</span><strong id="m3">—</strong></div><div class="metric"><span>代价与口径</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="300" role="img" aria-label="四格：双谱/珠模梯/Kronecker 残量与代价；或 P 收敛与 1/P² 检验；或 C(T) 三线与实测点；或逐支布居对 Bose"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261011A"></script><script src="chapters-c.js?v=20261011A"></script><script src="chapters-d.js?v=20261011A"></script><script src="chapters-e.js?v=20261011A"></script><script src="chapters-f.js?v=20261011A"></script><script src="chapters-g.js?v=20261011A"></script><script src="chapters-h.js?v=20261011A"></script><script src="chapters-i.js?v=20261011A"></script><script src="chapters-j.js?v=20261011A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

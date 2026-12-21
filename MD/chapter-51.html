@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MD Lab · 增强采样：GaMD boost 势能与 cumulant 重加权</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="51">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">增强采样实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：chapter.js（第 45 章双井/RNG/统计与 τ_int、第 46 章精确配分函数 + 第 51 章模块：ad51Umin / ad51Moments / ad51Kof / ad51BoostOf / ad51Step / ad51Weights / ad51Reweight / ad51Analytic / ad51Shape / ad51ScanOnce / ad51Checks）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 开始 boost 采样</button><button id="stepBtn">单步推进</button><button id="resetBtn">重置链</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" style="aspect-ratio: 1" role="img" aria-label="横轴是反应坐标 x、纵轴是能量：灰线是裸势能面 U(x)，青线是 boost 之后的 U*(x)=U+V，中间橙色填充就是被整块抬起的那份；橙色虚线是阈值 V_thr，其上 V 恒为零。下方两条带分别是 boost 链与同预算普通 MD 的位置尾迹，各自标出井间跃迁次数"></canvas></div>
+        <div class="controls">
+          <div class="control"><label>阈值倍数 κ（V_thr=⟨U⟩+κσ_U） <output id="cutoffValue">2.0</output></label><input id="cutoff" type="range" min="0.2" max="8" step="0.1" value="2"></div>
+          <div class="control"><label>温度 T (ε/k_B) <output id="temperatureValue">0.15</output></label><input id="temperature" type="range" min="0.08" max="0.4" step="0.01" value="0.15"></div>
+          <div class="control"><label>boost 上限 Emax (ε) <output id="dtValue">0.45</output></label><input id="dt" type="range" min="0.05" max="3.2" step="0.05" value="0.45"></div>
+          <div class="control"><label>产出段长度（千步） <output id="beadsValue">30</output></label><input id="beads" type="range" min="4" max="60" step="1" value="30"></div>
+          <div class="control"><label>双井不对称 a <output id="dampingValue">0.12</output></label><input id="damping" type="range" min="0" max="0.4" step="0.01" value="0.12"></div>
+          <div class="control"><label>随机种子 <output id="seedValue">510051</output></label><input id="seed" type="range" min="1" max="999999" step="1" value="510051"></div>
+        </div>
+        <p id="unitsNote" class="lab-caption">先把势能平移成非负 Ũ=U−U_min，再在 Ũ&lt;V_thr 的区间加 V=K(V_thr−Ũ)²，K=Emax/V_thr² 保证 0≤V≤Emax 且 V、V′ 在阈值处一起归零。采样走 U*=U+V，任何可观测都要按权重 e^(V/T) 重加权回正则系综；本页用二阶 cumulant 近似这个指数平均。</p>
+        <div id="metrics" class="metrics"><div class="metric"><span>cumulant 修正残差（kT）</span><strong id="stepMetric">—</strong></div><div class="metric"><span>⟨V⟩ / σ_V（kT）</span><strong id="energyMetric">—</strong></div><div class="metric"><span>权重 e^(V/T) 的 ESS/N</span><strong id="tempMetric">—</strong></div><div class="metric"><span>账本 触发+形状+红利+重加权/总</span><strong id="speedMetric">—</strong></div></div>
+        <canvas id="chartCanvas" role="img" aria-label="左侧默认画三把尺子的比较：每个可观测一行，绿虚线是精确值、绿带是 ±1σ，红点朴素值、青点精确重加权、橙点带错常数的重加权；切到直方图时画 V 的分布与拟合高斯并标出一阶/二阶/精确/解析四条竖线；扫描腿跑完后换成 κ 对触发率、ESS 与一阶二阶误差的曲线；右侧是八行账本"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="../_graphics.js?v=20261220B"></script>
+<script src="chapter.js?v=20261220D"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

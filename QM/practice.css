@@ -1,0 +1,89 @@
+/* Interactive method and basis reference */
+.chem-header~.topic-shell{width:min(1190px,90%);font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.qm-head{margin:24px 0}
+.qm-head h1{font-size:clamp(24px,3vw,38px);margin:7px 0}
+.qm-head p,.qm-inline p,.qm-config p,.qm-explain,.qm-how p{font-size:15px;line-height:1.72;color:#b2c5dd;margin:6px 0}
+.qm-entry,.qm-entry a,.qm-more,.qm-geom,.qm-pick,.qm-filebar,.qm-pack,.qm-bond{display:flex;align-items:center;gap:12px}
+.qm-entry,.qm-more{flex-wrap:wrap;gap:10px 24px}
+.qm-entry{padding:18px 22px;border-radius:12px;margin:16px 0 22px;background:linear-gradient(110deg,#10333e,#101d2f);border:1px solid #27505d}
+.qm-entry a,.qm-more a,.qm-pick a,.qm-inline a,.qm-how a{color:#75e7d4;font-size:14px;text-decoration:none}
+.qm-entry a:hover,.qm-more a:hover,.qm-pick a:hover,.qm-inline a:hover,.qm-how a:hover{text-decoration:underline}
+.qm-entry a:first-child{margin-right:auto;flex-wrap:wrap;gap:5px 14px}
+.qm-entry b{font-size:18px;color:#ecf5ff}
+.qm-entry a:not(:first-child){color:#c4d8ed}
+.qm-pick{margin:12px 0 14px;gap:16px}
+.qm-pick label{display:flex;align-items:center;gap:14px;color:#a9bdd5;font-size:14px}
+.qm-pick select{min-width:295px}
+.qm-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:20px}
+.qm-config,.qm-result,.lesson .qm-inline{border-radius:14px;border:1px solid #2b4158;background:#0e1c2e;padding:22px;min-width:0}
+.qm-config h2{font-size:24px;color:#f0f6ff;margin:0;line-height:1.28}
+.qm-config svg{display:block;width:100%;height:144px;background:radial-gradient(ellipse,#18344c,transparent 70%)}
+.qm-geom{justify-content:space-between}
+.qm-geom span,.qm-config small{font-size:13px;color:#9fb4cf;line-height:1.65}
+.qm-config small{display:block;border-top:1px solid #263b52;padding-top:10px;margin-top:12px}
+.qm-selectors{display:grid;grid-template-columns:1fr 1.23fr 1.15fr;gap:10px;margin:14px 0}
+.qm-selectors label{min-width:0;font-size:14px;display:grid;gap:5px;grid-template-columns:minmax(0,1fr)}
+.qm-selectors label:nth-child(1),.method-key{color:#61ead1}
+.qm-selectors label:nth-child(2),.basis-key{color:#ffc180}
+.qm-selectors label:nth-child(3),.task-key{color:#b6a1ff}
+#qm-explorer select{padding:9px 10px;min-width:0;max-width:100%;background:#091423;color:#edf6ff;border:1px solid #334b64;border-radius:7px;font:15px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer}
+#qm-explorer .qm-pick select{width:310px}
+.qm-bond{font-size:14px;color:#c8d8ea;justify-content:center}
+.qm-bond input{min-width:40px;width:auto;flex:1;accent-color:#60dece}
+.qm-bond output{color:#71e7d6;min-width:60px;text-align:right;font-variant-numeric:tabular-nums}
+.qm-pack{flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.qm-pack button,.qm-filebar button,.qm-pick button{font:14px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;border:1px solid #314a63;border-radius:7px;padding:7px 11px;background:#122338;color:#ccdff5;cursor:pointer}
+.qm-pick button{margin-left:auto}
+.qm-pack button[aria-pressed=true],.qm-pack button:hover,.qm-filebar button:hover,.qm-pick button:hover{color:#67e7d3;background:#153843;border-color:#378579}
+.qm-file{border:1px solid #293f57;background:#071222;border-radius:10px;overflow:hidden;min-width:0}
+.qm-file .qm-filebar{background:#15263a;padding:9px 12px}
+.qm-filebar b{margin-right:auto;font-weight:500;overflow-wrap:anywhere;font-size:14px;color:#c1d6ed}
+.qm-filebar button{font-size:13px;color:#6ce6d7;padding:4px 9px;flex:none}
+.qm-file pre,.lesson .qm-file pre{background:transparent;font:15px/1.65 Consolas,monospace;padding:15px;margin:0;min-height:175px;max-height:355px;white-space:pre;word-break:normal;overflow:auto;color:#e1eefc;border:none;tab-size:4}
+.qm-read{font-size:14px;color:#c6d7e9;line-height:1.7;margin:14px 0 8px}
+.qm-read b{margin-right:8px;color:#7de7d7}
+.qm-how,.lesson .qm-inline details{background:none;border:none;padding:0;margin:10px 0 0}
+.qm-how summary,.lesson .qm-inline summary{font-size:14px;font-weight:500;cursor:pointer;color:#72dacf;padding:0}
+.qm-how code{display:block;overflow-wrap:anywhere;margin:6px 0 10px;padding:9px 10px;border-radius:5px;font-size:13px;background:#071323;color:#dfecff;white-space:pre-wrap}
+.qm-explain{margin:16px 0 26px;padding-left:14px;border-left:2px solid #52cdbc}
+.qm-ref .topic-section{margin:18px 0}
+.qm-ref .algorithm-card{min-height:0}
+.qm-ref .software-matrix-wrap{max-width:100%}
+.lesson .qm-inline{padding:16px 18px;margin:15px 0}
+.lesson .qm-inline strong{display:block;font-size:16px;line-height:1.5;color:#eff5ff;margin:9px 0}
+.lesson .qm-inline p{font-size:14px;line-height:1.65;margin:6px 0}
+.lesson .qm-inline .qm-pack{margin:14px 0 10px}
+.lesson .qm-inline .qm-pack button{font-size:13px;padding:6px 8px}
+.lesson .qm-inline .qm-file pre{font-size:14px;min-height:0}
+@media(max-width:980px){
+ .qm-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .qm-config,.qm-result{padding:16px}
+ .qm-config svg{height:105px}
+ .qm-entry{padding:14px}
+}
+@media(max-width:690px){
+ .qm-pick{flex-wrap:wrap;gap:8px}
+ .qm-pick label{width:100%;gap:7px;white-space:nowrap}
+ .qm-config,.qm-result,.lesson .qm-inline{padding:13px}
+ .qm-selectors{grid-template-columns:1fr 1.4fr;gap:6px}
+ .qm-selectors label:last-child{grid-column:1/-1}
+ #qm-explorer select{font-size:14px;padding:8px 4px}
+ .qm-config p,.qm-head p,.qm-explain{font-size:14px}
+ .qm-pack button{font-size:13px;padding:7px 8px}
+ .qm-file pre,.lesson .qm-file pre{font-size:13px;padding:10px}
+ .qm-filebar{gap:6px}
+ .qm-filebar b{font-size:13px}
+ .qm-entry{gap:10px 16px}
+ .qm-head{margin:15px 0}
+ .qm-head h1{font-size:23px}
+ .qm-ref .software-matrix{min-width:760px}
+}
+
+.home-shell:has(.qm-entry) .phase-rows .course-card{grid-template-columns:30px 1fr auto auto}
+.qm-entry~.course-grid .course-card small{font-size:13px;font-weight:400;color:#9fb9d6}
+@media(max-width:690px){
+ .home-shell:has(.qm-entry) .phase-rows .course-card{grid-template-columns:22px 1fr auto auto}
+ .qm-entry~.course-grid .course-card small{font-size:12px}
+ .chem-header~.topic-shell .topbar{flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:space-between}
+}
+

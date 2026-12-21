@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMD Lab · 把笼换成周期盒：声子谱、热回波与一根键的冷却时间</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="15">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">周期盒 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（AM.plot / AM.jacobi / AM.rng / AM.frame）
+新增 AM.PH：一维周期链——ω(k)/v_g/ω_max 闭式、速度 Verlet、正则简正模采样、键流 currents()（能量守恒律逼出来的那个形式）、
+  dyn() 的瞬时 Hessian（φ″=K+3g·Δu²）、硬键闭式 e^κ=2K′/K−1 与轻杂质闭式 AM.PH.impurity()
+本章不复用的东西：前十四章的嵌入与静电（这里要的是谱与弛豫，环境被换成一根弹簧，页面上明写）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="上横条：周期链实景（首尾那根键画成回环）；下左：本档的主可观测量随格点或时间；下右：闭式与实测的同框对照；底条：三条读数"></canvas></div>
+        <div class="controls"><div class="control"><label>档（0 声子谱与热容 · 1 波包与热回波 · 2 缺陷局域模 · 3 Green–Kubo 热导 · 4 τ_vib 能隙定律） <output id="modValue"></output></label><input id="mod" type="range" min="0" max="4" step="1" value="0"></div><div class="control"><label>格点数 N <output id="NValue"></output></label><input id="N" type="range" min="24" max="96" step="12" value="48"></div><div class="control"><label>波数 k₀（π/30 为单位） <output id="kkValue"></output></label><input id="kk" type="range" min="1" max="29" step="1" value="6"></div><div class="control"><label>缺陷比 μ=m/M（2 ⇒ μ=1 无缺陷） <output id="defValue"></output></label><input id="def" type="range" min="2" max="24" step="1" value="4"></div><div class="control"><label>非谐 g（0 ⇒ 纯谐可积） <output id="gValue"></output></label><input id="g" type="range" min="0" max="24" step="1" value="20"></div><div class="control"><label>温度 T (K) <output id="TValue"></output></label><input id="T" type="range" min="100" max="2000" step="50" value="300"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>本档第一条账</span><strong id="m1">—</strong></div><div class="metric"><span>第二条账（闭式 vs 实测）</span><strong id="m2">—</strong></div><div class="metric"><span>第三条账（谁的判断）</span><strong id="m3">—</strong></div><div class="metric"><span>代价与口径</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="300" role="img" aria-label="四格闭式对表（色散/态密/热容标度/精度账；或包波快照/回声/群速；或能隙 ladder/κ/MD 周期/局域长；或 C(τ)/κ(τ)/标度/残量；或 f(t)/能隙定律/谐对照/实景）+ 下横条五档每帧代价"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261011A"></script><script src="chapters-c.js?v=20261011A"></script><script src="chapters-d.js?v=20261011A"></script><script src="chapters-e.js?v=20261011A"></script><script src="chapters-f.js?v=20261011A"></script><script src="chapters-g.js?v=20261011A"></script><script src="chapters-h.js?v=20261011A"></script><script src="chapters-i.js?v=20261011A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMD Lab · 三种货币的价格：抽出来、夹起来、积出来的三个读数</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="27">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">一条递推、三种货币 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（AM.plot / AM.frame / AM.jacobi / AM.chol / AM.RS.lnQ·qFromQ·postOf / AM.LR.acc·chol·maxPivot / AM.BX.machine）
+本章新增 AM.QR——"把每一层当一维积分"的四件量具，全部不含近似（近似只有两处：截断尾部与结点数，两者都当场报出代价）：
+  AM.QR.gl(K) —— Golub–Welsch 高斯–勒让德结点：勒让德三项递推的 Jacobi 矩阵 J[k,k±1]＝k/√(4k²−1) 的本征＝结点、
+    权重＝2·(本征向量第一分量)²；K 点精确到 2K−1 次多项式（闸门里按 x^0..x^{2K−2} 逐条验）；
+  AM.QR.lnPhiInd(x) —— 独立的 lnΦ：x≥−5 用 0.5±∫₀^|x|φ（复合高斯），x&lt;−5 用 Φ(−u)＝φ(u)·∫₀^{46/u}e^{−us−s²/2}ds——
+    两条分支互不引用，不碰 22 章那张表；AM.QR.lnPhi 是拿它现造的一张 4001 点表＋拉格朗日三次插值（插值误差当场量）；
+  AM.QR.rec(R, h, o) —— 比值核逐维自适应求积：每层把上端质量提出去
+    ∫_{−∞}^{B}φF dz＝Φ(B)·∫₀^Y exp(By−y²/2−[lnΦ(B)−lnφ(B)])·F(B−y)dy，y＝B−z，Y＝min(46/|B|,46)；
+    同一块板上算 K 与 2K 两把、|差|≤tol·max(|值|,地板) 才收手，否则二分；交出 {ln, evals, panels, refus, err, over}；
+    o.force＝true 时"每层只放一块板"（不加密）——那是档 1 的反面对照；
+  AM.QR.direct(R, h, o) —— 第三方通路：面板化的朴素直接求积，不做比值替换、不用反函数，只解 Φ 与 φ；
+    它与 rec 结构不同，所以两者互差是"实现错"的硬判据（实测 p＝2/3/4 互差 ≤1.7×10⁻¹¹）；
+  AM.QR.mc(R, h, np, seed, o) —— 23 章那台望远镜连乘，加上诚实的误差棒：sd/√n 与分块 se 同时给、
+    另报 cv、最大权重/均值、n_eff＝(Σw)²/Σw²；o.ind 选 Φ 的来源（表 对 当场求积）。
+对照通路：25 章的 AM.BX 区间机器（每格都同框对表）、p＝2 h＝0 的 Sheppard 闭式 1/4＋arcsin(ρ)/2π
+本章不做的事：Genz 的随机化格点／Bzzoz–Genz 重要性抽样（文献里高维 MVN 概率的正解）、每层核用区间包住再积分的
+  "位数＋陈述"混血方案、头 5 层求积 对 尾巴条件抽样的混合估计量、lnQ 表换成 Cody 级双精度后的全账重跑</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="400" role="img" aria-label="上横条：本档阶梯的进度与题面；上左与上右随档位变：档 0＝两条确定性通路的 lnP 同框（含 p＝2 的 Sheppard 闭式）／三方互差半对数；档 1＝一块板 对 自适应的读数随 K／两者的叶数随 K；档 2＝求积叶数、定理宽度、抽样 n_eff 同轴（半对数）／三堵墙各自在哪一维塌；档 3＝五个种子的 lnP 对确定性真值（含 ±1 se）／读数跨度对两种自报 se；档 4＝五把尺子的叶数与读数／lnQ 表与当场求积的偏差随 x"></canvas></div>
+        <div class="controls"><div class="control"><label>档（0 确定性真值塔 · 1 位数的价 · 2 三条墙同框 · 3 误差棒校准 · 4 选格与表示） <output id="modValue"></output></label><input id="mod" type="range" min="0" max="4" step="1" value="0"></div><div class="control"><label>因子数 p（自然序前 p 格；档 1／3／4 用它当题） <output id="pValue"></output></label><input id="p" type="range" min="2" max="8" step="1" value="4"></div><div class="control"><label>每层高斯结点数 K（6→32；一块板 那族用它） <output id="KValue"></output></label><input id="K" type="range" min="0" max="5" step="1" value="1"></div><div class="control"><label>收手阈值 tol（10⁻³→10⁻⁶：同一块板上 K 与 2K 两把的差进它以内才收手） <output id="tolValue"></output></label><input id="tol" type="range" min="0" max="3" step="1" value="0"></div><div class="control"><label>抽样条数（2×10⁴→8×10⁵；档 3 用它） <output id="npValue"></output></label><input id="np" type="range" min="0" max="5" step="1" value="3"></div><div class="control"><label>档 2 外推画到第几维 p（2→16） <output id="ladValue"></output></label><input id="lad" type="range" min="0" max="7" step="1" value="5"></div><div class="control"><label>Φ 的来源（0＝22 章那张 lnQ 表 · 1＝当场把 φ 积出来） <output id="srcValue"></output></label><input id="src" type="range" min="0" max="1" step="1" value="1"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>本格的读数</span><strong id="m1">—</strong></div><div class="metric"><span>另一条通路 对 价钱</span><strong id="m2">—</strong></div><div class="metric"><span>定理/闭式怎么判</span><strong id="m3">—</strong></div><div class="metric"><span>误差棒与口径</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="300" role="img" aria-label="一行四格，随档位变：档 0＝两路互差与自漂／递推的叶／确定性真值轴／逐 p 的读数表；档 1＝对参考的偏／叶数／tol 阶梯／一块板差几位；档 2＝定理的宽／认证覆盖率／cv 与 n_eff／求积买到第几维；档 3＝五发对真值／cv 随 p／n_eff 随 p／最大权重比；档 4＝五把尺子的叶／读数／是否落在夹逼里／换 Φ 的差"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261011A"></script><script src="chapters-c.js?v=20261011A"></script><script src="chapters-d.js?v=20261011A"></script><script src="chapters-e.js?v=20261011A"></script><script src="chapters-f.js?v=20261011A"></script><script src="chapters-g.js?v=20261011A"></script><script src="chapters-h.js?v=20261011A"></script><script src="chapters-i.js?v=20261011A"></script><script src="chapters-j.js?v=20261011A"></script><script src="chapters-k.js?v=20261011A"></script><script src="chapters-l.js?v=20261011A"></script><script src="chapters-m.js?v=20261011A"></script><script src="chapters-n.js?v=20261011A"></script><script src="chapters-o.js?v=20261011A"></script><script src="chapters-p.js?v=20261011A"></script><script src="chapters-q.js?v=20261011A"></script><script src="chapters-r.js?v=20261011A"></script><script src="chapters-s.js?v=20261011A"></script><script src="chapters-t.js?v=20261011A"></script><script src="chapters-u.js?v=20261011A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>

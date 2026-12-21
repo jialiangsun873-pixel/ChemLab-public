@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMD Lab · Car–Parrinello MD 与绝热解耦</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="6">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">电子与核同时传播 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（AM.Dimer 矩阵元 / 绘图）
+CP 双 Verlet + 约束投影：chapters-b.js</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="CP 轨迹所在曲面与瞬时基态曲面"></canvas></div>
+        <div class="controls"><div class="control"><label>电子假想质量 μ_e = 0.02·10^v <output id="muValue"></output></label><input id="mu" type="range" min="0" max="6" step="0.05" value="1.7"></div><div class="control"><label>步长 dt (a.u.) <output id="dtValue"></output></label><input id="dt" type="range" min="0.2" max="4" step="0.05" value="1"></div><div class="control"><label>初始 g–u 混合 θ₀ (rad) <output id="dinValue"></output></label><input id="din" type="range" min="0" max="1.2" step="0.02" value="0.5"></div><div class="control"><label>模式（0 CP · 1 BO） <output id="modeValue"></output></label><input id="mode" type="range" min="0" max="1" step="1" value="0"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>计时与代价</span><strong id="m1">—</strong></div><div class="metric"><span>电子激发能 ε</span><strong id="m2">—</strong></div><div class="metric"><span>绝热判据 ω_e·dt</span><strong id="m3">—</strong></div><div class="metric"><span>CP 守恒量与电子动能</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="170" role="img" aria-label="辅助曲线"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261011A"></script><script src="chapters-c.js?v=20261011A"></script><script src="chapters-d.js?v=20261011A"></script><script src="chapters-e.js?v=20261011A"></script><script src="chapters-f.js?v=20261011A"></script><script src="chapters-g.js?v=20261011A"></script><script src="chapters-h.js?v=20261011A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

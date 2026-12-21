@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三维模型库 · ChemLab</title>
+<link rel="stylesheet" href="_studio.css?v=20261220A">
+<link rel="stylesheet" href="_theme.css?v=20261220N">
+</head>
+<body class="studio">
+<main class="scene-book">
+<header><div><div class="studio-tag">CHEMLAB　/　3D</div><h1>三维模型库</h1></div>
+<a href="ChemLab-models.blend" download>↓　Blender 源文件</a></header>
+<div class="scene-layout">
+<aside><select aria-label="选择模型" id="scene-select"></select><div id="scene-list"></div></aside>
+<article>
+<section class="scene-stage">
+<header><h2 id="scene-name"></h2><span id="scene-formula"></span></header>
+<canvas id="scene-canvas" tabindex="0" aria-label="三维结构，拖动或按方向键旋转"></canvas>
+<div class="scene-legend"></div>
+</section>
+<div class="scene-tools">
+<button id="move">↻　旋转</button><button id="reset-scene">复位</button>
+<div class="scene-style"><button data-mode="ball" aria-pressed="true">球棍</button><button data-mode="space">大球</button><button data-mode="wire">细棒</button></div>
+<label>缩放<input id="zoom" type="range" min="55" max="205" step="5" value="100"></label>
+</div>
+<footer class="scene-observation"><div><h3></h3><p></p></div><a></a></footer>
+<div id="measure" aria-live="polite"></div>
+</article>
+</div>
+</main>
+<script src="_geometry.js?v=20261220A"></script><script src="_studio.js?v=20261220B"></script>
+<script src="_catalog.js?v=20261220G"></script><script src="_campus.js?v=20261220K"></script><script src="_glossary.js?v=20261220A"></script>
+<script src="_i18n.js?v=20261220J"></script><script src="_motion.js?v=20261220C"></script>
+</body></html>

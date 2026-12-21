@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMD Lab · 认证的价格：区间算术把针的体积变成定理</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="25">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">定理、覆盖率与那条维度墙 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（AM.plot / AM.frame / AM.chol / AM.rng / AM.RS.matK·lore·postOf·lnQ·qFromQ·truncTail）
+本章新增一台量具：
+  AM.BX.box(L, nu, ulo, uhi) —— 一台 u 盒子的区间算术：全程单调映射（lnQ 递减、qFromQ 递减、a_j 对 z 线性）
+    交出 [min,max] ΣlnQ 与逐坐标传播的 zl/zh、gp（本步区间宽度）、tw（这一坐标的 t 程）
+  AM.BX.pick(b, lo, hi, rule) —— 切哪一格：'u' 最宽 u 边 · 't' 最宽 t 程（先打通深尾）· 'g' 本步区间最宽；两把键字典序
+  AM.BX.machine(L, nu, rule) —— best-first 自适应二分，可续跑：run(k)、stat() 给 ln 下界／ln 上界／认证覆盖率
+    cov／Σ活盒体积 vol／最大认证盒体积 cmax／坏盒 nbad／卡边 nstall；盒子在以"区间质量宽度"为键的最大堆里排队
+引擎改动一处（本章依赖它）：AM.RS.lnQ 现在接住 x＝±∞（原来给 NaN，因为表内插的权重 (1−(f−i)) 是 ∞−∞）——
+  端点是解析的：lnQ(＋∞)＝−∞、lnQ(−∞)＝0，与 qFromQ(−∞)＝＋∞ 一起，才让"u 下端取 0"不需要任何截断
+对照通路（本章拿它当裁判，不是本章的账）：AM.RS.truncTail 的条件蒙特卡洛（23 章那台，页面里另写一遍）、
+  p＝2 的闭式 1/4＋arcsin(ρ)/2π、p＝3 的嵌套二重梯形求积
+本章不做的事：Genz 的＂逐维求积＋递归＂（它给的是带误差估计的读数，不是夹逼）、低秩前置（R 有效秩只有 24）、
+  Φ 表尾巴换成渐近式（现在用线性外推，x＝360 处偏 0.01 nats）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="400" role="img" aria-label="上横条：本档阶梯进度。上左：认证夹逼与裁判（档 0＝闭式；档 1＝维度阶梯上界／下界对同子集 MC 读数；档 2/3＝上界随刀数、三把切法同框；档 4＝两把子集的上界随刀数）。上右：本档最关键的两三个数（宽度、认证覆盖率、坏盒与毫秒）"></canvas></div>
+        <div class="controls"><div class="control"><label>档（0 量具 · 1 维度阶梯 · 2 墙：刀数累加 · 3 切哪一格 · 4 换序＝换子集） <output id="modValue"></output></label><input id="mod" type="range" min="0" max="4" step="1" value="0"></div><div class="control"><label>ρ（档 0 的阶梯位置，索引 0→4 对应 0→−0.98） <output id="rhoValue"></output></label><input id="rho" type="range" min="0" max="4" step="1" value="1"></div><div class="control"><label>子集来源（0 最大主元 · 1 连续格 · 2 ν 降序） <output id="subValue"></output></label><input id="sub" type="range" min="0" max="2" step="1" value="0"></div><div class="control"><label>切哪一格（0 最宽 u 边 · 1 最宽 t 程 · 2 本步区间最宽） <output id="ruleValue"></output></label><input id="rule" type="range" min="0" max="2" step="1" value="1"></div><div class="control"><label>维度 p（阶梯 0→9 对应 2→56） <output id="dimValue"></output></label><input id="dim" type="range" min="0" max="9" step="1" value="4"></div><div class="control"><label>累计刀数上限（阶梯 0→4 对应 200→51200，每击按 p² 封顶） <output id="budValue"></output></label><input id="bud" type="range" min="0" max="4" step="1" value="2"></div><div class="control"><label>相对噪声（0→12 %，换它＝重算后验） <output id="nsValue"></output></label><input id="ns" type="range" min="0" max="12" step="1" value="1"></div></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>本档第一条账</span><strong id="m1">—</strong></div><div class="metric"><span>第二条账</span><strong id="m2">—</strong></div><div class="metric"><span>第三条账（机制与引理）</span><strong id="m3">—</strong></div><div class="metric"><span>口径、刻度与代价</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="300" role="img" aria-label="四格随档位变：档 0＝夹逼对闭式／两侧松弛各多大／p＝3 四组格点的宽度（相邻最难）／覆盖与预算；档 1＝夹逼随维度／宽度随维度（对数）／覆盖率对体积引理 (刀数＋1)·2^−p／另一侧的墙＝MC 的 cv；档 2/3＝上界、宽度、覆盖率、下界随刀数（档 3 三把切法同框）；档 4＝两把子集的上界随刀数／8-12-16 格小阶梯谁更硬／同子集读数的 cv／定理比读数松多少"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261011A"></script><script src="chapters-c.js?v=20261011A"></script><script src="chapters-d.js?v=20261011A"></script><script src="chapters-e.js?v=20261011A"></script><script src="chapters-f.js?v=20261011A"></script><script src="chapters-g.js?v=20261011A"></script><script src="chapters-h.js?v=20261011A"></script><script src="chapters-i.js?v=20261011A"></script><script src="chapters-j.js?v=20261011A"></script><script src="chapters-k.js?v=20261011A"></script><script src="chapters-l.js?v=20261011A"></script><script src="chapters-m.js?v=20261011A"></script><script src="chapters-n.js?v=20261011A"></script><script src="chapters-o.js?v=20261011A"></script><script src="chapters-p.js?v=20261011A"></script><script src="chapters-q.js?v=20261011A"></script><script src="chapters-r.js?v=20261011A"></script><script src="chapters-s.js?v=20261011A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

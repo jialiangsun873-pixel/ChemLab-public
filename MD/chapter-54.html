@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MD Lab · 增强采样：方法选择与多方法交叉验证</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="54">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">增强采样实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：chapter.js（第 45 章 ad45Attempt / ad45Stats 与 τ_int 统计、第 46 章 ad46State / ad46Sweep 与精确配分函数、第 47/48 章 ad48State / ad48Step / ad47Assess、第 49 章 ad49State / ad49Step / ad49RebuildBias / ad49FesFromBias、第 52 章 ad52Accum / ad52Segment / ad52Stats、第 53 章 ad53Accum / ad53Advance / ad53MsmOf / ad53LumpPi + 第 46 章 ad47ExactF 作参考值 + 第 54 章模块：ad54Protocol / ad54DeltaA / ad54Region / ad54Split / ad54Flips / ad54Cover / ad54StateMask / ad54RefOf / ad54StatsOf / ad54Checks / ad54Json / ad54Parse / ad54Markdown / ad54CreateRun / ad54AdvanceRun / ad54Summary）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 开始六路比较</button><button id="stepBtn">单步推进</button><button id="resetBtn">重置六条腿</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" style="aspect-ratio: 1" role="img" aria-label="横轴是反应坐标 x、纵轴是裸势能 U(x)：橙色竖线标出垒区 |x|≤1；下方六条横带是每条腿各自的 56 格 CV 覆盖，亮青=采过、橙色亮块=垒区采过、暗格=从未见过，名字灰掉表示这条腿被逐出了比较表"></canvas></div>
+        <div class="controls">
+          <div class="control"><label>每腿千步 <output id="cutoffValue">40</output></label><input id="cutoff" type="range" min="8" max="160" step="4" value="40"></div>
+          <div class="control"><label>温度 T (ε/k_B) <output id="temperatureValue">0.15</output></label><input id="temperature" type="range" min="0.08" max="0.4" step="0.01" value="0.15"></div>
+          <div class="control"><label>REMD 级数 R <output id="dtValue">4</output></label><input id="dt" type="range" min="2" max="12" step="1" value="4"></div>
+          <div class="control"><label>well-tempered γ <output id="beadsValue">8</output></label><input id="beads" type="range" min="2" max="40" step="1" value="8"></div>
+          <div class="control"><label>双井不对称 a <output id="dampingValue">0.12</output></label><input id="damping" type="range" min="0" max="0.4" step="0.01" value="0.12"></div>
+          <div class="control"><label>随机种子 <output id="seedValue">540054</output></label><input id="seed" type="range" min="1" max="999999" step="1" value="540054"></div>
+        </div>
+        <p id="unitsNote" class="lab-caption">本章不引入新采样器：六条腿直接调用第 45/46/48/49/52/53 章的内核，从同一口井出发、用同一个随机流、各给同样的名义步数（实际算力见成本行），去量同一个 ΔA = −T·ln(m_B/m_A)。参考值来自第 46 章的配分函数网格，一次采样都不参与。三把尺子互相独立：与参考的 z、可比腿之间的两两 z、以及误差棒被自相关撑宽的倍数。「每腿千步」是全局算力，「REMD 级数」与「γ」只改各自那条腿的设定——把 γ 推到 40 只让 well-tempered 那条腿变笨，不影响别人的数。</p>
+        <div id="metrics" class="metrics"><div class="metric"><span>与参考 ±3σ 一致的腿数</span><strong id="stepMetric">—</strong></div><div class="metric"><span>可比腿 / 被逐出</span><strong id="energyMetric">—</strong></div><div class="metric"><span>两两最打架（合成 σ）</span><strong id="tempMetric">—</strong></div><div class="metric"><span>账本 记录+裁判+资格+一致性+成本+导出／总</span><strong id="speedMetric">—</strong></div></div>
+        <canvas id="chartCanvas" role="img" aria-label="左侧默认画森林图：六条腿的 ΔÂ±自身误差棒，绿竖线是配分函数给的参考值，绿虚线带是 ±3σ；可切到成本-精度散点（横轴算力对数、纵轴 |z|）或两两 z 矩阵（红格=超过上限）。右侧是九行账本"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="../_graphics.js?v=20261220B"></script>
+<script src="chapter.js?v=20261220D"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QM Lab · 方法与基组全景</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="practice.css?v=20261220B"><link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body>
+  <main class="topic-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><a href="chem-example-inputs.zip" download>下载全部示例 ↓</a></div>
+    <header class="qm-head">
+      <div class="eyebrow">QM　/　SOFTWARE</div>
+      <h1>理论方法、基组与软件输入</h1>
+      <p>选择章节，切换软件，看同一项计算怎样写。网页生成输入文件，计算需在相应软件中运行。</p>
+    </header>
+    <div id="qm-explorer"></div>
+    <nav class="qm-more" aria-label="CP2K / xTB / VASP / Quantum ESPRESSO">
+      <a href="../software.html?lab=QM&tool=CP2K">CP2K · PBE ↗</a>
+      <a href="../software.html?lab=QM&tool=xTB">GFN2-xTB ↗</a>
+      <a href="../software.html?lab=QM&tool=VASP">VASP · PAW ↗</a>
+      <a href="../software.html?lab=QM&tool=Quantum%20ESPRESSO">Quantum ESPRESSO · PWscf ↗</a>
+    </nav>
+    <details class="chem-extra qm-ref"><summary>理论方法速查</summary>
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">METHOD LANE</div><h2>波函数方法与密度泛函地图</h2></div><p>CI 和耦合簇是不同的方法。能量更低不一定更准确，尤其在比较不同泛函时。</p></div>
+      <div class="topic-filters" role="group" aria-label="筛选方法类别">
+        <button class="topic-filter active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="topic-filter" data-filter="single" aria-pressed="false">单参考</button>
+        <button class="topic-filter" data-filter="excited" aria-pressed="false">激发态</button>
+        <button class="topic-filter" data-filter="multi" aria-pressed="false">多参考</button>
+        <button class="topic-filter" data-filter="dft" aria-pressed="false">DFT</button>
+      </div>
+      <div class="algorithm-lane">
+        <article class="topic-panel algorithm-card" data-category="single" style="border-style:dashed">
+          <div class="topic-index">第 8·11·14 章</div><h3>Hartree–Fock</h3>
+          <p class="topic-lead">单一 Slater 行列式 + 平均场；交换精确、相关为零。一切的参考点。</p>
+          <dl><dt>相关能</dt><dd>不含（E_corr 全留给后 HF）</dd><dt>标度</dt><dd>N³–N⁴</dd><dt>失效</dt><dd>键断裂、近简并、色散</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="single" style="border-style:dashed">
+          <div class="topic-index">第 12 章</div><h3>MP2（二阶微扰）</h3>
+          <p class="topic-lead">用二阶微扰估计电子相关，轨道能量接近时误差可能很大。</p>
+          <dl><dt>新增</dt><dd>占-虚双激发振幅、能量分母</dd><dt>标度</dt><dd>N⁵</dd><dt>失效</dt><dd>准简并、能隙小</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="single">
+          <div class="topic-index">第 9 章（FCI 版）</div><h3>组态相互作用与耦合簇</h3>
+          <p class="topic-lead">CISD 线性组合单、双激发组态。CCSD(T) 使用指数形式，并加入微扰三激发修正。</p>
+          <dl><dt>变分?</dt><dd>CI 是、CC 否（指数算符）</dd><dt>标度</dt><dd>CCSD N⁶、+T 到 N⁷</dd><dt>边界</dt><dd>仍是单参考，怕多参考</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="multi" style="border-style:dashed">
+          <div class="topic-index">第 15 章</div><h3>CASSCF / 多参考</h3>
+          <p class="topic-lead">选择一部分电子和轨道，在其中做全组态相互作用，并优化轨道。</p>
+          <dl><dt>关键选择</dt><dd>(电子, 轨道) 活性空间</dd><dt>后处理</dt><dd>NEVPT2/CASPT2 补动态相关</dd><dt>失效</dt><dd>结果依赖活性空间的选择</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="dft" style="border-style:dashed">
+          <div class="topic-index">第 13 章</div><h3>Kohn–Sham DFT 与雅各布阶梯</h3>
+          <p class="topic-lead">用电子密度构造有效势。近似交换相关泛函的选择会影响预测结果。</p>
+          <dl><dt>标度</dt><dd>≈ HF（N³）</dd><dt>代价</dt><dd>自相互作用、长程色散的描述依赖泛函</dd><dt>代表</dt><dd>PBE / B3LYP / ωB97X-V</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="dft">
+          <div class="topic-index">第 11·18 章</div><h3>自作用误差 &amp; 响应性质</h3>
+          <p class="topic-lead">比较单电子体系的自相互作用误差，再看弱电场如何改变偶极矩。</p>
+          <dl><dt>关键量</dt><dd>δE_xc/δρ、α 张量、∂μ/∂R</dd><dt>诊断</dt><dd>单电子 SIE、分数电荷凸化</dd><dt>阶梯</dt><dd>长程校正泛函可改善部分电荷转移激发</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="excited">
+          <div class="topic-index">承接第 13·18 章</div><h3>TD-DFT（线性响应）</h3>
+          <p class="topic-lead">从体系对含时外场的响应求激发能和振子强度。</p>
+          <dl><dt>新增对象</dt><dd>激发算符、A/B 响应矩阵、自然跃迁轨道</dd><dt>标度</dt><dd>≈ ground-state DFT（N³–N⁴）</dd><dt>失效</dt><dd>电荷转移（局域泛函偏低）、双激发（第 15 章的多参考）</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="excited">
+          <div class="topic-index">承接第 9·12 章</div><h3>EOM-CC / CASPT2 / NEVPT2</h3>
+          <p class="topic-lead">EOM-CC 从耦合簇参考态求激发态。CASPT2 和 NEVPT2 在多参考态上做微扰修正。</p>
+          <dl><dt>新增对象</dt><dd>去激发算符、活性空间、虚轨道修正</dd><dt>标度</dt><dd>EOM-CCSD N⁶；多参考暴涨</dd><dt>用在</dt><dd>光化学圆锥交叉、精确垂直激发能</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="single">
+          <div class="topic-index">第 20 章</div><h3>复合方法与 CBS 外推</h3>
+          <p class="topic-lead">W1、G4 按特定方案组合多项计算。CBS 外推用于估计基组极限。</p>
+          <dl><dt>做法</dt><dd>基组序列外推 + 校正项</dd><dt>标度</dt><dd>取决于各步骤的级别</dd><dt>用途</dt><dd>反应能、键能</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="dft">
+          <div class="topic-index">第 13 章 + DFT+U/色散</div><h3>周期体系延伸</h3>
+          <p class="topic-lead">周期体系也能用密度泛函方法。平面波计算需要检查截断能和 k 点收敛。</p>
+          <dl><dt>新增对象</dt><dd>截断能、k 点、PAW 赝势</dd><dt>典型</dt><dd>固体能带、表面吸附</dd><dt>缺口</dt><dd>强关联需 DFT+U/DMFT</dd></dl>
+        </article>
+      </div>
+    </section>
+
+    </details>
+    <details class="chem-extra qm-ref"><summary>基组家族与命名解码</summary><section class="topic-section"><div class="software-matrix-wrap">
+        <table class="software-matrix">
+          <thead><tr><th>家族</th><th>命名解码</th><th>构造思想</th><th>用在何时</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">STO-nG（极小基）</th><td><code>STO-3G</code>：用三个高斯函数拟合一个 Slater 型轨道；每原子只给占据壳层</td><td>最省，形状靠 ζ 缩放变分（第 14 章）</td><td>教学、大分子粗扫、几何起点</td></tr>
+            <tr><th scope="row">Pople split-valence</th><td><code>6-311++G(d,p)</code>：芯 6 收缩→价拆 3+1+1；(d,p)=极化；++=重原子与氢都加弥散</td><td>价层拆多基函数、逐层加极化/弥散</td><td>有机分子常规、MP2（配合密级好）</td></tr>
+            <tr><th scope="row">Dunning cc-pVXZ</td><td><code>aug-cc-pVQZ</code>：correlation-consistent、X=D/T/Q/5；aug 表示加弥散函数，-PP 表示与赝势配套</td><td>按角动量逐级系统增补，天然可外推 CBS</td><td>高精波函数法、外推、作用能（配 BSSE）</td></tr>
+            <tr><th scope="row">Karlsruhe def2 / x</th><td><code>def2-TZVPP</code>：SVP/TZVP/TZVPP/QZVPP 阶梯；配套 ECP 走重元素</td><td>可另选配套的辅助拟合基组</td><td>ORCA 系日常、含过渡金属</td></tr>
+            <tr><th scope="row">弥散函数</th><td><code>aug-</code> 前缀、<code>+ / ++</code>：加低指数函数</td><td>描述松散电子：阴离子、Rydberg、相互作用能长尾</td><td>缺它则 α、IP、氢键能系统性偏（第 18 章账）</td></tr>
+            <tr><th scope="row">平面波 + 赝势</th><td>截断 <code>E_cut</code>、<code>k</code>-网格、PAW/USPP</td><td>无局域基中心，周期性天然；芯电子用赝势换走</td><td>固体/表面/第一性原理动力学（QE/VASP）</td></tr>
+            <tr><th scope="row">Even-tempered（本课程第 20 章）</th><td>指数几何级数 α_i=α₀·k^i</td><td>一套参数扫过多尺度，可嵌套、可 CBS 外推</td><td>方法研究、收敛演示；真实软件中是 DZ/QZ 的近亲</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:12px;color:#c8d6f2;font-size:.82rem">计算分子间作用能时，可用 Counterpoise 校正估计基组重叠误差。由于两个片段能共用基函数，小基组可能高估结合强度。</div>
+    </section>
+
+    </details>
+    <nav class="qm-more"><a href="anchor-board.html">数值验证 ↗</a><a href="chapter-14.html">14 · 高斯基组</a><a href="chapter-20.html">20 · 基组收敛</a><a href="chapter-23.html">23 · 误差比较</a></nav>
+  </main>
+  <script>
+    const filters = [...document.querySelectorAll('.topic-filter')];
+    const cards = [...document.querySelectorAll('.algorithm-card')];
+    filters.forEach((button) => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filters.forEach((item) => { item.classList.toggle('active', item === button); item.setAttribute('aria-pressed', String(item === button)); });
+      cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
+    }));
+  </script>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_line-notes.js?v=20261220B"></script><script src="practice.js?v=20261220D"></script><script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

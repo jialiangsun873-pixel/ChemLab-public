@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MC Lab · 亚稳态能活多久：山顶高度是速率的指数，指前因子只有 26 次尝试</title>
+  <link rel="stylesheet" href="styles.css?v=20261006F"><link rel="stylesheet" href="lesson.css?v=20261006F">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="8">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">成核与首通时间 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（MC.rng / MC.Lattice / MC.Ring / MC.markovRing / MC.wangLandau）
+本章实验：固定边界成核与临界核：engine.js（MC.nucBox / MC.nucDos / MC.nucProfile / MC.nucIso / MC.nucIsoPeak / MC.nucHcoex）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="固定边界盒的自旋格与驻留直方图、约束自由能剖面 f(M)、ΔΩ 对 |h| 的四条来源、lnτ 对 βΔΩ 的散点"></canvas></div>
+        <div class="controls"><div class="control"><label>盒子边长 L（内部 (L−2)² 个自旋当变量；≤6 可全枚举） <output id="LValue"></output></label><input id="L" type="range" min="4" max="9" step="1" value="6"></div><div class="control"><label>β（T=1/β） <output id="betaValue"></output></label><input id="beta" type="range" min="1" max="3" step="0.02" value="1.2"></div><div class="control"><label>外场 h（负值偏袒 − 相；盒内共存场 −4J/(L−2) 写在读数里） <output id="hValue"></output></label><input id="h" type="range" min="-2.5" max="-0.5" step="0.05" value="-1.4"></div><div class="control"><label>每次点击的单翻转尝试数 <output id="nstepValue"></output></label><input id="nstep" type="range" min="100" max="4000" step="100" value="600"></div><div class="control"><label>链条策略（0 连续·可与枚举系综对账 ⟨M⟩ · 1 装填·攒首通时间谱） <output id="modeValue"></output></label><input id="mode" type="range" min="0" max="1" step="1" value="0"></div><div class="control"><label>剖面叠加（0 只画本体 · 1 等周闭式 · 2 连续方形核 8J²/|h| · 3 CNT 圆盘 πJ²/|h|） <output id="refValue"></output></label><input id="ref" type="range" min="0" max="3" step="1" value="1"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>山顶：枚举 vs 等周闭式 vs 连续式</span><strong id="m1">—</strong></div><div class="metric"><span>临界核：a* 与并列 argmax</span><strong id="m2">—</strong></div><div class="metric"><span>速率：βΔΩ、τ 预报与观测中位</span><strong id="m3">—</strong></div><div class="metric"><span>相与裁判：驱动力、h_coex、⟨M⟩ 偏差</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="170" role="img" aria-label="辅助曲线"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261220A"></script><script src="chapters-c.js?v=20261220A"></script><script src="chapters-d.js?v=20261220A"></script><script src="chapters-e.js?v=20261220A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

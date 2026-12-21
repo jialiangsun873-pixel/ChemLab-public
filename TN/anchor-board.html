@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TN Lab · 课程账本：全 5 页数值锚点</title>
+  <link rel="stylesheet" href="styles.css?v=20260922"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"><style>
+/* 分级跳转：账本页 267 行不该靠滚；nav 被 _motion.js 明确排除，不参与渐入，永远可见 */
+.stage-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 6px; }
+.stage-jump a { font: inherit; font-size: .78rem; text-decoration: none; color: #b9cbe6;
+  border: 1px solid #24395e; border-radius: 999px; padding: 4px 11px; background: rgba(13, 24, 43, .6); }
+.stage-jump a:hover { color: #eaf3ff; border-color: #55d9ef; }
+.stage-jump a b { color: #7fe3f2; font-weight: 600; margin-left: 5px; font-variant-numeric: tabular-nums; }
+.stage-jump a.sub { border-style: dashed; font-size: .74rem; }
+.stage-jump a.sub::before { content: "└ "; color: #6b83a8; }
+.topic-section { scroll-margin-top: 14px; }
+tr[id] { scroll-margin-top: 14px; }</style></head>
+<body>
+  <main class="topic-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">THE VERIFICATION LEDGER</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="topic-hero">
+      <div>
+        <div class="eyebrow">全 5 页 · 65 项锚点</div>
+        <h1>课程账本：张量网络这台机器，凭什么信</h1>
+        <p>近似方法最容易自欺：能量看着收敛、其实收敛到另一条哈密顿量；键维看着够大、其实被 SVD 的噪声地板骗了。本站每条曲线都撞一个闭式解或一条定理——面积律、Eckart–Young、单磁子色散 2(h−J)、共形系数 c/3、以及 J=0 时的 cos(2ht)。本页把全部对账结果连测量数字一起列出。</p>
+      </div>
+      <div class="topic-hero-actions">
+        <a class="topic-action primary" href="chapter-02.html">截断定理</a>
+        <a class="topic-action" href="chapter-04.html">两个误差旋钮</a>
+      </div>
+    </header>
+    <nav class="stage-jump" aria-label="账本分级跳转">
+      <a href="#stage-a">A · 线性代数内核<b>6</b></a> <a href="#stage-b">B · 精确解与纠缠（第 0-1 章）<b>8</b></a> <a href="#stage-c">C · MPS 与动力学（第 2-4 章）<b>13</b></a> <a href="#stage-f">F · 承重判据（计入锚点）<b>38</b></a>
+      <a class="sub" href="#claim-f-c0">第 0 章<b>6</b></a> <a class="sub" href="#claim-f-c1">第 1 章<b>8</b></a> <a class="sub" href="#claim-f-c2">第 2 章<b>6</b></a> <a class="sub" href="#claim-f-c3">第 3 章<b>8</b></a> <a class="sub" href="#claim-f-c4">第 4 章<b>10</b></a>
+    </nav>
+    <script>(function(){var n=document.querySelector(".stage-jump");if(!n)return;n.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var id=(a.getAttribute("href")||"").slice(1);var el=document.getElementById(id);if(!el)return;e.preventDefault();var d=el.closest?el.closest("details"):null;if(d)d.open=true;el.scrollIntoView({behavior:"instant",block:"start"});history.replaceState(null,"","#"+id);});})();</script>
+
+    <section class="topic-principles" aria-label="三条对账纪律">
+      <div><span>01 系数要有出处</span><strong>χ 不是参数，是纠缠的读数</strong><p>任何一次截断都要能回答"丢掉了多少权重"。本站把丢弃权重与实测误差画在同一张图上（第 2 章），两者逐点相等到 10⁻¹¹。</p></div>
+      <div><span>02 定理优先于收敛</span><strong>Eckart–Young 与幺正性</strong><p>能量下降、曲线平滑都不是正确性证据；"实时间演化的 ‖ψ‖ 必须恒为 1"、"截断误差 = 丢弃权重"这类恒等式才是。</p></div>
+      <div><span>03 地板要认清</span><strong>数值地板 vs 物理平台</strong><p>本站 SVD 走 AᵀA + Jacobi，绝对精度地板约 3×10⁻⁸；纠缠谱低于它就合流。分不清这一点，就会把舍入噪声当成"收敛得很好"。</p></div>
+    </section>
+
+    <section id="stage-a" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE A · 线性代数内核</div><h2>QR / SVD / 矩阵指数 / Lanczos</h2></div><p>引擎层的地基：这些不成立，后面每一章都是空中楼阁。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">QR 正交性 QᵀQ=I</th><td>9 次随机测试最大偏差 8.3×10⁻¹⁷</td><td>恒等</td><td>机器精度 ✓ 秩亏矩阵的列补全同样正交</td></tr>
+          <tr><th scope="row">SVD 重构 A=U s Vᵀ</th><td>2.0×10⁻¹⁵</td><td>恒等</td><td>✓ AᵀA-Jacobi 路线</td></tr>
+          <tr><th scope="row">Eckart–Young（矩阵）</th><td>Frobenius 误差 2.188406866</td><td>√Σ丢弃 s² = 2.188406866</td><td>逐位相等 ✓ 截断的最优性不是经验而是定理</td></tr>
+          <tr><th scope="row">秩 1 矩阵的谱</th><td>s₁/s₀ = 2.8×10⁻⁷</td><td>0</td><td>✓ 这就是本引擎可分辨的最低权重（10⁻⁸ 地板的来源）</td></tr>
+          <tr><th scope="row">单格虚时门 exp(+dτh·X)</th><td>cosh/sinh 逐项对照</td><td>e^{tX}=cosh t·I + sinh t·X</td><td>&lt;10⁻¹⁴ ✓ 泡利代数的闭式</td></tr>
+          <tr><th scope="row">Krylov vs 稠密对角化</th><td>L=6,8：E₀ 与 Δ 逐位（−5.770919159…）</td><td>稠密 Jacobi 全谱</td><td>&lt;10⁻⁹ ✓ Lanczos + 全重新正交化无幽灵本征值</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-b" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE B · 精确解与纠缠（第 0-1 章）</div><h2>面积律、对数律与边界拓扑</h2></div><p>横场 Ising 链：H=−ΣZZ−hΣX，临界点 h=1，普适类 c=1/2。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">积态半链熵（0）</th><td>0.000000000000</td><td>0（无纠缠）</td><td>精确 ✓ χ=1、存储 2L</td></tr>
+          <tr><th scope="row">GHZ 猫态熵（0）</th><td>0.693150（显示 6 位）</td><td>ln2 = 0.693147</td><td>✓ 与 L 无关：面积律最直白的样子</td></tr>
+          <tr><th scope="row">存储压缩比（0）</th><td>L=20, χ=12：1,048,576 → 5,760</td><td>2^L vs L·2χ²</td><td>182 倍 ✓ 且随 L 指数扩大</td></tr>
+          <tr><th scope="row">临界纠缠系数（1，PBC）</th><td>S vs ln L 斜率 0.1652（L=6,8,10,12）</td><td>c/3 = 0.1667</td><td><b>0.9 %</b> ✓ 共形场论在 12 格链上可测</td></tr>
+          <tr><th scope="row">同一模型的开边界（1）</th><td>斜率 0.0989</td><td>c/6 = 0.0833（块只有一条切割边界）</td><td>19% ✓ 系数是"块有几个边界"的几何量，不是纯普适常数</td></tr>
+          <tr><th scope="row">面积律（1，h=2.4）</th><td>斜率 −0.0026，S 恒为 0.1284</td><td>0（有隙 ⇒ S 与 L 无关）</td><td>✓ 三位数内就是平的</td></tr>
+          <tr><th scope="row">单磁子能隙（1，h=2.4）</th><td>Δ = 2.8008</td><td>ε(k=0)=2(h−J)=2.800</td><td>0.03 % ✓ 色散 ε(k)=2√(h²+J²−2hJ cos k)</td></tr>
+          <tr><th scope="row">能量密度（1，h=1，PBC）</th><td>L=12：e₀ = −1.27688</td><td>热力学极限 −4/π = −1.27324</td><td>0.29 % ✓ 按 1/L² 逼近，是有限尺寸外推的教科书样本</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-c" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE C · MPS 与动力学（第 2-4 章）</div><h2>截断、淬火与虚时求解器</h2></div><p>这一层开始有"两个旋钮"，所以每个断言都必须说清是哪一台误差机器在起作用。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MPS 无损展开（2）</th><td>χ=16（上限）时 toVector 复现偏差 5.1×10⁻⁸</td><td>0（充分键维下精确）</td><td>✓ 落在 AᵀA-Jacobi 地板上，非物理误差</td></tr>
+          <tr><th scope="row">截断等式（2，χ=3）</th><td>1−|⟨ψχ|ψ⟩|² = 1.617×10⁻⁴</td><td>Σ_键丢弃权重 = 1.617×10⁻⁴</td><td>逐位 ✓ Eckart–Young 在真波函数上成立</td></tr>
+          <tr><th scope="row">截断等式（2，χ=5）</th><td>3.423×10⁻⁸</td><td>3.424×10⁻⁸</td><td>3×10⁻¹² 相对 ✓</td></tr>
+          <tr><th scope="row">截断等式（2，χ=8）</th><td>2.729×10⁻⁸</td><td>2.647×10⁻¹²</td><td>两条合流在 3×10⁻⁸ 地板：定理仍成立，是量具到顶了</td></tr>
+          <tr><th scope="row">J=0 淬火磁化（3）</th><td>m_z(9.6) = 0.173105235</td><td>cos(2ht) = 0.173105235</td><td>2.3×10⁻¹³ ✓ 每格自旋独立进动的闭式</td></tr>
+          <tr><th scope="row">J=0 不产生纠缠（3）</th><td>S(t) = 0（全时段）</td><td>积态的积态演化 ⇒ S≡0</td><td>精确 ✓ 相互作用才是纠缠的来源</td></tr>
+          <tr><th scope="row">幺正性（3）</th><td>|‖ψ‖−1| = 1.7×10⁻¹⁵（J=0）/ 4.9×10⁻¹⁴（J=1）</td><td>1</td><td>✓ exp(−itH) 保范</td></tr>
+          <tr><th scope="row">Krylov 截断唯一旋钮（3）</th><td>m=12 与 m=40 的 m_z 差 0（不变子空间维数 9）</td><td>—</td><td>✓ 平动不变量给出 N+1 维循环空间，Lanczos 自然终止</td></tr>
+          <tr><th scope="row">虚时 TEBD 精度（4）</th><td>L=8 h=1 χ=10 dτ=0.08：|E−E₀|/|E₀| = 9.08×10⁻⁶</td><td>Krylov 精确 E₀=−9.8379514</td><td>✓ 且 E ≥ E₀（变分上界成立）</td></tr>
+          <tr><th scope="row">Trotter 标度（4）</th><td>dτ→dτ/2：9.08×10⁻⁶ → 5.68×10⁻⁷</td><td>二阶对称分裂 ⇒ ÷16</td><td>÷16.0 ✓ 完全命中</td></tr>
+          <tr><th scope="row">纠缠标度（4）</th><td>χ=10→5：误差 9.08×10⁻⁶ → 1.11×10⁻⁵；χ=3 → 4.24×10⁻⁴</td><td>丢弃权重主导</td><td>×1.2 / ×47 ✓ 与 dτ 的账互不干扰——两台机器分别计价</td></tr>
+          <tr><th scope="row">收敛窗（4）</th><td>τ=33.6 时 e^{−τΔ}=4.1×10⁻⁶（Δ=0.3691）</td><td>激发按 e^{−τΔ} 滤除</td><td>✓ 能量残差与它同量级：τ 的尺度由能隙定</td></tr>
+      <tr><th scope="row">跨站内核对表：本引擎 TN.jacobi 对 MD 那份独立变体</th><td>同一枚解析靶 A=QᵀΛQ（n=6，Λ=−3.5／−1.25／−0.5／0.2／1.7／4，Q 定种子 Gram–Schmidt），TN 站真函数 <code>TN.jacobi</code> 与 MD/chapter.js 的 <code>ad53Jacobi</code> 各跑一遍，尺度 ×1、×1e+12、×1e−12</td><td>Λ 本身（构造出来的解析谱，与两台机器无关）</td><td>✓ ×1 最大相对偏差 <b>1.94×10⁻¹⁵</b>、×1e+12 <b>1.58×10⁻¹⁵</b>，与 MD 那份互差 <b>2.45×10⁻¹⁶</b>＝本站第一枚跨站数值证据（两份实现真独立：MD 用 Float64Array 平铺、阈值 1e-26／1e-19、旋转序 q→p）。⚠ 同一把靶缩到 ×1e−12，<code>TN.jacobi</code> 相对误差 <b>1.60</b>：Σoff²≈10⁻²³ 一进门就低于绝对阈值 10⁻¹⁸ ⇒ <b>一次旋转都不做，把对角线原样还给你</b>（静默失效，不是精度退化）；MD 那份阈值低四档，同一格给 3.27×10⁻⁴。判据该是相对的（÷‖A‖），不是绝对的。这段代码在 QM／AIMD／TN／ML 四站的 engine.js 里是同一份拷贝（同算法同阈值，只差排版），所以一处坏＝四站坏。<b>触发状态也量了</b>（<code>_kscale.js</code>：在 vm 里装各站真引擎、按各章页面默认档跑 sim/step/draw，抓到 17963 次调用）——各站默认档里最小的非零 max|off| 是 <b>1.00×10⁻⁵</b>（AIMD）、QM 6.96×10⁻⁵、TN 3.06×10⁻⁴，距 8.2×10⁻¹¹ 的停止线还差六个数量级 ⇒ <b>这条限制今天没有咬人</b>，它是"改喂小单位矩阵就静默失效"的地雷，不是现行故障。覆盖边界要说清：AIMD 第 14 章跑了 6 秒没结束、记为未量；ML 的默认档根本不经过这个内核（0 次调用）。</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">本页怎么来的</div><h2>可复算，且两次改错都记着</h2></div><p>全部数字由 Node 打桩跑同一份引擎代码得到（浏览器实测与之一致到显示位数）。</p></div>
+      <div class="placement-list">
+        <div><b>踩坑一：把横向场折进键门</b><p>按 h/2 分摊到两侧键门里，开链两端就只算到 h/2 的场——虚时稳定收敛到<b>另一条哈密顿量</b>的基态，误差既不随 dτ 也不随 χ 改善。症状是"数值很稳但不对"。现在的二阶分裂把 X 单独做单格门，两端字段完整。</p></div>
+        <div><b>踩坑二：本征矢的指标方向</b><p>Krylov 里 e^{−itH} 的投影要用 W[j][0]（本征矢 j 的第 0 分量），而基态矢量要用 W[0][k]（第 0 号本征矢的第 k 分量）。两者混用时的症状极隐蔽：能量对、波函数错——本账本里 ⟨ψ|H|ψ⟩−E₀ 从 11.8 掉到 10⁻¹³ 就是这一处修复的记录。</p></div>
+        <div><b>判据一句话</b><p>能量对≠态对。任何基态求解器都要顺手算 ⟨H⟩_矢量 与 Lanczos 的 E₀ 之差，以及一个只依赖态的几何量（纠缠熵）。</p></div>
+      </div>
+    </section>
+                            <!--lab-stage-t--><section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE T · 引擎 harness 跑批状态（不算锚点）</div><h2>每一份测试各自跑成了什么样</h2></div><p>这一表登记的是 harness <b>自己给出的东西</b>：退出码、绿红条数、闭合比较条数、用时、重跑命令。它<b>不叫数值锚点</b>——数"N 项锚点"的那把尺（<code>_anchorrows.js</code>）按 class 把这张表排除，因为一行状态不是一个可复算的数，混进去就是把宣称虚增。判定行全部出自全站唯一的打印器 <code>_kitprint.js</code>（装载层 <code>_labkit.js</code> 照页面自己的装配走，控件默认档从该章页面读，不在测试里另抄参数）。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix harness-status">
+        <thead><tr><th>章</th><th>harness</th><th>退出码</th><th>绿／红</th><th>闭合比较</th><th>用时</th><th>重跑</th></tr></thead>
+        <tbody>
+          <tr><td>第 0 章</td><td><code>ch00_engine_test.js</code></td><td>0</td><td>12／0</td><td>6</td><td>2 s</td><td><code>node _labtests.js TN 0</code></td></tr>
+          <tr><td>第 1 章</td><td><code>ch01_engine_test.js</code></td><td>0</td><td>10／0</td><td>8</td><td>4 s</td><td><code>node _labtests.js TN 1</code></td></tr>
+          <tr><td>第 2 章</td><td><code>ch02_engine_test.js</code></td><td>0</td><td>10／0</td><td>6</td><td>9 s</td><td><code>node _labtests.js TN 2</code></td></tr>
+          <tr><td>第 3 章</td><td><code>ch03_engine_test.js</code></td><td>0</td><td>10／0</td><td>8</td><td>0 s</td><td><code>node _labtests.js TN 3</code></td></tr>
+          <tr><td>第 4 章</td><td><code>ch04_engine_test.js</code></td><td>0</td><td>13／0</td><td>10</td><td>9 s</td><td><code>node _labtests.js TN 4</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="stage-f" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE F · 承重判据（计入锚点）</div><h2>每一章讲义里那句带数值的结论，harness 是怎么判的</h2></div><p>登记口径只有一条：<b>凡 <code>实测｜公认或参照｜绝对差｜判据</code> 四段齐全的闭合比较行一律入表</b>，不需要人挑，也就没有挑与不挑的口味问题。每行的判据与实测都从该章 harness 的标准输出里<b>逐字取回</b>，本页不转述、不改写、不四舍五入——重跑 <code>node _labtests.js TN 章号</code> 后再跑 <code>node _labledger.js TN --write</code>，数字就跟着刷新。两个词的分工是<b>出处</b>：<b>公认</b> = 解析式、定义常量、恒等式的理想值（第三方查得到），<b>参照</b> = 本站自己的参考记录、另一条代码路径、另一档参数——自家的数不许冒充文献的数。"0 对 0"的自证不算锚点：剥掉阈值与期望值之后必须还剩一个非零实测数。本章 harness 另有 <b>12</b> 条判定行是<b>布尔判定</b>（打印器没有为它们打出处字段，例如"单步必须真推进 — 台阶从 4 走到 18"），按上面的口径<b>不登记成锚点</b>——出处说不清的行不配当数值锚点，宁可少这些行。随机源由装载层钉成固定种子（默认种子 = 章号 × 1000 + 7），所以同一份代码连跑两遍必须逐行相同。<br>本轮合计 <b>5 章 / 38 行</b>（第 <span>0、1、2、3、4</span> 章）。每一章是一个可折叠的组，收起时只占一行——<b>页高由章数决定，不由行数决定</b>，跳转与通读都因此可用。红行照常登记、不遮掩：整轮跑批状态看 STAGE T，本页只保证"这一行是 harness 自己这么说的"。</p></div>
+      <div class="software-matrix-wrap harness-claims">
+      <details class="claim-group" id="claim-f-c0">
+        <summary><b>第 0 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 0 章 · GHZ 的半链纠缠熵 = ln2（两权重各 ½ ⇒ −2·½ln½）</th><td>实测 0.6931472 公认 0.6931472 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 GHZ 存储 56 个数 · 引擎 S=0.693147180559945</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · GHZ 的 Schmidt 秩 = 2（1e-16 地板之上非零权重的个数）</th><td>实测 2 公认 2 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 半链块维数 a=2^4 = 16 · 每条权重 0.500000000000</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · GHZ 在最长链 L=12（半链块 2^6=64 维）的 S 仍是 ln2</th><td>实测 0.6931472 公认 0.6931472 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 块维数 64 · 引擎 S=0.693147180559945 ln2=0.693147180559945</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 纠缠谱归一 Σ s_k² = 1（基态归一后的恒等式）</th><td>实测 1 公认 1 绝对差 2.22e-16（相对 2.22e-16） 判据 1.000e-12 Ising 基态 h=1 周期链 · 半链块 16×16</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · E₀：本章的 Krylov 路径 vs 本 harness 的稠密 Jacobi 路径</th><td>实测 4.459e-13 参照 0.000e+0 绝对差 4.46e-13 判据 1.000e-9 Krylov -10.2516617910 稠密 -10.2516617910（dim=256）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · S_半链：页面读数 vs ρ_A=MMᵀ 本征分解（引擎走的是 MᵀM 的 SVD）</th><td>实测 4.334e-6 参照 0.000e+0 绝对差 4.33e-6 判据 5.000e-6 ρ_A 路径 0.6350957 页面 0.63510 trρ_A=1.000000000000</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 0</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c1">
+        <summary><b>第 1 章</b><span class="claim-count">8 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 1 章 · E₀：本章的 Krylov vs 本 harness 的稠密 Jacobi（dim=256）</th><td>实测 9.033e-9 参照 0.000e+0 绝对差 9.03e-9 判据 5.000e-8 页面 -10.2516618 稠密 -10.2516617910（h=1，页面只打 7 位）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 能隙 Δ：本章的 Krylov vs 稠密谱的前两个本征值差</th><td>实测 1.719e-5 参照 0.000e+0 绝对差 1.72e-5 判据 5.000e-5 页面 0.1970 稠密 0.19698281（页面打 4 位 ⇒ 舍入地板 5e-5）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · S_半链（L=8）：页面读数 vs ρ_A=MMᵀ 本征分解</th><td>实测 4.334e-6 参照 0.000e+0 绝对差 4.33e-6 判据 5.000e-6 ρ_A 0.6350957 页面 0.63510 trρ_A=1.000000000 到 12 位</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 纠缠谱归一 tr ρ_A = 1（约化密度矩阵的定义）</th><td>实测 1 公认 1 绝对差 2.89e-15（相对 2.89e-15） 判据 1.000e-12 半链块 16×16 · L=8 h=1</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 临界对数律：本 harness 独立扫描 S vs ln L 的斜率 = c/3 = 1/6（c=1/2 的 Ising 类）</th><td>实测 0.1652062 公认 0.1666667 绝对差 1.46e-3（相对 8.76e-3） 判据 0.01 L=6,8,10,12 · h=1 实测斜率 0.1652</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 斜率：本 harness 的独立扫描 vs 页面打印的拟合值</th><td>实测 6.195e-6 参照 0.000e+0 绝对差 6.20e-6 判据 5.000e-5 另算 0.165206 页面 0.1652（页面打 4 位）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 两尺寸熵差 S(12)−S(6) = (c/3)ln(12/6) = (1/6)ln2</th><td>实测 0.1145166 公认 0.1155245 绝对差 1.01e-3（相对 8.72e-3） 判据 0.005 S(6)=0.58774 S(12)=0.70225 理论 0.11552</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 大 h 侧能隙的单磁子闭式 Δ = ε(k=0) = 2(h−J)，J=1、h=2.4</th><td>实测 2.8008 公认 2.8 绝对差 8.00e-4（相对 2.86e-4） 判据 0.003 页面 2.8008 热力学极限 2(h−J)=2.8000 差来自 1/L 有限尺寸修正（L=8）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 1</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c2">
+        <summary><b>第 2 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 2 章 · 纠缠谱归一 Σ s_k² = tr ρ_A = 1（开链 L=8、h=1）</th><td>实测 1 公认 1 绝对差 2.22e-15（相对 2.22e-15） 判据 1.000e-12 半链块 16×16 · 奇异值 16 条 · 最大 0.9414624617</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · Eckart–Young 单键恒等式：max|1−|⟨ψ_χ|ψ⟩|² − Σ_{k&gt;χ}s_k²|（χ=1,2,3,4,6,8）</th><td>实测 2.318e-15 公认 0.000e+0 绝对差 2.32e-15 判据 1.000e-14 6 档截断全对表 · 最大丢弃权重档 χ=1 处误差 1.136e-1</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · χ 取满秩 min(a,b)=16 时重建回到原态：|⟨ψ_χ|ψ⟩|</th><td>实测 1 公认 1 绝对差 1.55e-15（相对 1.55e-15） 判据 1.000e-12 平方重叠 1.00000000000000 · 丢弃权重 0.00e+0</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · χ=1…4：本章的实测 1−重叠² vs 它自己累计的 Σ丢弃权重（同章两条路径的最大相对偏离）</th><td>实测 3.294e-8 参照 0.000e+0 绝对差 3.29e-8 判据 1.000e-6 默认 χ=4 页面 dev 3.008e-7 disc 3.008e-7（Eckart–Young 宣称在这一档取等）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · χ=4：页面打印的 1−重叠² vs 本 harness 用同一 MPS 自己算的</th><td>实测 4.540e-12 参照 0.000e+0 绝对差 4.54e-12 判据 5.000e-10 另算 3.0080e-7 页面 3.008e-7（逐键 truncSum=3.0080e-7）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · χ=16 的 E_MPS vs 稠密 E₀（页面 m4 那条"差 x mHa"的同源量）</th><td>实测 1.996e-7 参照 0.000e+0 绝对差 2.00e-7 判据 1.000e-6 E_MPS -9.8379512 稠密 -9.8379514 · 残差来自引擎 SVD 的 1e-8 地板</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 2</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c3">
+        <summary><b>第 3 章</b><span class="claim-count">8 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 3 章 · J=0 的解析解：max|m_z(数值) − cos(2ht)|（t 走到 1.92，12 步）</th><td>实测 1.751e-12 公认 0.000e+0 绝对差 1.75e-12 判据 1.000e-9 h=0.4 · Krylov m=9（Lanczos 在 J=0 时 9 维就 BREAKDOWN 到底）· 2^L=256</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 页面打印的 m_z 读数 vs 本 harness 用同一 Krylov 自己测的交错磁化</th><td>实测 4.904e-10 参照 0.000e+0 绝对差 4.90e-10 判据 1.000e-9 页面 m1 打 9 位小数 ⇒ 舍入地板 5e-10（判据留一倍余量）· 最大偏差 4.90e-10</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 幺正性：max|‖ψ(t)‖² − 1|（页面自己算的那条偏差）</th><td>实测 4.900e-15 公认 0.000e+0 绝对差 4.90e-15 判据 1.000e-12 exp(−itH) 幺正 ⇒ 定义值 1 · t 到 1.92 · 12 次单步</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · J=0 时乘积态永远是乘积态：max S_半链(t)（闭式 0）</th><td>实测 9.222e-15 公认 0.000e+0 绝对差 9.22e-15 判据 1.000e-12 TN.schmidtC 走 ρ_A 复嵌入 · S 实测峰值 9.22e-15 · L=8</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · J=0 时 ⟨H⟩ 守恒：max|⟨H⟩(t) − ⟨H⟩(0)| / (h·L)（[H,H]=0 ⇒ 理想 0）</th><td>实测 1.041e-11 公认 0.000e+0 绝对差 1.04e-11 判据 1.000e-10 ⟨H⟩(0)=0.00e+0 · 相对尺度 h·L=3.2（Néel 初态对 X 的期望逐自旋为零，256 维大数相消 ⇒ 只能按相对量判）· 最大偏差 3.33e-11</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 周期恒等式：max|m_z(t+π/h) − m_z(t)|（cos(2h·(t+π/h))=cos(2ht)）</th><td>实测 5.551e-16 公认 0.000e+0 绝对差 5.55e-16 判据 1.000e-11 t=0.37 · 周期 π/h=7.8540 · L=8</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 实时间传播：本章的 Krylov(m=40) vs 本 harness 的稠密谱分解（L=6、J=0.5、h=0.3）</th><td>实测 3.564e-14 参照 0.000e+0 绝对差 3.56e-14 判据 1.000e-10 t=0.5/2/4 三个时刻逐系数最大差 3.56e-14 · dim=64</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 同一条轨道上的 S_半链(t)：两条传播路径之差</th><td>实测 1.242e-14 参照 0.000e+0 绝对差 1.24e-14 判据 1.000e-10 最大差 1.24e-14 · 交错磁化差 4.55e-15</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 3</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c4">
+        <summary><b>第 4 章</b><span class="claim-count">10 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 4 章 · 单格门 = 闭式 e^{θσ^x}=[[coshθ,sinhθ],[sinhθ,coshθ]]，θ=0.0400</th><td>实测 2.220e-16 公认 0.000e+0 绝对差 2.22e-16 判据 1.000e-14 本章每半步用 siteGate(dτ/2,h)，dτ=0.08 h=1 · cosh(θ)=1.00080010667</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 单格门行列式 det e^{θσ^x} = e^{θ}·e^{−θ} = 1（θ=0.080）</th><td>实测 1 公认 1 绝对差 3.33e-16（相对 3.33e-16） 判据 1.000e-14 谱分解 expmReal 走的是 Jacobi 本征值 ±1 ⇒ 理论上 det 恰为 1</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 键门 bondGate(dτ,J) vs 本 harness 用 expmReal(θ,Z⊗Z) 另算的 4×4 指数</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-14 θ=dτ·J=0.08 · 键门对角元 1.083287068/0.9231163464 · det=1 恒等</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 键门 det diag(e^θ,e^−θ,e^−θ,e^θ) = 1（辛/保范的构造保证）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-14 dτ=0.08 J=1 · e^θ=1.08328706767</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 二阶对称分裂的局域误差阶：err(dτ=0.025)/err(dτ=0.05) 应为 2⁻³ = 1/8</th><td>实测 0.1311902 公认 0.125 绝对差 6.19e-3（相对 4.95e-2） 判据 0.02 实测 9.914e-6 / 7.557e-5 = 0.131190（L=2 全空间 4×4，与 e^{−dτH} 的谱分解对表；剩余偏离是 dτ⁵ 项）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 再对一档：err(0.0125)/err(0.025) 同样趋 1/8</th><td>实测 0.1281136 公认 0.125 绝对差 3.11e-3（相对 2.49e-2） 判据 0.02 实测 0.128114 · 局域误差 ∝ dτ³ ⇒ 总体误差 ∝ dτ²</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 页面跑了 25 帧（基准副本 50 次全链扫描，页面自报 τ=2.00）后的 E：页面读数 vs 本 harness 驱动同一套门（同 χ、同种子 20260922）</th><td>实测 8.942e-9 参照 0.000e+0 绝对差 8.94e-9 判据 1.000e-7 页面 -9.8177654 另算 -9.8177654（页面 m2 只打 7 位 ⇒ 舍入地板 5e-8）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 每帧归一化后 ‖ψ‖ = 1（normalize 的定义）</th><td>实测 1 公认 1 绝对差 2.22e-16（相对 2.22e-16） 判据 1.000e-12 实键维 χ=10 · 系数 488 vs 精确 256</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js TN 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 稠密基态 E₀ vs 页面 m1 打印的 Krylov E₀（同一张开链 H，dim=256）</th><td>实测 4.746e-8 参照 0.000e+0 绝对差 4.75e-8 判据 5.000e-8 页面 -9.8379514 稠密 -9.837951447（页面打 7 位 ⇒ 舍入地板 5e-8，Lanczos 本身差 ~4e-13）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · dτ 减半的误差比（讲义"踩过的坑"那条打印的是 ÷16）：err(dτ/2)/err(dτ)</th><td>实测 0.06261187 参照 0.0625 绝对差 1.12e-4（相对 1.79e-3） 判据 0.02 err(dτ)=8.931e-5 → err(dτ/2)=5.592e-6（τ=600·dτ=48，投影尾巴 e^{−τΔ}=2.0e-8，已远小于平台误差）· ÷16 是本站实测的另一档参数，不是推出来的阶条件（阶条件在上面那条局域误差 ÷8）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js TN 4</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      </div>
+    </section>
+
+
+  </main>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

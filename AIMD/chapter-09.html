@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMD Lab · 把盒子切成两半：QM/MM 边界上的账必须能平</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="9">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">QM/MM · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（AM.rng / 绘图 / AM.erf / AM.gaussCoulomb / AM.dGaussCoulomb / AM.Dimer）
+QM/MM 模型与三种记账的对表：engine.js（AM.QMMM：vmat / wNuc / wMM / at / rhoAxis / forceOn / polarizability）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="沿键轴电子密度与 MM 电荷受力、能量分解堆叠条、读数条与键长轨迹"></canvas></div>
+        <div class="controls"><div class="control"><label>MM 电荷 q (|e|) <output id="qValue"></output></label><input id="q" type="range" min="-0.4" max="0.4" step="0.05" value="0.2"></div><div class="control"><label>电荷到键中点的距离 d (a₀) <output id="ddValue"></output></label><input id="dd" type="range" min="1.6" max="6.4" step="0.1" value="3"></div><div class="control"><label>电荷方位 θ（度，0=键轴） <output id="angValue"></output></label><input id="ang" type="range" min="0" max="90" step="5" value="0"></div><div class="control"><label>嵌入方式（0 力学 · 1 冻结密度 · 2 自洽） <output id="modeValue"></output></label><input id="mode" type="range" min="0" max="2" step="1" value="2"></div><div class="control"><label>边界切在哪（0 键完整 · 1 切键 · 2 link 原子 · 3 link 不删电荷） <output id="cutValue"></output></label><input id="cut" type="range" min="0" max="3" step="1" value="0"></div><div class="control"><label>MM 动不动（0 固定 · 1 同源力 · 2 混用不自洽） <output id="mmValue"></output></label><input id="mm" type="range" min="0" max="2" step="1" value="0"></div><div class="control"><label>第二个电荷 q₂=−0.15（用来验交叉项） <output id="charge2Value"></output></label><input id="charge2" type="range" min="0" max="1" step="1" value="0"></div><div class="control"><label>步长 dt (a.u.) <output id="dtValue"></output></label><input id="dt" type="range" min="0.5" max="12" step="0.5" value="3"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>能量分解、三种记账与边界那一格</span><strong id="m1">—</strong></div><div class="metric"><span>极化、α 与感应能</span><strong id="m2">—</strong></div><div class="metric"><span>电荷渗漏：g(d) vs 1/d</span><strong id="m3">—</strong></div><div class="metric"><span>键长位移、力一致性、MM 动力学的守恒</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="300" role="img" aria-label="上左：ΔRe 对 d 的力学与自洽两条曲线；上右：g(d) 与 1/d 的对数图；下横条：四档边界（键完整、切键、link 原子、link 不删电荷）的 E(R) 曲线与孤立原子极限"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261011A"></script><script src="chapters-c.js?v=20261011A"></script><script src="chapters-d.js?v=20261011A"></script><script src="chapters-e.js?v=20261011A"></script><script src="chapters-f.js?v=20261011A"></script><script src="chapters-g.js?v=20261011A"></script><script src="chapters-h.js?v=20261011A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

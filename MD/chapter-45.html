@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MD Lab · 增强采样：Metropolis 与详细平衡</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="45">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">增强采样实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：chapter.js（第 45 章模块：ad45Propose / ad45LogAlpha / ad45Stats / ad45Checks）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 烧链</button><button id="stepBtn">单步推进</button><button id="resetBtn">重置链</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" style="aspect-ratio: 1" role="img" aria-label="一维双井势能曲线与链的拖尾：上方是 U(x) 与当前walker，虚线弧是刚刚那个提议及其接受或拒绝；下半幅是样本直方图与精确密度曲线；底部三段进度条是 burn-in、产出段与效率扫描"></canvas></div>
+        <div class="controls">
+          <div class="control"><label>随机游走提议宽度 σ <output id="cutoffValue">1.1</output></label><input id="cutoff" type="range" min="0.1" max="4" step="0.05" value="1.1"></div>
+          <div class="control"><label>Langevin 步长 ε（MALA 用） <output id="dtValue">0.200</output></label><input id="dt" type="range" min="0.01" max="0.6" step="0.01" value="0.2"></div>
+          <div class="control"><label>目标温度 T (ε/k_B) <output id="temperatureValue">0.60</output></label><input id="temperature" type="range" min="0.2" max="1.4" step="0.05" value="0.6"></div>
+          <div class="control"><label>双井不对称度 a <output id="dampingValue">0.12</output></label><input id="damping" type="range" min="0" max="0.4" step="0.01" value="0.12"></div>
+          <div class="control"><label>产出段链长 N（千样本） <output id="beadsValue">40</output></label><input id="beads" type="range" min="4" max="120" step="4" value="40"></div>
+          <div class="control"><label>随机种子 <output id="seedValue">450045</output></label><input id="seed" type="range" min="1" max="999999" step="1" value="450045"></div>
+        </div>
+        <p id="unitsNote" class="lab-caption">目标分布是这一口双井的玻尔兹曼分布；换规则、换宽度、换温度都会重新起链。</p>
+        <div id="metrics" class="metrics"><div class="metric"><span>接受率</span><strong id="stepMetric">—</strong></div><div class="metric"><span>τ_int(x) / 独立样本数</span><strong id="energyMetric">—</strong></div><div class="metric"><span>⟨x⟩ 偏离精确值（σ 单位）</span><strong id="tempMetric">—</strong></div><div class="metric"><span>账本 通过/预期符合/总</span><strong id="speedMetric">—</strong></div></div>
+        <canvas id="chartCanvas" role="img" aria-label="左侧在链跑完前画自相关曲线与 τ_int 累计、跑完后换成接受率与 τ_int 随提议宽度的效率扫描，右侧是账本表：均值守则、误差棒一致性、井间通量比、形状判据与重加权代价"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="../_graphics.js?v=20261220B"></script>
+<script src="chapter.js?v=20261220D"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

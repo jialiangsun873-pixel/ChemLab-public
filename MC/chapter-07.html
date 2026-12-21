@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MC Lab · 同一条链，三种采样法：覆盖全轨道的偏 10 %，漏两成轨道的偏 0.6 %</title>
+  <link rel="stylesheet" href="styles.css?v=20261006F"><link rel="stylesheet" href="lesson.css?v=20261006F">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="7">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">聚合物与采样器体检 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（MC.rng / MC.Lattice / MC.Ring / MC.markovRing / MC.wangLandau）
+本章实验：自避行走枚举与三种采样：engine.js（MC.sawEnum / MC.hexEnum / MC.saw / MC.sawGrow / MC.sawCanon）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="pivot 与 reptation 的自避行走构型、体检读数与 μ_N、R²–N 标度双图"></canvas></div>
+        <div class="controls"><div class="control"><label>精确枚举的最高步数 N（代价 ∝ c_N） <output id="nmaxValue"></output></label><input id="nmax" type="range" min="4" max="10" step="1" value="10"></div><div class="control"><label>链长 N（两条马尔可夫链 + Rosenbluth） <output id="NValue"></output></label><input id="N" type="range" min="5" max="10" step="1" value="10"></div><div class="control"><label>每步尝试数（三种算法各自计） <output id="ntryValue"></output></label><input id="ntry" type="range" min="40" max="600" step="20" value="200"></div><div class="control"><label>μ 面板的格子（0 方格 · 1 六角格=有已证严格值） <output id="latValue"></output></label><input id="lat" type="range" min="0" max="1" step="1" value="1"></div><div class="control"><label>标度阶梯档数（N 到 512，只跑 pivot） <output id="rungValue"></output></label><input id="rung" type="range" min="3" max="13" step="1" value="9"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>精确裁判：c_N、mod 4、轨道数</span><strong id="m1">—</strong></div><div class="metric"><span>⟨R²⟩ 对精确值的偏差</span><strong id="m2">—</strong></div><div class="metric"><span>μ：六角格 vs 已证严格值</span><strong id="m3">—</strong></div><div class="metric"><span>Rosenbluth 方差与 ν</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="170" role="img" aria-label="辅助曲线"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261220A"></script><script src="chapters-c.js?v=20261220A"></script><script src="chapters-d.js?v=20261220A"></script><script src="chapters-e.js?v=20261220A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

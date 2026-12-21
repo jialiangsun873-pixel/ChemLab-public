@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MD Lab · 增强采样：Well-Tempered Metadynamics</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="48">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">增强采样实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：chapter.js（第 47 章偏置场与重加权 + 第 48 章模块：ad48Deposit / ad48Step / ad48Growth / ad48Slope / ad48BiasFes / ad48Checks / ad48ScanOnce）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 开始沉积</button><button id="stepBtn">单步推进</button><button id="resetBtn">重置偏置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" style="aspect-ratio: 1" role="img" aria-label="横轴是反应坐标 x、纵轴是能量：灰线是原始势能面 U(x)，紫色填充是当前偏置场 V(x,t)，蓝线是采样在走的 U(x)+V(x,t)；面下方一排绿色竖线是每个 hill 的实际高度，越往后越矮就是自限制在工作；青色尾迹与白点是 walker 的位置，两条虚线把 CV 分成左井、垒区、右井"></canvas></div>
+        <div class="controls">
+          <div class="control"><label>hill 宽度 σ_w (CV 单位) <output id="cutoffValue">0.50</output></label><input id="cutoff" type="range" min="0.15" max="1.6" step="0.05" value="0.5"></div>
+          <div class="control"><label>温度 T (ε/k_B) <output id="temperatureValue">0.15</output></label><input id="temperature" type="range" min="0.08" max="0.4" step="0.01" value="0.15"></div>
+          <div class="control"><label>沉积间隔 K（步） <output id="dtValue">20</output></label><input id="dt" type="range" min="4" max="200" step="1" value="20"></div>
+          <div class="control"><label>产出段长度（千步） <output id="beadsValue">12</output></label><input id="beads" type="range" min="2" max="30" step="1" value="12"></div>
+          <div class="control"><label>偏置因子 γ=(T+ΔT)/T <output id="dampingValue">4.00</output></label><input id="damping" type="range" min="1.05" max="60" step="0.05" value="4"></div>
+          <div class="control"><label>随机种子 <output id="seedValue">480048</output></label><input id="seed" type="range" min="1" max="999999" step="1" value="480048"></div>
+        </div>
+        <p id="unitsNote" class="lab-caption">hill 高度按 e^(−V/ΔT) 自我抑制（ΔT=(γ−1)T）：γ 越大越接近第 47 章的标准 metadynamics（V 线性发散），γ 越小越接近"什么都不做"。本页固定双井不对称度 a=0.12，把 γ 交给滑块。</p>
+        <div id="metrics" class="metrics"><div class="metric"><span>重建 RMSE（kT）</span><strong id="stepMetric">—</strong></div><div class="metric"><span>hill 数 / 泵入 (kT)</span><strong id="energyMetric">—</strong></div><div class="metric"><span>重加权 ESS / 样本数</span><strong id="tempMetric">—</strong></div><div class="metric"><span>账本 覆盖+生长+重建+独立性/总</span><strong id="speedMetric">—</strong></div></div>
+        <canvas id="chartCanvas" role="img" aria-label="左侧在产出段画解析承诺：横轴是精确 F、纵轴是 −V，每格一个散点，青线是最小二乘拟合、灰虚线是理论斜率、绿带是判据；扫描腿跑完后换成 γ 对 ESS、RMSE 与斜率偏差的曲线；右侧是八行账本"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="../_graphics.js?v=20261220B"></script>
+<script src="chapter.js?v=20261220D"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

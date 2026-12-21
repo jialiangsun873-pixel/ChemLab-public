@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMD Lab · 延拓的裁判：证据极大点、Padé 的上半平面极点与超分辨位置</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="20">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">延拓的裁判 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（AM.plot / AM.frame / AM.rng / AM.jacobi）
+沿用第 19 章的 AM.RS 虚时 machinery：mats / matK / svOf / rankOf / em / fwhm / moment / solveNN / design（GR9、DA9 那张候选网格也是共用的）
+本章新增四件：AM.chol（SPD ⇒ logdet 与 solve，非正主元返回 null）；AM.roots（Aberth–Durand–Kerner 复根）；
+  AM.RS.evOf（熵先验的高斯近似：logZ、MAP、quad 与 ln det 分开给）；AM.RS.padeFit（离散 Matsubara 上的最小二乘有理拟合，返回极点与上半平面计数）
+本章不做的事：完整贝叶斯（α 与默认模型一起边缘化）——<b>已在第 21 章交付</b>、连续谱上的 Froissart 双极点（探针位置对不上，不挂名字）、任何 s⁻¹ 速率</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="400" role="img" aria-label="上横条：本档自变量阶梯；下左：证据／极点误差／位置读数；下右：对偶账或极点平面"></canvas></div>
+        <div class="controls"><div class="control"><label>档（0 量具 · 1 证据选先验 · 2 Padé 对表闭式 · 3 噪声与因果性 · 4 超分辨位置 · 5 弱伴线分账） <output id="modValue"></output></label><input id="mod" type="range" min="0" max="5" step="1" value="0"></div><div class="control"><label>线频 ω₀（= 3e-3 + v·2.5e-4） <output id="wValue"></output></label><input id="w" type="range" min="1" max="24" step="1" value="20"></div><div class="control"><label>真线宽 γ（= 1e-4 + v·2e-5；FWHM=2γ） <output id="gamValue"></output></label><input id="gam" type="range" min="0" max="40" step="1" value="20"></div><div class="control"><label>Matsubara 点数 M（ν_m=2πm k_BT） <output id="MValue"></output></label><input id="M" type="range" min="1" max="32" step="1" value="24"></div><div class="control"><label>默认模型（0 平坦 · 1 γ×20 宽线） <output id="thValue"></output></label><input id="th" type="range" min="0" max="1" step="1" value="1"></div><div class="control"><label>相对噪声（% 作用在 G(iν) 上） <output id="nsValue"></output></label><input id="ns" type="range" min="0" max="10" step="1" value="0"></div><div class="control"><label>EM 迭代数档位（0→8＝1→10000 步） <output id="itValue"></output></label><input id="it" type="range" min="0" max="8" step="1" value="6"></div></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>本档第一条账</span><strong id="m1">—</strong></div><div class="metric"><span>第二条账（闭式 vs 实测）</span><strong id="m2">—</strong></div><div class="metric"><span>第三条账（谁的判断）</span><strong id="m3">—</strong></div><div class="metric"><span>代价与口径</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="300" role="img" aria-label="四格：虚时数据形状、真线、证据拆分或 Padé 重构、核的奇异值谱或真双峰"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261011A"></script><script src="chapters-c.js?v=20261011A"></script><script src="chapters-d.js?v=20261011A"></script><script src="chapters-e.js?v=20261011A"></script><script src="chapters-f.js?v=20261011A"></script><script src="chapters-g.js?v=20261011A"></script><script src="chapters-h.js?v=20261011A"></script><script src="chapters-i.js?v=20261011A"></script><script src="chapters-j.js?v=20261011A"></script><script src="chapters-k.js?v=20261011A"></script><script src="chapters-l.js?v=20261011A"></script><script src="chapters-m.js?v=20261011A"></script><script src="chapters-n.js?v=20261011A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

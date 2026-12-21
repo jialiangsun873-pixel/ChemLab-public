@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ML Lab · 课程账本：全 6 页 · 81 项数值锚点</title>
+  <link rel="stylesheet" href="styles.css?v=20261220A"><link rel="stylesheet" href="lesson.css?v=20261220A">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"><style>
+/* 分级跳转：账本页 267 行不该靠滚；nav 被 _motion.js 明确排除，不参与渐入，永远可见 */
+.stage-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 6px; }
+.stage-jump a { font: inherit; font-size: .78rem; text-decoration: none; color: #b9cbe6;
+  border: 1px solid #24395e; border-radius: 999px; padding: 4px 11px; background: rgba(13, 24, 43, .6); }
+.stage-jump a:hover { color: #eaf3ff; border-color: #55d9ef; }
+.stage-jump a b { color: #7fe3f2; font-weight: 600; margin-left: 5px; font-variant-numeric: tabular-nums; }
+.stage-jump a.sub { border-style: dashed; font-size: .74rem; }
+.stage-jump a.sub::before { content: "└ "; color: #6b83a8; }
+.topic-section { scroll-margin-top: 14px; }
+tr[id] { scroll-margin-top: 14px; }</style></head>
+<body>
+  <main class="topic-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">THE VERIFICATION LEDGER</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="topic-hero">
+      <div>
+        <div class="eyebrow">全 6 页 · 81 项锚点</div>
+        <h1>课程账本：学出来的东西，凭什么信</h1>
+        <p>机器学习比分子模拟更容易"看着对、其实错"：损失在降、曲线在动、样本很漂亮，而力不自洽、相体积在漏、KL 是负的。所以本站每一章的每个数字都必须先撞过一个解析式、一条定理或一个独立实现。本页把这些锚点连同<b>引擎实算值</b>一起列出——全部可在浏览器里逐条复现，不含任何外部库。</p>
+      </div>
+      <div class="topic-hero-actions">
+        <a class="topic-action primary" href="chapter-02.html">自洽性判据</a>
+        <a class="topic-action" href="../AIMD/anchor-board.html">AIMD 站账本</a>
+      </div>
+    </header>
+    <nav class="stage-jump" aria-label="账本分级跳转">
+      <a href="#stage-a">A · 地基（第 0-1 章）<b>7</b></a> <a href="#stage-b">B · 学习势能面（第 2 章）<b>7</b></a> <a href="#stage-c">C · 泛化与外推（第 3 章）<b>6</b></a> <a href="#stage-d">D · 结构与概率（第 4-5 章）<b>11</b></a> <a href="#stage-f">F · 承重判据（计入锚点）<b>50</b></a>
+      <a class="sub" href="#claim-f-c0">第 0 章<b>7</b></a> <a class="sub" href="#claim-f-c1">第 1 章<b>9</b></a> <a class="sub" href="#claim-f-c2">第 2 章<b>8</b></a> <a class="sub" href="#claim-f-c3">第 3 章<b>6</b></a> <a class="sub" href="#claim-f-c4">第 4 章<b>7</b></a> <a class="sub" href="#claim-f-c5">第 5 章<b>13</b></a>
+    </nav>
+    <script>(function(){var n=document.querySelector(".stage-jump");if(!n)return;n.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var id=(a.getAttribute("href")||"").slice(1);var el=document.getElementById(id);if(!el)return;e.preventDefault();var d=el.closest?el.closest("details"):null;if(d)d.open=true;el.scrollIntoView({behavior:"instant",block:"start"});history.replaceState(null,"","#"+id);});})();</script>
+
+    <section class="topic-principles" aria-label="三条对账纪律">
+      <div><span>01 先造闭式基线</span><strong>能闭式解的就别用梯度下降</strong><p>岭回归的正规方程残差、Runge 插值的穿点残差、5 参数以下的流模型——这些给出"标准答案"，任何迭代优化器都要在它面前自证清白。</p></div>
+      <div><span>02 两条独立通路</span><strong>同一个导数，三种算法</strong><p>对偶数前向、磁带反向、中心差分各算一遍；手写反传与磁带重放再算一遍；学出来的力与能量的数值微分再算一遍。两条路各自闭合，差额才是物理。</p></div>
+      <div><span>03 守恒写进参数化</span><strong>本账本出现四次</strong><p>辛骨架的 det J≡1、平面流的 f′≥0.75、耦合流的有界 logdet、换元公式给出的 ∫p=1——这四件事写成恒等式之后，训练再怎么发散也坏不到它们身上。写进损失项就都不一样了。</p></div>
+    </section>
+
+    <section id="stage-a" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE A · 地基（第 0-1 章）</div><h2>拟合、插值与导数：先证明代码没错</h2></div><p>这一层的锚全是定理：子空间嵌套、Eckart 式的穿点残差、差分的两支渐近斜率。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Runge 插值 n=21（0）</th><td>端点最大误差 59.8 · 中心区 4.70×10⁻³</td><td>真函数峰值 1</td><td>端点/中心 = 1.27×10⁴ ✓ "穿过所有点"与"正确"无关</td></tr>
+          <tr><th scope="row">同一道插值题两种写法（0）</th><td>Newton 差商残差 3.96×10⁻¹¹ · 单项式 Vandermonde 1.17×10⁻⁸（‖c‖∞=1.64×10⁶）</td><td>0（数学上精确穿过）</td><td>相差 300 倍；n=7 时两者都到 10⁻¹⁵ → 写法本身就是误差源</td></tr>
+          <tr><th scope="row">岭回归自查（0）</th><td>正规方程残差 1.67×10⁻¹³（21 点、d=10、λ=10⁻⁶）</td><td>0（闭式解定义）</td><td>✓ 这就是给梯度下降当锚的那把尺</td></tr>
+          <tr><th scope="row">过参数化（0）</th><td>5 个节点 / 253 参数：600 轮后训练 MSE 1.06×10⁻²⁸</td><td>—</td><td>域内最大误差仍有 0.397 ✓ 记忆 ≠ 学会（21 个节点同一网络只压到 1.04×10⁻⁵）</td></tr>
+          <tr><th scope="row">前向 vs 反向（1）</th><td>标量函数 1.42×10⁻¹⁴ · MLP 输出 1.11×10⁻¹⁵ · 流 NLL 2.22×10⁻¹⁶</td><td>0（两套独立实现）</td><td>✓ 咬合到浮点重组噪声</td></tr>
+          <tr><th scope="row">差分 U 形两支（1）</th><td>大 h 支 1.99 · 小 h 支 −1.33 · 谷底 h*=10⁻⁶·⁵ 精度 1.29×10⁻¹⁰</td><td>+2（f‴h²/6）· −1（ε/h）· ε<sup>2/3</sup></td><td>✓ 差分永远达不到机器精度</td></tr>
+          <tr><th scope="row">参数梯度全查（1）</th><td>P=193 的 MLP：max 9.28×10⁻¹¹ · P=3 的流：2.27×10⁻¹⁰</td><td>逐参数中心差分</td><td>闭合 ✓ 反向模式代价与 P 无关</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-b" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE B · 学习势能面（第 2 章）</div><h2>谁给力、谁给能量：MD 当裁判</h2></div><p>数据是 H₂ 的 Morse 面（Dₑ=0.1745 Ha、a=1.0289、Rₑ=1.401 a₀、μ=918.076）。四种构造共用同一个 velocity Verlet 环。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">小振幅振动频率（2）</th><td>ω = 2.006×10⁻² a.u. ⇒ 4403 cm⁻¹</td><td>实验 H₂ 4401 cm⁻¹</td><td>+0.05 % ✓ 解析式 a√(2Dₑ/μ) 与实算同值</td></tr>
+          <tr><th scope="row">自洽残差 max|F + dV/dq|（2）</th><td>能量法 4.67×10⁻¹¹ · 力法 1.70×10⁻⁶ · 两个独立网络 2.48×10⁻²</td><td>0（力是梯子的话）</td><td>能量法到差分地板；力法掉到求积精度；两网络差 9 个量级</td></tr>
+          <tr><th scope="row">能量漂移 dt 缩放比（2）</th><td>能量法 4.09 · 力法 4.07 · 精确面对照 4.05 · 两网络 <b>1.66</b></td><td>二阶积分器 4 · 非保守场 1</td><td>✓ 主判据：比值不随训练充分而回到 4</td></tr>
+          <tr><th scope="row">微分放大误差（2）</th><td>力 RMSE 3.95×10⁻³ / 能量 RMSE 5.01×10⁻⁴ = 7.9×</td><td>—</td><td>"力是一阶导数"的账单，写在指标第一行</td></tr>
+          <tr><th scope="row">噪声预算（2）</th><td>σ 10⁻⁵→10⁻²：能量 RMSE 5.01×10⁻⁴→3.24×10⁻³（6.5×）· 力 3.95×10⁻³→4.95×10⁻³（1.3×）</td><td>—</td><td>能量随噪声线性恶化，力被光滑参数化滤掉大半</td></tr>
+          <tr><th scope="row">数据量收益（2）</th><td>24→60 点：能量 RMSE 5.01×10⁻⁴ → 4.55×10⁻⁴</td><td>—</td><td>只降 9%：此时瓶颈是模型族与优化，不是样本</td></tr>
+          <tr><th scope="row">力法 vs 能量法（2）</th><td>力 RMSE 2.31×10⁻³ vs 3.95×10⁻³</td><td>—</td><td>拟合力确实更准 1.7×，代价是自洽残差高 5 个量级</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-c" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE C · 泛化与外推（第 3 章）</div><h2>两条定理当自检，一条曲线当诊断</h2></div><p>岭回归全闭式：任何"学习曲线反常"都能立刻区分是数据、模型族还是代码。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">嵌套单调性（3）</th><td>J=‖Xw−y‖²+λ‖w‖² 随 d=2…14 最大相对上升 0.00×10⁰；同一扫描里<b>纯残差</b>最大回升 1.07×10⁻³（λ=10）</td><td>J：0（定理）· 残差：无保证</td><td>✓ 被优化的量与我关心的量在有正则项时不是一回事；J 一旦回升就是流水线有 bug</td></tr>
+          <tr><th scope="row">‖w‖ 随 λ 单调（3）</th><td>λ=10⁻⁸…10² 扫描，最大上升 0.00×10⁰</td><td>0（定理，严格）</td><td>✓ 这条不像上面那条有例外：λ 增大 ⇒ 范数不增</td></tr>
+          <tr><th scope="row">外推灾难（3）</th><td>外推 RMSE / 域内 RMSE = 1.51×10⁴（d=10）；d=3→14 时外推误差 1.93→222</td><td>—</td><td>阶数每加 2，域外几乎多一个量级</td></tr>
+          <tr><th scope="row">选 λ（3）</th><td>域内最优 λ*=10⁻⁶ · 外推最优 λ*=10²</td><td>—</td><td>要外推就得强 10⁸ 倍的正则</td></tr>
+          <tr><th scope="row">泛化间隙反号（3）</th><td>训练 RMSE 2.12×10⁻³ &gt; 域内测试 1.75×10⁻³（σ=10⁻³）</td><td>—</td><td>不是 bug：训练目标带噪、测试目标无噪。读曲线前先对齐目标</td></tr>
+          <tr><th scope="row">闭式解自查（3）</th><td>正规方程残差 1.75×10⁻¹⁴</td><td>0</td><td>✓ 每次都算，不达标即报错</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-d" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE D · 结构与概率（第 4-5 章）</div><h2>把物理写进参数化，把归一化写成恒等式</h2></div><p>教师是无量纲非谐振子 H=p²/2+q²/2+0.15q⁴；流模型的两个零耦合极限有解析熵。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">单步映射拟合（4）</th><td>通用 RMS 1.85×10⁻² · 辛 RMS 5.27×10⁻³（440 轮 / 80 样本）</td><td>—</td><td>两个学生都过了拟合这一关 → 单步指标不足以判优劣</td></tr>
+          <tr><th scope="row">det J 保持（4）</th><td>辛 2.46×10⁻⁸ · 通用 2.07×10⁻¹</td><td>辛：0（复合剪切的恒等式）</td><td>辛侧残余是差分地板；差 7 个量级</td></tr>
+          <tr><th scope="row">环面积（4）</th><td>对教师：辛 0.99839 · 通用 1.571；教师/初值 0.99519（120 边形 × 120 步）</td><td>1（Liouville）</td><td>弦近似靠"对教师取比"相消：240 点时教师给 0.99880，48 点跑 300 步只剩 0.822</td></tr>
+          <tr><th scope="row">900 步后的能量（4）</th><td>辛 0.7322 vs 教师 0.7336 · 通用 1.5440（初值 0.7336）</td><td>—</td><td>辛学生振荡、通用学生把能量翻倍：结构差异在长时间兑现</td></tr>
+          <tr><th scope="row">流模型归一化（5）</th><td>∫p = 1.000000（1 维 8001 点 / 2 维 161² 梯形）</td><td>1（换元公式）</td><td>✓ 曾经测得 0.398942=1/√(2π)：一维持常数写成 ln2π 而非 ½ln2π</td></tr>
+          <tr><th scope="row">1 维零耦合锚（5）</th><td>μ=0：留出 NLL 1.43655 vs H 1.418939（KL 0.0176）</td><td>½ln(2πe)=1.4189385</td><td>✓ 恒等映射即最优；μ=2.2 时 KL 涨到 1.638（单层做不到双峰）</td></tr>
+          <tr><th scope="row">2 维零耦合锚（5）</th><td>ρ=0：留出 NLL 2.86403 vs H 2.837877（KL 0.0262）；ρ=0.9 时 KL 0.073</td><td>1+ln2π=2.837877</td><td>✓ 耦合层不能旋转 ⇒ 相关系数直接变成 KL</td></tr>
+          <tr><th scope="row">有限样本偏移（5）</th><td>n=120→1200：KL 0.0335 → 0.0093</td><td>≈p/n 线性缩小</td><td>✓ 会缩的是样本，不会缩的是模型族</td></tr>
+          <tr><th scope="row">过拟合探针（5）</th><td>40 样本：训练 NLL 2.574 &lt; H 2.791，而留出 2.968 ≥ H</td><td>期望意义 NLL ≥ H</td><td>✓ 样本内 KL 可以为负，留出永不——这条不等式就是探针</td></tr>
+          <tr><th scope="row">构造性界（5）</th><td>min f′ = 1.0000（下界 0.75）· max|logdet| = 0.86（界 2.4）</td><td>参数化保证</td><td>✓ 单调性与有界 logdet 不靠训练，也不可能被训练破坏</td></tr>
+      <tr><th scope="row">跨站内核对表：本引擎 ML.jacobi 对 MD 那份独立变体</th><td>同一枚解析靶 A=QᵀΛQ（n=6，Λ=−3.5／−1.25／−0.5／0.2／1.7／4，Q 定种子 Gram–Schmidt），ML 站真函数 <code>ML.jacobi</code> 与 MD/chapter.js 的 <code>ad53Jacobi</code> 各跑一遍，尺度 ×1、×1e+12、×1e−12</td><td>Λ 本身（构造出来的解析谱，与两台机器无关）</td><td>✓ ×1 最大相对偏差 <b>1.94×10⁻¹⁵</b>、×1e+12 <b>1.58×10⁻¹⁵</b>，与 MD 那份互差 <b>2.45×10⁻¹⁶</b>＝本站第一枚跨站数值证据（两份实现真独立：MD 用 Float64Array 平铺、阈值 1e-26／1e-19、旋转序 q→p）。⚠ 同一把靶缩到 ×1e−12，<code>ML.jacobi</code> 相对误差 <b>1.60</b>：Σoff²≈10⁻²³ 一进门就低于绝对阈值 10⁻¹⁸ ⇒ <b>一次旋转都不做，把对角线原样还给你</b>（静默失效，不是精度退化）；MD 那份阈值低四档，同一格给 3.27×10⁻⁴。判据该是相对的（÷‖A‖），不是绝对的。这段代码在 QM／AIMD／TN／ML 四站的 engine.js 里是同一份拷贝（同算法同阈值，只差排版），所以一处坏＝四站坏。<b>触发状态也量了</b>（<code>_kscale.js</code>：在 vm 里装各站真引擎、按各章页面默认档跑 sim/step/draw，抓到 17963 次调用）——各站默认档里最小的非零 max|off| 是 <b>1.00×10⁻⁵</b>（AIMD）、QM 6.96×10⁻⁵、TN 3.06×10⁻⁴，距 8.2×10⁻¹¹ 的停止线还差六个数量级 ⇒ <b>这条限制今天没有咬人</b>，它是"改喂小单位矩阵就静默失效"的地雷，不是现行故障。覆盖边界要说清：AIMD 第 14 章跑了 6 秒没结束、记为未量；ML 的默认档根本不经过这个内核（0 次调用）。</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">HOW TO READ</div><h2>怎么读这些偏差</h2></div><p>三条通用规则，六站共用。</p></div>
+      <div class="topic-notes">
+        <p><b>1. 残余量级要能被解释。</b>辛网络的 det J 残余是 2.5×10⁻⁸，正好落在 h=10⁻⁶ 的差分地板上；如果它变成 10⁻⁴，那就不是"差分不够准"，而是骨架里少了一次 kick。任何小于 10⁻⁶ 的量我们都用两条独立通路复核，而不是用同一通路多算几次。</p>
+        <p><b>2. 比值比绝对值可靠。</b>本站的主判据几乎都是比值：漂移 dt÷2 是否给 4、KL 是否随 1/n 收缩、训练误差是否随阶数不增。绝对值受模型族、初值、随机种子牵制，比值只受结构牵制——而结构正是我们想验证的东西。</p>
+        <p><b>3. "看着好"不是证据。</b>账本里有四行专门记录这件事：n=5 的 MLP 训练 MSE 到 10⁻²⁸ 而误差 0.4；通用映射单步误差比辛网络还小却把相体积吹胀；训练 NLL 低于真熵；插值穿遍所有点却错 60 倍。它们的共同点是：<b>被优化的那个量，恰好不是你想保证的那个量。</b>所以每一章都要额外找一个不可优化的量放在旁边——差分地板、面积、归一化、外推误差、解析熵。</p>
+      </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">CROSS-LAB</div><h2>四个站，一条链</h2></div><p>数据、时间、存储、验收，各站管一段。</p></div>
+      <div class="topic-links">
+        <a href="../QM/chapter-14.html"><span>QM Lab 第 14 章</span><strong>高斯基组分子积分</strong><p>本站第 2 章的 Morse 面就是这条链最省事的替身：真实数据由电子结构给出，本站教的是"拿到数据之后怎么不骗自己"。</p></a>
+        <a href="../AIMD/chapter-03.html"><span>AIMD Lab 第 3 章</span><strong>力的三本账</strong><p>隐式微分、Hellmann-Feynman、数值梯度——与本站第 1 章的三种导数一一对应，只是尺度从参数变成电子。</p></a>
+        <a href="../TN/chapter-02.html"><span>TN Lab 第 2 章</span><strong>Eckart–Young 截断定理</strong><p>"截断误差恰等于丢掉的权重"是本站第 3 章外推误差与第 5 章 KL 的张量网络版本。</p></a>
+        <a href="../MD/chapter-00.html"><span>MD Lab 第 0 章</span><strong>可积性与守恒</strong><p>本站第 4 章的辛骨架、第 2 章的 Verlet 环都直接沿用它的判据：先看守恒量随 dt 的缩放，再谈精度。</p></a>
+      </div>
+    </section>
+                            <!--lab-stage-t--><section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE T · 引擎 harness 跑批状态（不算锚点）</div><h2>每一份测试各自跑成了什么样</h2></div><p>这一表登记的是 harness <b>自己给出的东西</b>：退出码、绿红条数、闭合比较条数、用时、重跑命令。它<b>不叫数值锚点</b>——数"N 项锚点"的那把尺（<code>_anchorrows.js</code>）按 class 把这张表排除，因为一行状态不是一个可复算的数，混进去就是把宣称虚增。判定行全部出自全站唯一的打印器 <code>_kitprint.js</code>（装载层 <code>_labkit.js</code> 照页面自己的装配走，控件默认档从该章页面读，不在测试里另抄参数）。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix harness-status">
+        <thead><tr><th>章</th><th>harness</th><th>退出码</th><th>绿／红</th><th>闭合比较</th><th>用时</th><th>重跑</th></tr></thead>
+        <tbody>
+          <tr><td>第 0 章</td><td><code>ch00_engine_test.js</code></td><td>0</td><td>10／0</td><td>7</td><td>0 s</td><td><code>node _labtests.js ML 0</code></td></tr>
+          <tr><td>第 1 章</td><td><code>ch01_engine_test.js</code></td><td>0</td><td>12／0</td><td>9</td><td>1 s</td><td><code>node _labtests.js ML 1</code></td></tr>
+          <tr><td>第 2 章</td><td><code>ch02_engine_test.js</code></td><td>0</td><td>12／0</td><td>8</td><td>1 s</td><td><code>node _labtests.js ML 2</code></td></tr>
+          <tr><td>第 3 章</td><td><code>ch03_engine_test.js</code></td><td>0</td><td>10／0</td><td>6</td><td>0 s</td><td><code>node _labtests.js ML 3</code></td></tr>
+          <tr><td>第 4 章</td><td><code>ch04_engine_test.js</code></td><td>0</td><td>13／0</td><td>7</td><td>8 s</td><td><code>node _labtests.js ML 4</code></td></tr>
+          <tr><td>第 5 章</td><td><code>ch05_engine_test.js</code></td><td>0</td><td>15／0</td><td>13</td><td>0 s</td><td><code>node _labtests.js ML 5</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="stage-f" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE F · 承重判据（计入锚点）</div><h2>每一章讲义里那句带数值的结论，harness 是怎么判的</h2></div><p>登记口径只有一条：<b>凡 <code>实测｜公认或参照｜绝对差｜判据</code> 四段齐全的闭合比较行一律入表</b>，不需要人挑，也就没有挑与不挑的口味问题。每行的判据与实测都从该章 harness 的标准输出里<b>逐字取回</b>，本页不转述、不改写、不四舍五入——重跑 <code>node _labtests.js ML 章号</code> 后再跑 <code>node _labledger.js ML --write</code>，数字就跟着刷新。两个词的分工是<b>出处</b>：<b>公认</b> = 解析式、定义常量、恒等式的理想值（第三方查得到），<b>参照</b> = 本站自己的参考记录、另一条代码路径、另一档参数——自家的数不许冒充文献的数。"0 对 0"的自证不算锚点：剥掉阈值与期望值之后必须还剩一个非零实测数。本章 harness 另有 <b>15</b> 条判定行是<b>布尔判定</b>（打印器没有为它们打出处字段，例如"单步必须真推进 — 台阶从 4 走到 18"），按上面的口径<b>不登记成锚点</b>——出处说不清的行不配当数值锚点，宁可少这些行。随机源由装载层钉成固定种子（默认种子 = 章号 × 1000 + 7），所以同一份代码连跑两遍必须逐行相同。<br>本轮合计 <b>6 章 / 50 行</b>（第 <span>0、1、2、3、4、5</span> 章）。每一章是一个可折叠的组，收起时只占一行——<b>页高由章数决定，不由行数决定</b>，跳转与通读都因此可用。红行照常登记、不遮掩：整轮跑批状态看 STAGE T，本页只保证"这一行是 harness 自己这么说的"。</p></div>
+      <div class="software-matrix-wrap harness-claims">
+      <details class="claim-group" id="claim-f-c0">
+        <summary><b>第 0 章</b><span class="claim-count">7 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 0 章 · Newton 插值穿点残差 max|p(xᵢ)−yᵢ|（定理说它是 0，n=15）</th><td>实测 2.092e-12 公认 0.000e+0 绝对差 2.09e-12 判据 1.000e-9 实测 2.092e-12 · Runge 函数 1/(1+25x²) 在 [−1,1] 等距 15 点 · 基的阶 = n−1 = 14</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 页面 m2 打的穿点残差 vs 本 harness 自己重算的（相对差）</th><td>实测 0.0007671943 参照 0.000e+0 绝对差 7.67e-4 判据 0.002 页面 2.090e-12 另算 2.0916e-12（页面只打 2 位有效数字 ⇒ 相对地板 2e-3）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 三次多项式用 6 个节点的 Newton 插值全域复原（唯一性定理 ⇒ 0）</th><td>实测 6.661e-16 公认 0.000e+0 绝对差 6.66e-16 判据 1.000e-13 在 [−1.3,1.3] 上 201 个抽检点 · 实测最大偏差 6.661e-16 · 节点 6 个 ⇒ 插值基的阶 5</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 闭式解自查 max‖Xᵀ(Xw−y)+λw‖∞（驻点条件的恒等式 ⇒ 0）</th><td>实测 5.356e-14 公认 0.000e+0 绝对差 5.36e-14 判据 1.000e-11 λ=10^-6 · d=10 · 参量 11 个 · 实测 5.356e-14</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · λ=0 且数据本身是一条直线时闭式解复原斜率 w₁=3（定义：精确拟合）</th><td>实测 3 公认 3 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-13 w = [2.00000000000, 3.00000000000] 截距 2.00000000000 对 2 · 5 点 2 参数</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 岭回归（ML.ridge 的列主元高斯消元）vs 本站另一条路：Jacobi 谱分解求 A⁻¹b</th><td>实测 1.858e-8 参照 0.000e+0 绝对差 1.86e-8 判据 1.000e-6 max|Δw| = 1.858e-8 · max|w| = 71.716 · 单项式基在 15 等距点上条件数 1.08e+7</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · n=21 的端点最大误差 vs 讲义正文说的 59.8（真值峰值 1，同一道插值题的另一档参数）</th><td>实测 59.82231 参照 59.82 绝对差 2.31e-3（相对 3.86e-5） 判据 0.5 实测 59.822 · 中心区 4.696e-3 · 比值 1.274e+4（讲义说 1.3×10⁴）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 0</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c1">
+        <summary><b>第 1 章</b><span class="claim-count">9 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 1 章 · 前向模式（ML.Dual）对表手推闭式导数 f′：max|Δ|</th><td>实测 1.421e-14 公认 0.000e+0 绝对差 1.42e-14 判据 1.000e-12 f=sin(e^{x²})·tanh(x)−½ln(1+x²) · 5 个点 · 函数值本身 max|Δ|=0.00e+0</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 反向模式（ML.Tape）对表同一条闭式导数 f′：max|Δ|</th><td>实测 2.220e-16 公认 0.000e+0 绝对差 2.22e-16 判据 1.000e-12 磁带 12 个节点、一次 back 拿到全部偏导 · 实测 2.22e-16</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 两套 AD 互检（本站两条独立实现）：max|前向−反向|</th><td>实测 1.421e-14 参照 0.000e+0 绝对差 1.42e-14 判据 1.000e-12 实测 1.42e-14 · 页面 m2 那条 1.42e-14 就是同一个量的网格版</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 中心差分的闭式值：(e^{1+h}−e^{1−h})/(2h) = e·sinh(h)/h，h=0.1</th><td>实测 2.722815 公认 2.722815 绝对差 8.88e-16（相对 3.26e-16） 判据 1.000e-14 sinh 的定义 ⇒ 该式是恒等式 · ML.fd 给 2.722814563947418 · 真导数 e=2.718281828459045</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 截断主导支的阶：err(h)/err(h/2) = 2² = 4（中心差分是二阶格式）</th><td>实测 4.0015 公认 4 绝对差 1.50e-3（相对 3.75e-4） 判据 0.01 实测 4.001500 err(0.1)=4.533e-3 · 偏离来自 h⁴ 项</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · Taylor 主项检验：x³ 的差分误差 = f‴(1)·h²/6 = 6h²/6 = h²</th><td>实测 0.01 公认 0.01 绝对差 1.56e-15（相对 1.56e-13） 判据 1.000e-14 h=0.1 实测 1.0000e-2 闭式 1.0000e-2（三次多项式的高阶项恰为 0，判据取 1e-14 是 pow 的舍入位）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 本章主函数在大 h 支的 log-log 斜率 = +2（f‴h²/6 那一项）</th><td>实测 2.056204 公认 2 绝对差 5.62e-2（相对 2.81e-2） 判据 0.1 h 从 0.1 缩到 0.02 实测斜率 2.056 · 讲义体检表说 1.99</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 参数梯度：手写反传（ML.MLP._back）vs 逐参数中心差分 h=1e-6，P=193</th><td>实测 1.126e-10 参照 0.000e+0 绝对差 1.13e-10 判据 1.000e-8 max|Δ| = 1.126e-10（差的是第 1 章那条差分地板，不是 AD 的错）· 页面 m3 的 P=193</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 页面 m2 的"前向 vs 反向 max|Δ|"vs 本 harness 5 个点上的同一个量</th><td>实测 0.0007638327 参照 0.000e+0 绝对差 7.64e-4 判据 0.05 页面 1.420e-14 另算 1.421e-14（页面打 2 位有效数字 ⇒ 相对地板 5e-2）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 1</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c2">
+        <summary><b>第 2 章</b><span class="claim-count">8 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 2 章 · V(Rₑ) = −Dₑ（Morse 参数 Dₑ 的定义：势阱深度）</th><td>实测 -0.1745 公认 -0.1745 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 Dₑ=0.1745 Rₑ=1.401 a=1.0289 · 实测 V(Rₑ)=-0.17449999999999999</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · ω 的两条定义式对表：a√(2Dₑ/μ) = √(V″(Rₑ)/μ)，V″(Rₑ)=2Dₑa²</th><td>实测 0.02006072 公认 0.02006073 绝对差 6.19e-9（相对 3.09e-7） 判据 1.000e-7 a√(2Dₑ/μ)=2.0060722184e-2 由二阶差分曲率得 2.0060728377e-2（h=1e-3 的二阶差分自带 O(h²) 污染）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · 中心差分的 Taylor 主项：(V(Rₑ+h)−V(Rₑ−h))/2h = V′(Rₑ)+V‴(Rₑ)h²/6 = −Dₑa³h²</th><td>实测 -1.901e-7 公认 -1.901e-7 绝对差 4.53e-14（相对 2.39e-7） 判据 1.000e-11 h=0.001 实测 -1.900706e-7 闭式 −Dₑa³h²=-1.900706e-7（V‴(Rₑ)=−6Dₑa³）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · dt→dt/2 的峰峰能量漂移比 = 2² = 4（辛二阶积分器的阶条件，解析 Morse 面）</th><td>实测 4.053218 公认 4 绝对差 5.32e-2（相对 1.33e-2） 判据 0.3 dt=20：5.432e-3 dt/2=10：1.340e-3 总时长 T=2000 a.u.，q₀=Rₑ+0.35</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · 页面 m3 的峰峰漂移（对照档=解析 Morse）vs 本 harness 的环</th><td>实测 0.0003357182 参照 0.000e+0 绝对差 3.36e-4 判据 0.002 页面 5.430e-3 / 1.340e-3 另算 5.4318e-3（页面打 2 位有效数字 ⇒ 相对地板 2e-3）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · 页面 m4 的 ω 与换算到 cm⁻¹（HA2CM=219474.63 是定义常量）</th><td>实测 0.3389222 参照 0.000e+0 绝对差 3.39e-1 判据 1 ω 读数 2.0060e-2 ⇒ 4402.66 cm⁻¹ 页面打 4403（取整 ⇒ ±1）· 本页闭式 ω=2.0061e-2</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · 解析面的自洽残差：页面 m2 的 max|F+dV/dq| vs 本 harness 同一套差分（h=1e-5）</th><td>实测 0.0007617784 参照 0.000e+0 绝对差 7.62e-4 判据 0.05 解析面这一档的残差就是差分的地板（第 1 章的 U 形谷底）· 页面 6.560e-11</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · 学出来的能量面自洽性：predict1 的解析 −dV/dq vs 同一网络的数值差分（h=1e-5，60 轮训练后）</th><td>实测 1.466e-11 参照 0.000e+0 绝对差 1.47e-11 判据 1.000e-9 max|Δ| = 1.466e-11（差的是差分的地板，不是反传的错）· 前向值本身 max|Δ|=0.00e+0</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 2</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c3">
+        <summary><b>第 3 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 3 章 · 恒等式 max_d|J − (yᵀy − wᵀXᵀy)|（把正规方程左乘 wᵀ 就推出来，理想 0）</th><td>实测 1.638e-13 公认 0.000e+0 绝对差 1.64e-13 判据 1.000e-11 d=2…14 · λ=10^-6 · J(d=2)=1.00238012 yᵀy=19.7841513</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · λ=0 的正规方程 max|Xᵀ(Xw−y)|（理想 0）</th><td>实测 3.317e-15 公认 0.000e+0 绝对差 3.32e-15 判据 1.000e-12 d=4 · 同批数据的 max|Xᵀy|=13.1144（残差与该量相比是 2.53e-16）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · λ=10 时纯训练 RMSE 随 d 的最大回升 vs 讲义正文说的 1.07e-3（另一档参数，本站自己的数）</th><td>实测 0.001072426 参照 0.00107 绝对差 2.43e-6（相对 2.27e-3） 判据 1.000e-5 讲义那行打 3 位有效数字 ⇒ 舍入地板 5e-6，这里放 1e-5 同时 J 的最大上升量在 λ=10 处仍是 0.00e+0（J 单调、残差不单调 ⇒ 读曲线先问纵轴是谁）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 两条解法对表：max|w(谱分解) − w(ML.ridge)|</th><td>实测 9.494e-11 参照 0.000e+0 绝对差 9.49e-11 判据 1.000e-6 实测 9.494e-11 · 但**预测值**只差 9.62e-10（单项式基条件数 9.82e+6，系数抖、函数不抖）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 页面 m1 的训练 RMSE vs 本 harness 用同一批数据复算</th><td>实测 0.001564477 参照 0.000e+0 绝对差 1.56e-3 判据 0.002 另算 2.1167e-3 页面 2.120e-3（页面打 2 位有效数字 ⇒ 相对地板 2e-3）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 页面 m1 的外推 RMSE vs 本 harness 复算（|x|&gt;1.03 的 52 个点）</th><td>实测 0.0002730864 参照 0.000e+0 绝对差 2.73e-4 判据 0.002 另算 2.6407e+1 页面 2.640e+1 · 域内 1.745e-3 ⇒ 外推/内插 1.513e+4 倍</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 3</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c4">
+        <summary><b>第 4 章</b><span class="claim-count">7 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 4 章 · KDK 骨架的恒等式：max|det ∂(q₁,p₁)/∂(q,p) − 1|（两个 det=1 剪切的复合）</th><td>实测 1.110e-16 公认 0.000e+0 绝对差 1.11e-16 判据 1.000e-12 势 V=½q²+0.15q⁴ · 8 个相空间点 · dt=0.12（与拟合好坏无关，是结构给的）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 同一张映射的 det J：引擎的差分量法 jacDet(h=1e-6) vs 本 harness 的解析 Jacobian</th><td>实测 1.663e-8 参照 0.000e+0 绝对差 1.66e-8 判据 1.000e-6 max|Δ| = 1.663e-8 · 这就是页面 m2 里"辛的那条是差分的地板"的地板高度</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 离散映射自己差分量出的 det M = 1（谐振子 KDK 的闭式行列式，理想 1）</th><td>实测 1 公认 1 绝对差 3.76e-11（相对 3.76e-11） 判据 1.000e-9 实测 0.999999999962352（h=1e-6 的差分残差 1.66e-8 量级）· |tr/2|&lt;2 ⇒ 本征模在单位圆上，不收缩也不放大</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 同一条谐振映射用中心差分量出的迹：tr J/2 = 1 − dt²/2（dt=0.12）</th><td>实测 0.9928 公认 0.9928 绝对差 1.19e-11（相对 1.19e-11） 判据 1.000e-8 离散映射自己走出来的振荡频率比连续量小：ω̃/ω = 1.0006010（讲义说的"先保证积分器没问题"）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 120 边形的鞋带面积 = 0.3·n·R²·sin(2π/n)（相邻顶点叉乘 = 0.6R²sin(2π/n)）</th><td>实测 0.3323543 公认 0.3323543 绝对差 1.11e-16（相对 3.34e-16） 判据 1.000e-14 n=120 R=0.42 · 实测 0.332354256525190 · 椭圆闭式 0.6πR²=0.332506166455944</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 弦近似：多边形面积 / 椭圆面积 = n·sin(2π/n)/(2π)</th><td>实测 0.9995431 公认 0.9995431 绝对差 2.22e-16（相对 2.22e-16） 判据 1.000e-14 实测 0.999543136501 —— 讲义说"教师自己也不是 1.000000"，这就是那部分</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 页面 m3 的"教师/初值"面积比 vs 本 harness 自己演化的 120 步</th><td>实测 1.621e-7 参照 0.000e+0 绝对差 1.62e-7 判据 2.000e-6 另算 0.99519316 页面 0.995193（页面打 6 位有效数字 ⇒ 相对地板 2e-6）· 弦近似 0.999543</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 4</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c5">
+        <summary><b>第 5 章</b><span class="claim-count">13 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 5 章 · μ=0 的混合密度熵 = 标准正态熵 ½ln(2πe)（同一段求积代码的自查）</th><td>实测 1.418939 公认 1.418939 绝对差 2.00e-15（相对 1.41e-15） 判据 1.000e-12 网格 6001 点 / [−14,14] 实测 1.41893853320467 闭式 1.41893853320467</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 引擎常量 ML.stdNormalEntropy 就是 ½ln(2πe) 的定义值</th><td>实测 1.418939 公认 1.418939 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0 engine.js 里写成 0.5*Math.log(2*Math.PI*Math.E) = 1.4189385332046727</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · μ=2 的混合熵：本 harness 的 6001 点 vs 12001 点求积（同一量的另一档网格；μ=2 没有闭式 ⇒ 参照）</th><td>实测 4.885e-15 参照 0.000e+0 绝对差 4.88e-15 判据 1.000e-11 两档网格差 4.88e-15 H(μ=2)=2.05165872694 H(μ=0)=1.41893853（只有 μ=0 那端有闭式，见上一条）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · ρ=0.6 的相关高斯熵：二维网格求积 vs 闭式 1+ln2π+½ln(1−ρ²)</th><td>实测 2.614734 公认 2.614734 绝对差 1.19e-13（相对 4.57e-14） 判据 1.000e-9 det Σ=1−ρ²=0.64 · 301² 复合梯形 · 闭式 2.6147335150951</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 一维平面流的 ∫p dx = 1（p=N(f)·f′ 由换元定理按构造归一，与训练无关）</th><td>实测 1 公认 1 绝对差 2.78e-15（相对 2.78e-15） 判据 1.000e-12 参数 P=[0.9, −1.4, 0.35] · 8001 点矩形求积 实测 0.9999999999999972</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 引擎的磁带 −log p(z) 对表闭式 ½x²+½ln2π−ln f′（z=1.3、P=[0.9,−1.4,0.35]）</th><td>实测 1.827254 公认 1.827254 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-14 常数用错一维/二维版本会整体偏 0.9189（讲义点名的坑）· 实测 1.82725449460358 闭式 1.82725449460358</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 平面流的参数梯度：磁带反向模式 vs 逐参数中心差分（h=1e-6，P=3）</th><td>实测 1.162e-10 参照 0.000e+0 绝对差 1.16e-10 判据 1.000e-9 max|Δ| = 1.162e-10 AD = [0.134809794, -0.027729069, 0.240352957]（差的仍是第 1 章那条差分地板）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 同一条 NLL 对数据坐标 z 的导数：磁带 vs 差分</th><td>实测 3.819e-11 参照 0.000e+0 绝对差 3.82e-11 判据 1.000e-9 AD 0.607965262949 差分 0.607965262911（∂/∂z 的闭式 = f·f′ + …，此处用差分量）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 仿射耦合层的闭式逆：max|coupInv(coupMap(z)) − z|（双射的定义性质，理想 0）</th><td>实测 4.441e-16 公认 0.000e+0 绝对差 4.44e-16 判据 1.000e-12 6 个潜变量点 · 逆是手推的：z₂=(u₂−t₂(u₁))e^{−s₂(u₁)}，z₁=(u₁−t₁(z₂))e^{−s₁(z₂)}</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 二维耦合流的 ∫p dz = 1（P 全 0 ⇒ 映射退化成恒等，这一档专门盯 ln2π 这个二维归一化常数）</th><td>实测 1 公认 1 绝对差 6.10e-12（相对 6.10e-12） 判据 1.000e-11 161² 复合梯形 / [−7,7]² 实测 0.99999999999390 写成½ln2π 会得 0.398942（讲义点名的坑）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 非平凡参数的耦合流同样按构造归一：∫p dz = 1（301² / [−14,14]²）</th><td>实测 0.9999993 公认 1 绝对差 7.25e-7（相对 7.25e-7） 判据 2.000e-6 实测 0.999999275246 · 盒子截断是唯一残差（同一 P 用 161²/[−7,7] 只得 0.999095090648，页面 m1 的格子够不着强拉伸的参数档）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 页面 m1 打印的 ∫p 读数就是 1（换元定理的归一化，默认档 P=[0,0,0] 即恒等映射）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 5.000e-7 页面 1.000000 本 harness 同网格另算 1.00000000（页面打 6 位小数 ⇒ 舍入地板 5e-7）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 页面 m2 的目标熵 H vs 本 harness 的网格求积（μ=2）</th><td>实测 2.731e-7 参照 0.000e+0 绝对差 2.73e-7 判据 5.000e-7 页面 2.051659 另算 2.05165873 · ρ 档切到 which=1 时应为 1+ln2π+½ln(1−ρ²)=2.614734</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js ML 5</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      </div>
+    </section>
+
+
+  </main>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

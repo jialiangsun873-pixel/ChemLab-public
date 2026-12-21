@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMD Lab · 方向性：给边界补上 p 函数</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="13">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">p 型伪键 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（AM.erf / AM.jacobi / AM.Dimer / AM.QMMM / AM.plot / 绘图）
+一般 s+p 高斯基组与伪键：engine.js（AM.PB：ov / kin / velec + ovx / kinx / velex / fGS（p 的 Hessian 与 u=0 级数分支）/ solve（Löwdin+Jacobi）/ energy / move / rotZ / rotY / mulM）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="A–B–C 角度模型实景（QM 键、边界虚线、link 上 p 的轴与节面、ρ(x) 剖面）、四格能量分项、八条读数、τ(ψ) 力矩曲线"></canvas></div>
+        <div class="controls"><div class="control"><label>补法（0 完整 · 1 切键 · 2 link s · 3 link sp 沿键 · 4 轴冻结 · 5 ghost p） <output id="gearValue"></output></label><input id="gear" type="range" min="0" max="5" step="1" value="3"></div><div class="control"><label>键角 ∠ABC（度） <output id="psiValue"></output></label><input id="psi" type="range" min="50" max="180" step="1" value="110"></div><div class="control"><label>QM 键长 R_AB (a₀) <output id="RValue"></output></label><input id="R" type="range" min="1.3" max="3" step="0.01" value="1.9"></div><div class="control"><label>p 指数 α_p <output id="alValue"></output></label><input id="al" type="range" min="0.06" max="0.9" step="0.02" value="0.2"></div><div class="control"><label>轴冻结在 ψ₀（度，仅第 4 档用） <output id="tiltValue"></output></label><input id="tilt" type="range" min="50" max="180" step="1" value="50"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>档位、基函数、线性相关与对完整档的差</span><strong id="m1">—</strong></div><div class="metric"><span>角度账：力矩、刚度与"窗口里没有弯曲井"</span><strong id="m2">—</strong></div><div class="metric"><span>方向的价格：σ–π 劈裂与 cos²γ 律属于哪一层</span><strong id="m3">—</strong></div><div class="metric"><span>不变性账与 s-only 回归</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="300" role="img" aria-label="上左：六档 E(ψ) 对照；上右：两中心 p 的 E(γ) 实测与 cos²γ 定律；下左：σ–π 劈裂 vs α_p；下右：变分阶梯逐级收益"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261011A"></script><script src="chapters-c.js?v=20261011A"></script><script src="chapters-d.js?v=20261011A"></script><script src="chapters-e.js?v=20261011A"></script><script src="chapters-f.js?v=20261011A"></script><script src="chapters-g.js?v=20261011A"></script><script src="chapters-h.js?v=20261011A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

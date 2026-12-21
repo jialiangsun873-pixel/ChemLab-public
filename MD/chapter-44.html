@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MD Lab · 结课项目：与真实软件对照</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="44">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">研究级扩展实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：chapter.js　·　参考端三步：ch44_shared_state.js → ch44_reference_openmm.py → ch44_make_reference.js</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 跑对照</button><button id="stepBtn">单步推进</button><button id="resetBtn">重置体系</button><button id="reportBtn">导出结课报告</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" style="aspect-ratio: 1" role="img" aria-label="可旋转的三维周期盒中的 Lennard-Jones 液体，原子按受力、动能或配位壳层着色，叠加截断球壳与选中原子的分项账本，底部是四条对照腿的进度条"></canvas></div>
+        <div class="controls">
+          <div class="control"><label>时间步 Δt (τ) <output id="dtValue">0.002</output></label><input id="dt" type="range" min="0.0005" max="0.004" step="0.0005" value="0.002"></div>
+          <div class="control"><label>温度 T (ε/k_B) <output id="temperatureValue">0.80</output></label><input id="temperature" type="range" min="0.4" max="1.4" step="0.05" value="0.8"></div>
+          <div class="control"><label>截断半径 r_c (σ) <output id="cutoffValue">2.5</output></label><input id="cutoff" type="range" min="1.5" max="3" step="0.1" value="2.5"></div>
+          <div class="control"><label>数密度 ρ (σ⁻³) <output id="dampingValue">0.75</output></label><input id="damping" type="range" min="0.4" max="1" step="0.05" value="0.75"></div>
+          <div class="control"><label>力定律 <output id="beadsValue">shifted-force</output></label><input id="beads" type="range" min="0" max="1" step="1" value="1"></div>
+          <div class="control"><label>重建初态用的随机种子 <output id="seedValue">20260921</output></label><input id="seed" type="range" min="1" max="99999999" step="1" value="20260921"></div>
+        </div>
+        <p id="unitsNote" class="lab-caption">单位约定：σ=1 nm、ε=1 kJ/mol、m=1 Da ⇒ τ=1.00000 ps；拖动画布旋转三维盒，点击原子看它的受力与动能账本。</p>
+        <details id="reportPanel" class="params-panel">
+          <summary>结课报告（Markdown 报告 / 机器可读实验记录 JSON，随滑块实时更新）</summary>
+          <textarea id="reportText" rows="16" spellcheck="false" readonly aria-label="当前协议下生成的结课实验报告或 mdlab.experiment/1 实验记录 JSON"></textarea>
+        </details>
+        <div id="metrics" class="metrics"><div class="metric"><span>力层最大相对偏差</span><strong id="stepMetric">—</strong></div><div class="metric"><span>初态总能量 |ΔE(0)|</span><strong id="energyMetric">—</strong></div><div class="metric"><span>统计层最大 |z|</span><strong id="tempMetric">—</strong></div><div class="metric"><span>账目 通过/可比/总</span><strong id="speedMetric">—</strong></div></div>
+        <canvas id="chartCanvas" role="img" aria-label="左侧是当前对照腿的图：探针腿画两条力定律的五项残差，NVE 腿画两种时间格点约定下的能量漂移，NVT 腿画分块均值与误差棒，扩散腿画多原点 MSD 与拟合窗；右侧是九项账目的通过表"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="../_graphics.js?v=20261220B"></script>
+<script src="chapter.js?v=20261220D"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

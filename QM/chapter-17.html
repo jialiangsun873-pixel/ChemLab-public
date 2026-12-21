@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QM Lab · Ehrenfest 动力学：核在量子力场里走路</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="practice.css?v=20261220B"><link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="17">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">研究级扩展实验页面 · 与 MD Lab 握手</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（RK4 自实现 / 绘图 / 历史曲线）
+二能级电子 ĥ(R)=ε(R)σ₀+τ(R)σₓ：由第 7 章解析 LCAO 沿 R 构造
+电子薛定谔方程 + 核牛顿方程同步 RK4：chapters-b.js 第 17 章</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="成键与反键势能面、核位置标记与两原子布居气泡"></canvas></div>
+        <div class="controls"><div class="control"><label>电子初态角 θ <output id="thetaValue">θ = -0.79</output></label><input id="theta" type="range" min="-1.57" max="1.57" step="0.01" value="-0.79"></div><div class="control"><label>RK4 步长 dt <output id="dtValue">0.050</output></label><input id="dt" type="range" min="0.01" max="0.2" step="0.01" value="0.05"></div><div class="control"><label>核质量 M/mₑ <output id="massValue">918</output></label><input id="mass" type="range" min="100" max="2000" step="50" value="918"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>时间 t (a.u.)</span><strong id="m1">—</strong></div><div class="metric"><span>左原子布居 ρL</span><strong id="m2">—</strong></div><div class="metric"><span>总能量 E</span><strong id="m3">—</strong></div><div class="metric"><span>能量漂移 |ΔE/E|</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="170" role="img" aria-label="总能量与核间距随时间演化曲线"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220C"></script><script src="chapters-b.js?v=20261220A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_line-notes.js?v=20261220B"></script><script src="practice.js?v=20261220D"></script><script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

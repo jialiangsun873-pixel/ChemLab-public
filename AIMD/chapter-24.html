@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMD Lab · 一遍递推的账：Gelfand–Yaglom 行列式、Morse 指数与前置因子</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="24">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">行列式、零模与那条负模 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（AM.plot / AM.frame / AM.RP.a·b·parRate / AM.jacobi）
+本章新增两套量具，全部是"同一遍递推的副产品"：
+  AM.GY.ringShot(diag, off) —— 2×2 转移矩阵连乘（带缩放），同时交出 ln|det_ring|、ln|det_open|、ln|per|、sgnOpen、sgnPer
+    与 nZD（交错符号变号数＝Dirichlet 侧的 Morse 指数）；det_ring＝off^P·(TrMon－2(－1)^P)，那个 (－1)^P 在奇偶 P 之间翻面；
+  AM.GY.detPrime(diag, off, {u,uu}) —— 谱上去掉最小本征值 对 增广矩阵 −det[[H,u],[uᵗ,0]]/(uᵗu) 两条路各自算 ln|det′|，
+    并把负主元数 nNeg 与尺度 smax 一起交出来（惯性指数必须按尺度归一判，不能判符号）；
+  AM.BN —— 亚稳立方势的热 bounce：pair（转折点，二分精修到机器精度）、half/act（β 与相面积，复合 Simpson＋端点洛必达极限）、
+    orbit（dθ/dτ＝√(2g) 的定步长 RK4，把平方根奇点用 x＝m＋h·sinθ 解析掉）
+对照通路（不是本章的账，但本章处处拿它打假）：AM.GY.tri 三对角主元递推、AM.GY.ring 矩阵行列式引理、AM.GY.ringFlat Fourier 乘积、AM.GY.dense/denseOpen＋AM.jacobi 本征值
+本章不做的事：负模那条方向的解析延拓（Langer/Mermin 的 prescription）、集体坐标的测度因子、绝对速率的 s⁻¹ 换算、多维轨道族</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="400" role="img" aria-label="上横条：本档阶梯进度；上左：当前 (势, β, P) 下各条通路给出的 ln|det| 读数差（蓝＝射击对高斯消元、黄＝引理对射击、红虚＝主元对高斯消元）；上右：同一次遍历的两个因子 ln|det_open| 与 ln|per|，外加本档的 Morse 指数三本账"></canvas></div>
+        <div class="controls"><div class="control"><label>档（0 三通路互检 · 1 两个零点 · 2 标定 parRate · 3 热 bounce 轨道族 · 4 零模与 det′） <output id="modValue"></output></label><input id="mod" type="range" min="0" max="4" step="1" value="0"></div><div class="control"><label>β 阶梯位置（0→15 对应 β＝0.6→6.6） <output id="btValue"></output></label><input id="bt" type="range" min="0" max="15" step="1" value="6"></div><div class="control"><label>珠子数 P 的阶梯位置（0→7 对应 P＝16→192） <output id="PPValue"></output></label><input id="PP" type="range" min="0" max="7" step="1" value="5"></div><div class="control"><label>垒顶频率 ω‡（= 0.4 + v·0.1） <output id="wBValue"></output></label><input id="wB" type="range" min="0" max="10" step="1" value="4"></div><div class="control"><label>阱频 ω₀（= 0.6 + v·0.1） <output id="w0Value"></output></label><input id="w0" type="range" min="0" max="14" step="1" value="3"></div><div class="control"><label>bounce 能量 V₀/ΔV（阶梯 0→7 对应 0.002→0.999） <output id="ffValue"></output></label><input id="ff" type="range" min="0" max="7" step="1" value="1"></div><div class="control"><label>势（0 抛物垒常曲率 · 1 亚稳立方热 bounce） <output id="kindValue"></output></label><input id="kind" type="range" min="0" max="1" step="1" value="1"></div></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>本档第一条账</span><strong id="m1">—</strong></div><div class="metric"><span>第二条账</span><strong id="m2">—</strong></div><div class="metric"><span>第三条账（谁的判断）</span><strong id="m3">—</strong></div><div class="metric"><span>代价与口径</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="300" role="img" aria-label="四格随档位变：档 0＝环 det 两条路／通路差随 β／开口 det 穿零／交错零点计数；档 1＝ln|det_open|、ln|per|、ln|det_ring| 三条随 β／比值＝同一遍两个末值之商／引理塌掉的那一区／两个零点的实测位置对格点值；档 2＝ln[β·parRate] 对行列式组合／恒等式残差／κ＝β·parRate 对 TST 线／sinh 与 sin 两条；档 3＝β−2π/ω‡（对数轴）／S_b、S_E 与 WKB 的 S₀／轨道 x(τ)／β 对 ln(1/V₀) 的低温尾；档 4＝ln|per| 抬掉 2ln2·log₂P 之后应当平／det′ 两条通路之差随 P／物理谱 Λ 最低四支／族场当作负模的 ansatz 体检（Rayleigh 商、残差比）"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261011A"></script><script src="chapters-c.js?v=20261011A"></script><script src="chapters-d.js?v=20261011A"></script><script src="chapters-e.js?v=20261011A"></script><script src="chapters-f.js?v=20261011A"></script><script src="chapters-g.js?v=20261011A"></script><script src="chapters-h.js?v=20261011A"></script><script src="chapters-i.js?v=20261011A"></script><script src="chapters-j.js?v=20261011A"></script><script src="chapters-k.js?v=20261011A"></script><script src="chapters-l.js?v=20261011A"></script><script src="chapters-m.js?v=20261011A"></script><script src="chapters-n.js?v=20261011A"></script><script src="chapters-o.js?v=20261011A"></script><script src="chapters-p.js?v=20261011A"></script><script src="chapters-q.js?v=20261011A"></script><script src="chapters-r.js?v=20261011A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

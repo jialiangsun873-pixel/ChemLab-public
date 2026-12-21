@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AIMD Lab · 方法分层：动力学路线、恒温器与采样器选择表</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body>
+  <main class="topic-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">DYNAMICS · THERMOSTAT · SAMPLER</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="topic-hero">
+      <div>
+        <div class="eyebrow">三条独立轴 · 一张选择表</div>
+        <h1>一次分子动力学 = 电子怎么算 × 核怎么推进 × 稀有事件怎么采</h1>
+        <p>这三件事常常被混成一个词（"做个 AIMD"），但它们是<b>三个正交的决定</b>：换路线不改恒温器的账，换恒温器不改采样器的账。本页把本站十三章里已经量过的每一条都放回它该在的那一层——每个格子里的数都是站内某章的实算结果，能自己按出来，不是从综述里抄的分类。凡本站没实现或答不了的，明写。</p>
+      </div>
+      <div class="topic-hero-actions">
+        <a class="topic-action primary" href="anchor-board.html">全课 108 项数值账本</a>
+        <a class="topic-action" href="chapter-14.html">回第 14 章（软件对照台）</a>
+      </div>
+    </header>
+
+    <section class="topic-principles" aria-label="选型三原则">
+      <div><span>01 电子那一层在不在</span><strong>先问"力从哪来"</strong><p>BO（每步现算）→ CP（把电子当动力学变量）→ 拟合面 / ML 势（不现算）→ QM/MM（只在一小块现算）。同一台积分器在这四条路上代价差 3–6 个数量级，而<b>失效模式完全不同</b>：BO 坏在电子没收敛，CP 坏在假想质量选小，拟合势坏在外推没有定理。</p></div>
+      <div><span>02 守恒什么、破坏什么</span><strong>没有免费的恒温器</strong><p>Verlet 保辛结构、能量漂移按 dt² 收（本站实测比 4.07/4.03/4.03）；Nosé–Hoover 守恒的是<b>虚时 H'</b>，真实时间下不守恒；CSVR/Bussi 与 Langevin 直接把动量交出去（本站 ΔP 从 2.4×10⁻⁷ 跳到 3.4）。选恒温器=选你要放弃哪条守恒律。</p></div>
+      <div><span>03 有效样本数</span><strong>温度对 ≠ 采样够</strong><p>阈值该由 n_eff=(时长/τ)×池化分量数 定，相对标准误 √(2/n_eff)。本站γ=0.05 只跑 3 个 τ_p 时，同一份逐位正确的代码读出 <b>165.0 K</b>（设定 253）；NH 单自由度"温度对"而四阶矩 <b>1.52</b>（麦克斯韦该 3）。</p></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">METHOD LANE</div><h2>十条路线：谁在传播电子、谁在传播核</h2></div><p>按"电子自由度是否被显式传播"与"核是否被量子化"分组。虚线框=本站亲手实现、有数值锚点、能自己按出来的；没有虚线的两张（机器学习势、Ehrenfest）只给地图与风险，不给数——它们分别属于 ML 站与 QM 站第 17 章。</p></div>
+      <div class="topic-filters" role="group" aria-label="按类别筛选">
+        <button class="topic-filter active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="topic-filter" data-filter="electronic" aria-pressed="false">现算电子</button>
+        <button class="topic-filter" data-filter="fitted" aria-pressed="false">不现算电子</button>
+        <button class="topic-filter" data-filter="nuclearq" aria-pressed="false">核量子效应</button>
+        <button class="topic-filter" data-filter="multilevel" aria-pressed="false">多尺度</button>
+        <button class="topic-filter" data-filter="sampler" aria-pressed="false">偏置采样</button>
+      </div>
+      <div class="algorithm-lane">
+        <article class="topic-panel algorithm-card" data-category="electronic" style="border-style:dashed">
+          <div class="topic-index">第 2·3·4 章</div><h3>Born–Oppenheimer（on-the-fly）</h3>
+          <p class="topic-lead">每步解一次电子基态，力=−∂E/∂R。本站把它做到闭式：一个电子、一组高斯基、三条力互相验证。</p>
+          <dl><dt>体检</dt><dd>数值梯度 vs Hellmann–Feynman vs 含 Pulay 的全：6.13×10⁻⁸ 对表</dd><dt>代价</dt><dd>每步一次电子求解（本站 4.7 μs，真软件是它的一万倍以上）</dd><dt>失效</dt><dd>SCF 不收敛时力与能量不同源；金属/小隙需 smearing</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="electronic" style="border-style:dashed">
+          <div class="topic-index">第 6 章</div><h3>Car–Parrinello</h3>
+          <p class="topic-lead">给电子加假想质量 μ，把极小化换成传播。省掉每步收敛，代价是多一个必须守稳的自由度。</p>
+          <dl><dt>实测</dt><dd>μ 的下界由 ω_pe·dt 给；太小时占据数漂移、能量泄漏进电子</dd><dt>绝热判据</dt><dd>ε=⟨占据偏离⟩≡0 是<b>对称性</b>造成的假完美（同核模型 θ=0 是驻点）</dd><dt>软件</dt><dd>QE 的 <code>calculation='cp'</code>，electron_mass 就是这根 μ</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="fitted" style="border-style:dashed">
+          <div class="topic-index">第 1·4 章</div><h3>解析势与拟合面</h3>
+          <p class="topic-lead">先算一张面再插值。本站同时留着两条：闭式面（可微分、可验）与 Morse 拟合（便宜、会在拟合窗外说谎）。</p>
+          <dl><dt>对表</dt><dd>拟合面与闭式面的 Re 差 2.402 vs 2.3991；刚度差在 %量级</dd><dt>失效</dt><dd>窗外外推；把断键区拟出"键长"（第 9 章量到假 Re=3.7158）</dd><dt>用在</dt><dd>参数扫描、教学、长轨迹的骨架</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="electronic">
+          <div class="topic-index">本站未实现 · QM 站第 17 章</div><h3>Ehrenfest（含时轨道、平均场）</h3>
+          <p class="topic-lead">电子态自己含时演化、核受平均场力：非绝热耦合在场的唯一常用路线。本站所有路线都假定"电子永远瞬时基态"，所以这一条<b>只给地图与判据，不给数</b>。</p>
+          <dl><dt>与 BO 的分界</dt><dd>BO = 每步重新极小化；Ehrenfest = 传播占据数，允许布居在态间流动</dd><dt>代价</dt><dd>要轨道耦合 ⟨i|∂_R|j⟩：本站第 6 章的 CP 只在基态附近摆动，走不了这条路</dd><dt>失效</dt><dd>平均场把波包塌成一个：分叉、相干丢失、表面跳跃要靠 SHARC/Newton-X 一类面跳跃</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="fitted">
+          <div class="topic-index">第 14 章 + ML 站</div><h3>机器学习势（snap / gap / mace）</h3>
+          <p class="topic-lead">"不现算电子"的现代版本：拟合 E 与 F 到量子精度，推理比 SCF 便宜几个量级。</p>
+          <dl><dt>本站位置</dt><dd>未实现（属 ML 站第 2·4 章）；对照台只给关键字</dd><dt>风险</dt><dd>力可以不是能量的梯度 ⇒ 守恒律破；外推无保证</dd><dt>必做</dt><dd>留出检验集 + 能量/力分别对账 + 主动学习补区</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="nuclearq" style="border-style:dashed">
+          <div class="topic-index">第 10 章</div><h3>路径积分 MD（P 颗珠子）</h3>
+          <p class="topic-lead">量子配分函数 = 经典环聚合物。本站量过：⟨x²⟩ 按 1/P² 收敛（比值 3.986→4）且只依赖 βω/P（三组参数极差 0.00 %）。</p>
+          <dl><dt>硬账</dt><dd>ln Z_P 行列式 = ω̃_P 闭式到 7×10⁻¹⁵；不稳模档数逐位命中有限-P 闭式</dd><dt>墙</dt><dd>T_c=ω‡/2π=1003.6 K（本模型），有限-P 墙从上方收敛 1006.4→1003.7</dd><dt>失效</dt><dd>实时动力学要 RPMD 的流–流关联；静态一侧等于取 κ=1</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="nuclearq" style="border-style:dashed">
+          <div class="topic-index">第 10 章补充</div><h3>instanton（半经典隧穿）</h3><p class="topic-lead">虚时周期轨道：隧穿指数由作用量给，比在低温下便宜得多，也更容易被误用。</p>
+          <dl><dt>实测</dt><dd>T&gt;T_c 时 s≡βh（&lt;10⁻¹²）；T→0 收到 2S₀（外推 1.00007）；分叉 amp²=(4/3)(β−β_c)/β 对到 1 %</dd><dt>缺口</dt><dd>前置因子的行列式（√n_neg/β 与零模体积）本站未算 ⇒ 只报"比经典快几倍"</dd><dt>软件</dt><dd>i-PI 有相关模块（用前查手册）</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="multilevel" style="border-style:dashed">
+          <div class="topic-index">第 9·11·12·13 章</div><h3>QM/MM 与跨边界的键</h3>
+          <p class="topic-lead">只在你要看的那块现算电子，其余交给点电荷/力场。麻烦全部集中在边界那一圈。</p>
+          <dl><dt>记账</dt><dd>切键丢的恰是共振项 (o−hS)/(1+S)=0.096160 Ha；link 与完整档差 0 个 bit</dd><dt>静电</dt><dd>力学/冻结/自洽三档差 0.06979 Ha；忘删电荷时先坏的是总电荷</dd><dt>排除表</dt><dd>排掉的必须等于 Zq/d（937.7 kJ/mol），排错一个下标给 468.8</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="multilevel" style="border-style:dashed">
+          <div class="topic-index">第 12·13 章</div><h3>伪键轨道与方向性</h3>
+          <p class="topic-lead">边界那半根键用什么函数补：s 是球，说不出方向；p 把方向变成可标价的账。</p>
+          <dl><dt>方向的价格</dt><dd>σ–π 劈裂 4.52→20.45 kJ/mol（随 R）、0.02→28.92（随 α_p）</dd><dt>不变性</dt><dd>轴沿键（协变）刚转 ≤1.7×10⁻¹⁵ Ha；轴写死最大 7.58~31.9 kJ/mol 且<b>会翻符号</b></dd><dt>ghost</dt><dd>只补基不补核 ⇒ 0.00210 Ha 的假阱（纯 BSSE）</dd><dt>缺口</dt><dd>赝势的角动量依赖非局域项（本站只改 Z_L 与 α_p，是纯标量的）</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="sampler" style="border-style:dashed">
+          <div class="topic-index">第 7·8 章</div><h3>约束、偏置与速率理论</h3>
+          <p class="topic-lead">自由能与稀有事件不能靠"跑久一点"：要么加约束/偏置，要么换路径。</p>
+          <dl><dt>恒等式</dt><dd>蓝月亮 dF/dc=Σ∂W/∂x 到 2×10⁻¹⁰；ΔF‡=h 到 10⁻¹⁵</dd><dt>摩擦</dt><dd>Kramers 转角：κ 沿 1/γ 下降；γ 在真软件里是输入不是输出</dd><dt>坑</dt><dd>约束驻点：均匀组态本来就是驻点 ⇒ 必须多初值取最低（本站因此一度把共存窗看成 0）</dd></dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">THERMOSTAT LANE</div><h2>恒温器与系综：每张表都写着"牺牲了什么"</h2></div><p>"温度读数等于设定值"不是验收标准。下面每一行的"本站量到的数"都可以回指定章节按出来。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>接法</th><th>守恒 / 破坏</th><th>测度对不对</th><th>本站量到的数 · 何时用</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">微正则 NVE（Verlet）</th><td>保辛结构；能量漂移 ∝ dt²，动量守恒到机器精度</td><td>长时间下是正确能（等能面遍历是另一问题）</td><td>ΔP=2.4×10⁻⁷、dt 减半漂移比 4.07/4.03/4.03 —— 做基线、做功账对表时一律先用它</td></tr>
+          <tr><th scope="row">Nosé–Hoover（单自由度）</th><td>守恒的是<b>虚时 H'</b>；换回真实时间后能量<b>不守恒</b>（本站用 dt=0.1 的 RK4 参考轨迹验过）</td><td>温度对但<b>不遍历</b></td><td>四阶矩 <b>1.52</b>（麦克斯韦=3）：⟨K⟩精确到 T/2 却给不出正确分布 ⇒ 别用它做与分布有关的量</td></tr>
+          <tr><th scope="row">Nosé 链（NH chain）</th><td>同上，多一层伪热浴</td><td>经验上遍历（无证明）</td><td>生产默认；本站把它当"必须复测四阶矩"的那一档</td></tr>
+          <tr><th scope="row">CSVR / Bussi（精确 OU）</th><td>破坏动量（随机踢），能量要记功 ΔE=ΣW</td><td><b>精确</b>正则（速度一步是精确 OU 链）</td><td>v_n=cⁿv₀ 到 3.3×10⁻¹⁶；16 分量池化给 249.8 K（设定 253）；ΔE−ΣW 残差 3.5×10⁻⁶ ⇒ 推荐</td></tr>
+          <tr><th scope="row">Langevin（摩擦+噪声）</th><td>动量不守恒；能量不守恒（不必记功，浴是隐式的）</td><td>正则，但<b>动力学被摩擦改写</b></td><td>本站 ΔP=3.4（同一段 NVE 是 2.4×10⁻⁷）⇒ 想测输运/扩散就要知道 1/γ 已经进了答案</td></tr>
+          <tr><th scope="row">只摩擦无噪声（γ&gt;0, kT=0）</th><td>耗散：能量单调下降</td><td>不是任何平衡系综</td><td>T_MM 一路掉到 <b>1.1 K</b>、四阶矩冲到 <b>67.97</b> ⇒ 用来做"冷却/退火"，不要用来做测温</td></tr>
+          <tr><th scope="row">速度重标度</th><td>强行设 ⟨K⟩</td><td><b>不是正则</b>（分布被压扁）</td><td>本站只当"把温度数字调对"的反面教材用；它能让自洽检查全绿而系综是错的</td></tr>
+          <tr><th scope="row">恒温器的作用域（只热 MM / 全体）</th><td>不破坏守恒，但改变能量去哪</td><td>被研究自由度可能<b>根本没热</b></td><td>只热环境 2.9 ps 后键只拿到均分的 <b>10.2 %</b>（12 种子 1.2–4.9 %），换"全体"给 0.938 ⇒ 差 9 倍</td></tr>
+          <tr><th scope="row">珠环恒温（PRP/CRP 一族）</th><td>必须同时正确热各模</td><td>W 与 Φ=W/β 两套标度不可混</td><td>混用的症状极难猜：<b>动能完全正确、位形期望按 β 冷掉</b>（本站实测小 800 倍）⇒ 动能与弹簧能两条均分都要测</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">SAMPLER LANE</div><h2>采样器：要量的量决定方法，不是预算决定方法</h2></div><p>"跑得更久"只在少数行里是解药。每行都给了本站能复算的收敛判据。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>目标量</th><th>该用的做法</th><th>收敛判据（本站实算）</th><th>成本随谁涨</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">平衡构型分布</th><td>NVE 基线 + CSVR；先看遍历再看时长</td><td>四阶矩→3；构型直方图与独立路（转移矩阵谱）对表</td><td>∝ 自时间 / τ_int（本站：3 个 τ_p 就 −35 %）</td></tr>
+          <tr><th scope="row">自由能面 PMF</th><td>蓝月亮约束、umbrella+WHAM、metadynamics</td><td>蓝月亮恒等式两边到 2×10⁻¹⁰；换 CV 与换初值都要重算</td><td>∝ CV 数与壁垒高度；bias 因子不是免费午餐</td></tr>
+          <tr><th scope="row">速率 k(T)</th><td>TST + 量子修正（instanton / RPMD）+ Kramers 记摩擦</td><td>静态一侧只给 e^{−βΔF‡}；严格速率要实时流–流关联（κ(T)）</td><td>instanton 便宜得多；实时 RPMD 要长轨迹</td></tr>
+          <tr><th scope="row">稀有事件 / 首通</th><td>路径（string/NEB）、前通流量、分叉树</td><td>鞍点分类对 P 极敏感（本站 P≥80 才不骗人）；指前因子仍需 Hessian</td><td>∝ e^{βΔΩ}；一阶相变还需体积扫描（MC 站第 8 章）</td></tr>
+          <tr><th scope="row">能垒很高的玻璃/蛋白</th><td>REMD / 平行回火（MC 站第 6 章）</td><td><b>同算力配平</b>后比较（本站量到"没有一列赢过单链"）</td><td>∝ 副本数 × 温度窗覆盖</td></tr>
+          <tr><th scope="row">输运系数（η、D、κ）</th><td>Green–Kubo 自相关（CFD/MD 站）</td><td>需要周期盒 + 长轨迹 + 自相关误差分析；<b>第 15 章已把笼子换成周期盒</b>（⇒ 谱、群速、回声、键流全都可测）</td><td>第 15 章五档实测：谐振盒里总键流是严格运动常数（漂移 2×10⁻¹³）⇒ κ∝τ <b>是守恒律不是事故</b>；开基座仍弹道 ⇒ <b>可积性才是主犯</b>；非谐+泄动量才转弯（标度 1.00→0.19、C(τ_max)/C(0) 变负）。仍<b>不报平台值与渐近指数</b>：窗口只有 3600 步，一维动量守恒链的发散指数属 FPU/非线性流体力学那一整条线</td></tr>
+          <tr><th scope="row">振动谱与线型（χ″(ω)）</th><td>从 C(t) 反演：截断余弦／非负最小二乘＋平滑先验（第 18 章）</td><td>正向是恒等式（两种权重之比逐点 4.4×10⁻¹⁶），反向只剩三件依赖：<b>窗 T 给 π/T 的地板、非负给稀疏尖峰、先验给线宽</b>；细致平衡只管非对称序谱，对称序谱是它两侧之和 ⇒ 偶函数</td><td>加长窗按 1/P² 那一类账变贵；先验的账单落在数据残差上（λ 涨八个量级 ⇒ 残差从 3×10⁻¹⁰ 涨到 0.5），所以本站<b>不报"提取的绝对线宽"</b></td></tr>
+          <tr><th scope="row">带约束的后验（非负谱、单峰约束）</th><td>截断高斯：<b>白化 hit-and-run</b>（G＝L⁻ᵀ 把 κ~10¹³ 的精度阵变成各向同性），或退一步只报<b>作用面上的条件高斯</b>（第 22 章）；要"体积"本身则换分解，见下一行</td><td>控制档必须逐位退回无约束解析值：均值比 1.0006、sd 比 1.02、<b>ρ₁ 0.9848 对理论 1−1/p＝0.98214</b> ⇒ n_eff 对 n/(2p−1)；恒等式"Schur 条件均值＝面 MAP 自由坐标"对表到 6×10⁻⁴</td><td><b>白化消掉条件数，消不掉维度</b>：一个独立样本要 2p−1≈111 步；再加 S≥0 之后随机方向截面只剩 <b>1.24×10⁻³ 个 σ</b> ⇒ 截断后验的精确抽样在本页预算下不可行，成本 ∝ (2p−1)×n_eff÷截面²</td></tr>
+          <tr><th scope="row">绝对速率的前置因子（"e^{−S} 前面那个数是谁"）</th><td><b>一遍递推给三个数</b>：环 Hessian 的三对角递推顺手记 2×2 转移矩阵 Mon ⇒ det_open＝off^P·Mon[0][0]、det_ring＝off^P·(TrMon−2(−1)^P)、Morse 指数＝Mon[0][0] 的交错符号变号数（第 24 章，Gelfand–Yaglom 的离散版）</td><td>量具自己先与三条独立通路逐位（高斯消元／主元递推／Fourier 乘积，20 组里 max 差 2.8×10⁻¹⁴）；再拿抛物垒这条<b>已知闭式</b>当锚：行列式组合必须以零可调常数复现 β·parRate（实测残差 10⁻⁸～10⁻⁴ nats）</td><td><b>通路的定义域是被量的，不是被假设的</b>：凡"除以开口 det"的公式一律到共轭点 βω‡＝πP/(P+1) 为止（越过就差 3.3～5.0 nats，且不抛异常）；鞍点上 det 本身被零模吃掉（ln|per| 每翻倍一档掉 2ln2）⇒ 只能带撇，指数要连着边界条件报（抛物垒闭环 0→1、走满一圈的 bounce 2→1）</td></tr>
+        <tr><th scope="row">高斯象限概率（"这约束同时成立的概率是几"）</th><td><b>逐坐标条件连乘</b>（Genz 式）：R＝D⁻¹ΣD⁻¹ 取 Cholesky，逐坐标截断当提议 ⇒ P＝E_Q[Π_j Q(a_j)]，不做近似；配上不依赖收敛的<b>认证下界 max W/n</b> 与子集<b>上界</b>（第 23 章）</td><td>必须先在有闭式的地方量它自己：p＝2 对 1/4＋arcsin(ρ)/2π（ρ＝0.3 差 3.2×10⁻⁵ nats）、p＝3 对二重求积（最大差 1.4×10⁻³）、ρ＝0 时 <b>cv 恰为 0</b>（坐标解耦）</td><td><b>顺序＝量程</b>：同一预算下「最大主元」的 cv≤3 撑到 p＝36（lnP ≤ −22.28）而"最安全的先走"只到 p＝20；到 56 维 cv 恒等于 √n、n_eff≈1 ⇒ 只剩两条界，区间 [−208.1, −22.28]；成本 ∝ n×p²／n_eff，且深尾要打表 lnQ（A&S 的 Φ 在 x＝12 已经是 0）</td></tr>
+          <tr><th scope="row">"降维"这件事有两种，只有一种买得起（对角＋低秩 对 换子集）</th><td><b>先分清度量</b>：同一个后验协方差，在<b>先验</b>度量里是"对角减去秩 6 的半正定项"（Woodbury 那一行），在<b>相关</b>度量（＝约束 live 的那组坐标）里是 I−R＝52 支负本征值；恒等式 tr(I−R)≡0 说"只留正支"扔掉的与留下的一样多。⇒ 分离变量那类降维要的是"对角<b>加上</b>低秩"，本站这题拿不到；杠杆无一为零、Cholesky 下三角全非零 ⇒ 也没有自由因子。<b>于是唯一能动的货币是选哪几个格子</b>（第 26 章量到：自然序 16 格第一次把两条界做到 p＝16，而"按杠杆排序"这把新尺子两头都不占）</td><td>先问低秩在哪个度量里、事件在哪个坐标系里对齐；两问都过了再谈省下的维数</td></tr>
+          <tr><th scope="row">同一道题的认证版（"能不能不给读数、给一条定理"）</th><td><b>换积分坐标再做区间算术</b>：把条件连乘写成 (0,1)^p 上的积分（u 上是均匀测度 ⇒ 盒子体积＝Π 边长、深尾不需截断），每台盒子用单调映射得 [min,max] ΣlnQ，best-first 递归二分 ⇒ Σv·e^{glo} ≤ P ≤ Σv·e^{ghi}（第 25 章，`AM.BX`）</td><td>两条与物理无关的自检先行：随机取盒内点按定义重算被积函数必须落在区间内（6604 点零违例）、活盒子必须恰好铺满单位立方体（Σv−1＝8.9×10⁻¹⁶）；再拿闭式与二重求积当外部裁判</td><td><b>便宜的是读数，贵的是证明</b>：p＝8 同一档上认证宽度 4.47 nats 对蒙特卡洛 se 0.001（四千倍）；下界一侧有组合硬上限——认证盒体积 ≤ 2^{−p} ⇒ 覆盖率 ≤ (刀数＋1)·2^{−p}，实测 p＝12 起下界直接不存在，而宽度只按 盒^{−0.3} 收缩 ⇒ 换到 56 维这条路买不起，能带走的只有 p≤4 的区间与一条 −14.2 的上界定理</td></tr>
+        <tr><th scope="row">同一道题的第三种货币（"要位数、要陈述、还是要均值"）</th><td><b>逐维递归求积</b>：把条件连乘那条递推 B_j＝(ν_j−Σ_{k&lt;j}L_jk z_k)/L_jj 里的"抽 z"换成"积 z"——每层先把上端质量 Φ(B) 提出去，剩下的一维有限区间用高斯-勒让德（结点走 Golub–Welsch），同一块板上算 K 与 2K 两把、差进 tol 才收手（第 27 章，`AM.QR`）</td><td>真值塔要有<b>结构不同</b>的两条通路才立得住：递推 对 面板化直接求积（不做比值替换、不碰反函数）在 p＝2/3/4 互差 ≤1.7×10⁻¹¹，p＝2、h＝0 另对 Sheppard 闭式差 1.5×10⁻¹⁰，且每个读数都落在 25 章<b>同一格子集</b>的夹逼里</td><td><b>位数买得到，界买不到</b>：tol＝10⁻⁴ 下逐维倍率 105／40.9／26.2 ⇒ 底数 48 ⇒ p＝12 要 1.6×10¹⁹ 叶（本站实测 3.3×10⁶ 叶/秒＝15 万年）；反面是"每层只放一块板"时 K＝6 差 0.13 nats 而<b>它不报错</b>。有了确定性真值轴，MC 的误差棒才第一次被当尺子校：五种子跨度＝2.7 个自报 se、多种子平均偏 0.9 个 se</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="topic-section two-column-topic">
+      <div>
+        <div class="eyebrow">FIVE QUESTIONS</div><h2>五个问题把方法定下来</h2>
+        <div class="placement-list">
+          <div><b>① 力从哪来？</b><p>闭式/解析（第 2 章）｜现算电子（第 4 章 BO、第 6 章 CP）｜拟合面/ML（第 4 章、ML 站）｜只在一小块现算（第 9/12/13 章）</p></div>
+          <div><b>② 核要不要量子化？</b><p>θ_vib=ħω/k_B 与 T 比大小：本站 3151 K vs 253 K ⇒ 经典键只有零点能的 16 %；要隧穿就上第 10 章的 P 或 instanton</p></div>
+          <div><b>③ 要看速率还是轨迹？</b><p>速率→鞍点/路径 + TST（第 8、10 章）；轨迹→先定恒温器（本页中栏）再看 τ_int</p></div>
+          <div><b>④ 自由度会不会被热到？</b><p>第 11 章那条：接法只热环境时键拿到均分的 10 %；"浴在工作"与"被研究自由度热了"是两件事</p></div>
+          <div><b>⑤ 边界与守恒？</b><p>ΣF、Στ、ΔP 三条先立（第 9/11/12/13 章）；任何"从某个方向量出来"的构造（link 摆位、约束、壁）都要单查旋转那一半</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">COURSE PLACEMENT</div><h2>本站哪几章、姊妹站哪几章</h2>
+        <table class="decision-table"><tbody>
+          <tr><th>电子传播 / 假想质量</th><td><a href="chapter-04.html">第 4 章 BO</a> · <a href="chapter-06.html">第 6 章 CP</a> — 电子结构本体在 <a href="../QM/index.html">QM 站</a>（第 14/20 章：高斯基与基组阶梯）</td></tr>
+          <tr><th>积分器与守恒</th><td><a href="chapter-01.html">第 1 章解剖台</a> — 辛几何与长时间行为的完整版在 <a href="../MD/index.html">MD 站</a></td></tr>
+          <tr><th>恒温器与系综</th><td><a href="chapter-05.html">第 5 章</a> · <a href="chapter-11.html">第 11 章（多体 + OU）</a> — Langevin/摩擦+噪声在第 16 章、精确 OU 与 Bussi 在 <a href="../MD/chapter-38.html">MD 站第 38 章</a></td></tr>
+          <tr><th>自由能与稀有事件</th><td><a href="chapter-07.html">第 7 章蓝月亮</a> · <a href="chapter-08.html">第 8 章 TST/Kramers</a> — 回火、1/g(E)、首通时间见 <a href="../MC/index.html">MC 站第 5–8 章</a></td></tr>
+          <tr><th>核量子 / 隧穿</th><td><a href="chapter-10.html">第 10 章（三格：收敛、平台、平均力）</a> — 路径积分核的完整版在 MD 站后半程</td></tr>
+          <tr><th>边界：QM/MM 与伪键</th><td><a href="chapter-09.html">第 9 章</a> · <a href="chapter-12.html">第 12 章</a> · <a href="chapter-13.html">第 13 章</a> — 势能面拟合与主动学习在 <a href="../ML/index.html">ML 站</a></td></tr>
+          <tr><th>软件对照</th><td><a href="chapter-14.html">第 14 章毕业桥</a>（CP2K / QE / LAMMPS / OpenMM 的方言与单位尺）</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <section class="topic-next"><div><div class="eyebrow">NEXT BUILD</div><h2>把三条轴各拨一格，看哪条账先崩</h2><p>建议实验（都在站内，几分钟能跑完）：<b>一、路线轴</b>——第 6 章把假想质量 μ 沿对数滑块往下扫，先看到占据数漂移、再看到能量泄漏进电子，同一段轨迹在 BO 下不动；<b>二、恒温轴</b>——第 11 章把"接法"从微正则切到只热 MM 再切到全体，看键温比从 0.102 跳到 0.938，而 ΔE−ΣW 始终相等到 10⁻⁶；<b>三、采样轴</b>——第 10 章把 P 从 24 拉到 96，温度墙从 1006.4 K 降到 1003.7 K，同时鞍点的零模/负模分类会翻。三条轴各拨一格、各自单调，正是本页那张表的来路：换一个决定，坏的是另一本账。</p></div><a class="topic-action primary" href="chapter-06.html">回 Car–Parrinello 失稳台 →</a></section>
+  </main>
+  <script>
+    const filters = [...document.querySelectorAll('.topic-filter')];
+    const cards = [...document.querySelectorAll('.algorithm-card')];
+    filters.forEach((button) => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filters.forEach((item) => { item.classList.toggle('active', item === button); item.setAttribute('aria-pressed', String(item === button)); });
+      cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
+    }));
+  </script>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+body{margin:0;background:#09111e;color:#eff6ff;font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark}
+.studio-practice{width:min(1220px,92%);margin:18px auto 60px}
+.studio-practice a,.studio-practice summary{color:#6ce4d4;text-decoration:none;cursor:pointer}
+.studio-practice a:hover{text-decoration:underline}
+.studio-practice button,.studio-practice select{background:#11253c;color:#cadced;line-height:1.5;font-family:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid #314961;cursor:pointer}
+.studio-practice button:hover,.studio-practice button[aria-pressed=true]{border-color:#6be9d8;color:#70e5d5}
+.practice-nav,.p-head,.p-actions,.p-knob,.p-buttons,.p-metrics,.practice-track>div>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.practice-nav{font-size:14px;border-bottom:1px solid #253750;padding-bottom:14px}
+.practice-nav span{color:#9eb4cc}.practice-nav .keep{margin-left:auto}
+.p-head{margin:19px 0;justify-content:space-between}
+.p-head small,.p-check>b{color:#64e7d6;font-weight:600}
+.p-head h1{font-size:clamp(24px,2.4vw,33px);margin:3px 0 0}
+.p-head select{max-width:100%}
+.practice-track{display:flex;background:#0c1929;border:1px solid #243c53;border-radius:13px;overflow:hidden}
+.practice-track>div{flex:1;padding:10px 17px}
+.practice-track .current{background:#103039}
+.practice-track>div>a{font-size:14px;color:#c5d7e5}
+.practice-track>div>div{gap:6px;margin-top:5px}
+.practice-track>div>div a{border-radius:6px;background:#0a1425;display:grid;place-items:center;width:35px;height:29px;font:14px Consolas,monospace;color:#acc3dc;border:1px solid #304863}
+.practice-track>div>div a.done{background:#16544d;color:#a2ffea;border-color:#308979}
+.practice-track>div>div a[aria-current]{color:#0b2032;background:#75e8d8;font-weight:bold;border-color:#75e8d8}
+.practice-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start;gap:16px 22px;margin-top:22px}
+.practice-grid section{border:1px solid #2a4059;border-radius:14px;background:#101e30;padding:20px 22px;min-width:0}
+.practice-grid h2{margin:0;font-size:19px;line-height:1.6}
+.p-law{background:#0a1626;padding:13px 16px;color:#ffcb91;border-radius:9px;font-size:17px;margin:15px 0}
+.p-explain p{font-size:15px;color:#c0d3e8;line-height:1.9}
+.p-explain details,.p-more{font-size:14px;margin-top:10px;color:#adc0d6}.p-explain details a{display:block;padding:5px}
+.p-explain summary{color:#adc0d6}
+.p-plot{grid-column:2;grid-row:1/3}
+.p-metrics{margin-bottom:10px;align-items:start;flex-wrap:nowrap}
+.p-metrics>div{flex:1}
+.p-metrics b{display:block;font:600 25px/1.5 Consolas,monospace}
+.p-figure{background:#081628;border-radius:12px;padding:0;margin-bottom:15px}
+.p-figure svg{display:block;width:100%;fill:#9eb8d5;font-size:12px}
+.p-plot label,.p-plot output{font-size:15px}.p-plot output{float:right;color:#6fe6d8}
+.p-knob{margin:9px 0;flex-wrap:nowrap}.p-knob input{flex:1;accent-color:#57e6d1;min-width:20px;cursor:pointer}
+.p-knob button{font-size:18px;padding:6px 11px}
+.p-actions{gap:10px;color:#a2b8cd;font-size:14px}.p-actions span{margin-right:auto}
+.p-actions button,.p-feedback button{padding:5px 8px;font-size:13px}
+.p-check h2{font-size:16px;margin:7px 0 14px}
+.p-check .p-verify{color:#072321;background:#66e5d2;font-weight:650}
+.p-check .p-verify:hover{color:#072321;background:#92efdf}
+.p-feedback{margin-top:10px;font-size:14px;color:#ffce91}.p-feedback:empty{display:none}
+.practice-grid .p-check.is-ok{border-color:#36766a}.is-ok .p-feedback{color:#c6e3df}.is-ok .p-feedback strong{color:#6ce4cf}
+.p-feedback div{margin-top:10px}
+@media(max-width:890px){
+ .practice-grid{grid-template-columns:minmax(0,1fr)}.p-plot{grid-column:auto;grid-row:auto}
+ .practice-track>div:not(.current){display:none}.practice-track>div.current{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center}
+ .practice-grid section{padding:16px}
+ .practice-nav{gap:10px;font-size:13px}.practice-nav button{padding:7px 9px}.practice-nav span{display:none}
+ .p-head select{width:100%}.p-head{margin:14px 0}.practice-grid h2{font-size:17px}
+ .p-metrics b{font-size:20px}.p-law{font-size:15px}
+ .p-actions{font-size:12px;gap:6px}.p-actions button{padding:5px 6px}
+}

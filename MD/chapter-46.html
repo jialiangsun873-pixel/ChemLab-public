@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MD Lab · 增强采样：Replica exchange</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="46">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">增强采样实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：chapter.js（第 45 章 Sampler + 第 46 章模块：ad46Ladder / ad46SwapDelta / ad46RungStats / ad46Checks）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 起阶梯</button><button id="stepBtn">单步推进</button><button id="resetBtn">重置阶梯</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" style="aspect-ratio: 1" role="img" aria-label="阶梯 × 坐标的占据图：每一行是一个温度级，横条是该级累积的构型直方图，圆点标出此刻坐在该级上的 replica 编号，右侧短竖线是最近一轮相邻交换的接受或拒绝；下方是 U(x) 剖面与井区分界线"></canvas></div>
+        <div class="controls">
+          <div class="control"><label>Metropolis 提议宽度 σ <output id="cutoffValue">0.5</output></label><input id="cutoff" type="range" min="0.1" max="3" step="0.05" value="0.5"></div>
+          <div class="control"><label>最低温度 T_min (ε/k_B) <output id="temperatureValue">0.20</output></label><input id="temperature" type="range" min="0.1" max="1" step="0.05" value="0.2"></div>
+          <div class="control"><label>交换尝试间隔（步） <output id="dtValue">20</output></label><input id="dt" type="range" min="1" max="200" step="1" value="20"></div>
+          <div class="control"><label>梯级数 R <output id="beadsValue">4</output></label><input id="beads" type="range" min="1" max="16" step="1" value="4"></div>
+          <div class="control"><label>双井不对称度 a <output id="dampingValue">0.12</output></label><input id="damping" type="range" min="0" max="0.4" step="0.01" value="0.12"></div>
+          <div class="control"><label>随机种子 <output id="seedValue">460046</output></label><input id="seed" type="range" min="1" max="999999" step="1" value="460046"></div>
+        </div>
+        <p id="unitsNote" class="lab-caption">阶梯跨度固定为 T_max = 40 × T_min；拖动梯级数会改变每一级的有效 β，账本会立刻替你判断这把阶梯铺得值不值。</p>
+        <div id="metrics" class="metrics"><div class="metric"><span>相邻接受率（均值）</span><strong id="stepMetric">—</strong></div><div class="metric"><span>完整往返 / 交换次数</span><strong id="energyMetric">—</strong></div><div class="metric"><span>冷级每千样本翻墙次数</span><strong id="tempMetric">—</strong></div><div class="metric"><span>账本 身份+效率/总</span><strong id="speedMetric">—</strong></div></div>
+        <canvas id="chartCanvas" role="img" aria-label="左侧在产出段画每一级的系综身份（实测 ⟨U⟩ 与 ±3SE 对该级自己的精确值），扫描腿跑完后换成梯级数对接受率与往返次数的效率曲线；右侧是账本表：身份四条、效率四条"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="../_graphics.js?v=20261220B"></script>
+<script src="chapter.js?v=20261220D"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

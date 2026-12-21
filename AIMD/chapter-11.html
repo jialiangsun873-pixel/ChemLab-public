@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIMD Lab · 边界上的热：多体环境、恒温器与一次轨迹能不能代表系综</title>
+  <link rel="stylesheet" href="styles.css?v=20261011A"><link rel="stylesheet" href="lesson.css?v=20261006Z">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="11">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">多体 MM · 恒温器 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（AM.rng / 绘图 / AM.erf / AM.gaussCoulomb / AM.dGaussCoulomb / AM.Dimer / AM.QMMM）
+多体环境与恒温器：engine.js（AM.MME：ring / core / parts / energy / forces / closures / kinQ / kinM / step）</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="左：QM 区与 MM 环的实景（笼格点、速度箭头、轨迹）；中：八格能量分项堆叠条；右：温度、能量账与四阶矩读数条；底：键的瞬时振动温度"></canvas></div>
+        <div class="controls"><div class="control"><label>环境粒子数 N <output id="nmmValue"></output></label><input id="nmm" type="range" min="1" max="8" step="1" value="8"></div><div class="control"><label>设定温度 T (K) <output id="tempValue"></output></label><input id="temp" type="range" min="77" max="900" step="1" value="253"></div><div class="control"><label>摩擦 γ <output id="gamValue"></output></label><input id="gam" type="range" min="0" max="4" step="0.05" value="2"></div><div class="control"><label>恒温器接法（0 微正则 · 1 只 MM · 2 全体 · 3 只摩擦无噪声） <output id="scopeValue"></output></label><input id="scope" type="range" min="0" max="3" step="1" value="1"></div><div class="control"><label>初速度（0 全热 · 1 环境热键冷 · 2 全冷） <output id="startValue"></output></label><input id="start" type="range" min="0" max="2" step="1" value="1"></div><div class="control"><label>步长 dt (a.u.) <output id="dtValue"></output></label><input id="dt" type="range" min="1.5" max="12" step="0.5" value="6"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>坐标数、力的同源性与动量</span><strong id="m1">—</strong></div><div class="metric"><span>两种温度、设定值偏差与四阶矩</span><strong id="m2">—</strong></div><div class="metric"><span>能量账：ΔE、热浴做功与残差</span><strong id="m3">—</strong></div><div class="metric"><span>采样是否够、键的量子温度</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="300" role="img" aria-label="上左：T_MM 与 T_vib 随时间逼近设定温度；上右：MM 速度分量直方图与解析高斯；下横条：ΔE 与 ΣW 两条曲线、ΔP_x 随机行走"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261011A"></script><script src="chapters-c.js?v=20261011A"></script><script src="chapters-d.js?v=20261011A"></script><script src="chapters-e.js?v=20261011A"></script><script src="chapters-f.js?v=20261011A"></script><script src="chapters-g.js?v=20261011A"></script><script src="chapters-h.js?v=20261011A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

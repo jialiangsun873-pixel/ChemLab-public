@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QM Lab · 课程账本：全 24 页数值锚点</title>
+  <link rel="stylesheet" href="styles.css?v=20260921"><link rel="stylesheet" href="lesson.css?v=20261006E">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"><style>
+/* 分级跳转：账本页 267 行不该靠滚；nav 被 _motion.js 明确排除，不参与渐入，永远可见 */
+.stage-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 6px; }
+.stage-jump a { font: inherit; font-size: .78rem; text-decoration: none; color: #b9cbe6;
+  border: 1px solid #24395e; border-radius: 999px; padding: 4px 11px; background: rgba(13, 24, 43, .6); }
+.stage-jump a:hover { color: #eaf3ff; border-color: #55d9ef; }
+.stage-jump a b { color: #7fe3f2; font-weight: 600; margin-left: 5px; font-variant-numeric: tabular-nums; }
+.stage-jump a.sub { border-style: dashed; font-size: .74rem; }
+.stage-jump a.sub::before { content: "└ "; color: #6b83a8; }
+.topic-section { scroll-margin-top: 14px; }
+tr[id] { scroll-margin-top: 14px; }</style></head>
+<body>
+  <main class="topic-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">THE VERIFICATION LEDGER</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="topic-hero">
+      <div>
+        <div class="eyebrow">全 24 页 · 一表账</div>
+        <h1>课程账本：每一章算的东西，凭什么信</h1>
+        <p>这门课的规矩是"先实现、再验证"——每个数值都必须在原子单位里对上一个解析值、教科书值或守恒律。本页把 24 页里所有对账过的锚点汇成一张表：左边是引擎实算，右边是公认值，中间是偏差。它既是学员的信任凭证，也是一张"该在什么数量级上看到什么数"的速查卡。</p>
+      </div>
+      <div class="topic-hero-actions">
+        <a class="topic-action primary" href="topic-methods.html">方法与基组全景</a>
+        <a class="topic-action" href="chapter-23.html">误差预算台</a>
+      </div>
+    </header>
+    <nav class="stage-jump" aria-label="账本分级跳转">
+      <a href="#stage-a">A–C · 单粒子与解析基线<b>7</b></a> <a href="#stage-d">D–G · 多体、相关与响应<b>9</b></a> <a href="#stage-h">H–O · 真实 ab initio 引擎<b>14</b></a> <a href="#stage-f">F · 承重判据（计入锚点）<b>145</b></a>
+      <a class="sub" href="#claim-f-c0">第 0 章<b>9</b></a> <a class="sub" href="#claim-f-c1">第 1 章<b>11</b></a> <a class="sub" href="#claim-f-c2">第 2 章<b>8</b></a> <a class="sub" href="#claim-f-c3">第 3 章<b>9</b></a> <a class="sub" href="#claim-f-c4">第 4 章<b>6</b></a> <a class="sub" href="#claim-f-c5">第 5 章<b>7</b></a> <a class="sub" href="#claim-f-c6">第 6 章<b>14</b></a> <a class="sub" href="#claim-f-c7">第 7 章<b>12</b></a> <a class="sub" href="#claim-f-c8">第 8 章<b>7</b></a> <a class="sub" href="#claim-f-c9">第 9 章<b>6</b></a> <a class="sub" href="#claim-f-c10">第 10 章<b>9</b></a> <a class="sub" href="#claim-f-c11">第 11 章<b>9</b></a> <a class="sub" href="#claim-f-c12">第 12 章<b>4</b></a> <a class="sub" href="#claim-f-c13">第 13 章<b>3</b></a> <a class="sub" href="#claim-f-c14">第 14 章<b>3</b></a> <a class="sub" href="#claim-f-c15">第 15 章<b>3</b></a> <a class="sub" href="#claim-f-c16">第 16 章<b>3</b></a> <a class="sub" href="#claim-f-c17">第 17 章<b>3</b></a> <a class="sub" href="#claim-f-c18">第 18 章<b>4</b></a> <a class="sub" href="#claim-f-c19">第 19 章<b>3</b></a> <a class="sub" href="#claim-f-c20">第 20 章<b>3</b></a> <a class="sub" href="#claim-f-c21">第 21 章<b>3</b></a> <a class="sub" href="#claim-f-c22">第 22 章<b>3</b></a> <a class="sub" href="#claim-f-c23">第 23 章<b>3</b></a>
+    </nav>
+    <script>(function(){var n=document.querySelector(".stage-jump");if(!n)return;n.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var id=(a.getAttribute("href")||"").slice(1);var el=document.getElementById(id);if(!el)return;e.preventDefault();var d=el.closest?el.closest("details"):null;if(d)d.open=true;el.scrollIntoView({behavior:"instant",block:"start"});history.replaceState(null,"","#"+id);});})();</script>
+
+    <section class="topic-principles" aria-label="三条对账纪律">
+      <div><span>01 有解析就上解析</span><strong>不确定度即 bug 边界</strong><p>凡有闭式解（氢原子、自由扩散、Koopmans、变分上界）之处，引擎与解析值的偏差就是代码正确性的量度——不是"差不多对"。</p></div>
+      <div><span>02 没解析就守恒/对标</span><strong>守恒律或文献锚点二选一</strong><p>无闭式时用范数/能量守恒（第 0/16/17 章）或教科书基准数（第 14 章 −1.11668）把关。</p></div>
+      <div><span>03 偏差要归因</span><strong>算法差 vs 模型差 vs 手滑</strong><p>10⁻⁸ 是数值色散，10⁻¹ 常是极小基的物理账（第 16/18 章），个别"错得离谱"先怀疑预期值——本账本吃过两次这种亏。</p></div>
+    </section>
+
+    <section id="stage-a" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE A–C · 单粒子与解析基线</div><h2>波函数引擎、本征问题、氢原子</h2></div><p>这些章的"公认值"多为解析式，是整栋楼的地基校正。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>解析 / 公认</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">范数 ∫|ψ|²dx（0–2）</th><td>1.000000（2000 步）</td><td>恒为 1（幺正）</td><td>能量漂移 0.000%；split-operator 严格保范</td></tr>
+          <tr><th scope="row">不确定性 Δx·Δp（1）</th><td>0.500</td><td>相干态下界 ℏ/2</td><td>高斯波包精确 saturation ✓</td></tr>
+          <tr><th scope="row">自由扩散 Δx(t)（2）</th><td>2.236</td><td>σ₀√(1+(t/2σ₀²)²)=2.236</td><td>解析逐位吻合 ✓</td></tr>
+          <tr><th scope="row">虚时基态 E₀（3）</th><td>0.5002</td><td>谐振子 ℏω/2 = 0.5</td><td>投影收敛，奇偶宇称致平台已知</td></tr>
+          <tr><th scope="row">方势垒透射 T（4）</th><td>波包中心≈解析</td><td>sinh/sin 精确式</td><td>E₀=4.5&lt;V₀ 隧道与之上跨界皆对齐</td></tr>
+          <tr><th scope="row">氢原子 Eₙ（6）</th><td>−0.125（n=2）</td><td>−1/(2n²)</td><td>⟨r⟩=6a₀、径向节点 n−l−1 全中 ✓</td></tr>
+          <tr><th scope="row">H₂⁺ LCAO Rₑ/Dₑ（7）</th><td>2.49 / 0.065 Ha</td><td>极小 ζ=1 LCAO 值</td><td>成键势阱定量，解离极限 −0.5 ✓</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-d" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE D–G · 多体、相关与响应</div><h2>SCF、CI、泛函、动力学</h2></div><p>进入无解析解的世界：锚点从"闭式值"切换到"守恒律 + 极限行为 + 已知等式"。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>对照基准</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hartree 无相互作用极限（8）</th><td>ε = 0.386</td><td>单粒子基态 ω/2</td><td>g=0 复现（0.7715/2=0.386）✓</td></tr>
+          <tr><th scope="row">双计数（8/13）</th><td>E=2ε−½J</td><td>Hartree 泛函导数</td><td>λ=0 KS 精确回到 ch8，E=2.21587 双方一致</td></tr>
+          <tr><th scope="row">相关能符号（9）</th><td>E_corr&lt;0 且随 g 单调</td><td>HF 变分上界</td><td>CI 恒不低于 FCI，随组态数下压 ✓</td></tr>
+          <tr><th scope="row">VQE 收敛（10）</th><td>−1.91537</td><td>两比特 H 直接对角化</td><td>θ*=−0.2134 命中精确基态 ✓</td></tr>
+          <tr><th scope="row">自相互作用误差（11）</th><td>½J（g→0 时→0）</td><td>EXX 精确抵消</td><td>g=3 时 J=0.7215、SIE&gt;0；g=0 归零 ✓</td></tr>
+          <tr><th scope="row">MP2 变分性（12）</th><td>E₂&lt;0，可越过 FCI</td><td>HF→FCI 之间</td><td>g=3 时 MP2=1.49302 已低于 FCI(16)=1.52535——非变分证据</td></tr>
+          <tr><th scope="row">Ehrenfest 能量守恒（17）</th><td>|ΔE/E|≈1e-8</td><td>守恒（辛结构）</td><td>dt 减半漂移降 ~16 倍（RK4 四阶）✓</td></tr>
+          <tr><th scope="row">Stark 宇称（18）</th><td>E(+F)=E(−F)</td><td>能量偶函数</td><td>偏差 6.7e-16，μ(0)=0（同核红外静默）✓</td></tr>
+          <tr><th scope="row">玻尔振荡周期（17）</th><td>7.40 a.u.</td><td>π/τ(R₀)</td><td>RK4 电子-核耦合下相位对齐 ✓</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="stage-h" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE H–O · 真实 ab initio 引擎</div><h2>高斯积分与一切对标实验的数</h2></div><p>第 14 章起进入真实分子。此处公认值来自教科书（Szabo–Ostlund）、实验谱学与完备基极限——也是最有含金量的一区。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix">
+        <thead><tr><th>量（章）</th><th>引擎实算</th><th>公认 / 实验</th><th>偏差 · 结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">s 高斯四类积分（14）</th><td>对角/两中心闭式</td><td>三维数值积分</td><td>解析≡数值到 1e-3 相对（erf 近似限）✓</td></tr>
+          <tr><th scope="row">H 原子 STO-3G（14）</th><td>−0.466579</td><td>−0.46658</td><td>教科书值逐位吻合（6 位）✓</td></tr>
+          <tr><th scope="row">H₂ RHF STO-3G(1.4)（14/22）</th><td>−1.11671</td><td>−1.11668（PySCF/S-O）</td><td>3.0e-5 纯算法差 ✓（非模型差）</td></tr>
+          <tr><th scope="row">ε_HOMO(H₂)（14/21）</th><td>−0.5782</td><td>−0.579 邻域（S-O）</td><td>Koopmans 一致；极小基下 =ΔSCF ✓</td></tr>
+          <tr><th scope="row">异核正确解离（15/19）</th><td>FCI(∞)/HeH⁺(∞)</td><td>2E_H / E_He+E_p</td><td>R=8 命中 2E_H（误差 2e-4）；H₂ RHF 高挂 0.28 危机复现 ✓</td></tr>
+          <tr><th scope="row">H₂⁺ 势阱（17/21）</th><td>E(∞)=−0.4666→H+p</td><td>绝热 IP 渐近</td><td>阳离子解离到 H(1s)+p⁺ 逐位 ✓</td></tr>
+          <tr><th scope="row">H₂ 平衡几何 Rₑ（16）</th><td>1.349 a₀</td><td>实验 1.401（非谐外推 1.395）</td><td>−3.7%：STO-3G 势阱偏深偏短，基组账</td></tr>
+          <tr><th scope="row">H₂ 振动 ωₑ（16）</th><td>7733 cm⁻¹</td><td>实验 4401 cm⁻¹</td><td>+76%：极小基无弥散、压缩墙过硬，物理账非 bug</td></tr>
+          <tr><th scope="row">H₂ 垂直电离能（21）</th><td>0.589 Ha</td><td>实验垂直 0.601 Ha</td><td>−2%；绝热 0.535 vs 实验 0.5646，差为两物种基组账 ✓</td></tr>
+          <tr><th scope="row">H₂ 极化率 α（18）</th><td>2.90 a₀³</td><td>实验 5.39（HF 完备基≈4.9）</td><td>−45%：STO-3G 云太紧，与 ωₑ 过高同根同源</td></tr>
+          <tr><th scope="row">HeH⁺ 平衡（19）</th><td>Rₑ(ζ=1.2)=1.42</td><td>实验 1.462；ζ=1.0 给 1.76</td><td>变分 ζ 收进实验邻域，极小基两头偏 ✓</td></tr>
+          <tr><th scope="row">s 基组阶梯收敛（20）</th><td>E₇=−1.1284，外推 −1.1287</td><td>单调不升；距 HF 极限 −1.1373 差 0.009</td><td>变分保险丝 + 缺 p 的角相关定价 ✓</td></tr>
+          <tr><th scope="row">双轴误差预算（23）</th><td>基组 1.4e-3@M2 → 0；方法 3.2e-2</td><td>FCI(16)=1.52535</td><td>Hartree–Fock 平线、MP2 垫底、FCI 斜坡三方对号 ✓</td></tr>
+      <tr><th scope="row">跨站内核对表：本引擎 QM.jacobi 对 MD 那份独立变体</th><td>同一枚解析靶 A=QᵀΛQ（n=6，Λ=−3.5／−1.25／−0.5／0.2／1.7／4，Q 定种子 Gram–Schmidt），QM 站真函数 <code>QM.jacobi</code> 与 MD/chapter.js 的 <code>ad53Jacobi</code> 各跑一遍，尺度 ×1、×1e+12、×1e−12</td><td>Λ 本身（构造出来的解析谱，与两台机器无关）</td><td>✓ ×1 最大相对偏差 <b>1.94×10⁻¹⁵</b>、×1e+12 <b>1.58×10⁻¹⁵</b>，与 MD 那份互差 <b>2.45×10⁻¹⁶</b>＝本站第一枚跨站数值证据（两份实现真独立：MD 用 Float64Array 平铺、阈值 1e-26／1e-19、旋转序 q→p）。⚠ 同一把靶缩到 ×1e−12，<code>QM.jacobi</code> 相对误差 <b>1.60</b>：Σoff²≈10⁻²³ 一进门就低于绝对阈值 10⁻¹⁸ ⇒ <b>一次旋转都不做，把对角线原样还给你</b>（静默失效，不是精度退化）；MD 那份阈值低四档，同一格给 3.27×10⁻⁴。判据该是相对的（÷‖A‖），不是绝对的。这段代码在 QM／AIMD／TN／ML 四站的 engine.js 里是同一份拷贝（同算法同阈值，只差排版），所以一处坏＝四站坏。<b>触发状态也量了</b>（<code>_kscale.js</code>：在 vm 里装各站真引擎、按各章页面默认档跑 sim/step/draw，抓到 17963 次调用）——各站默认档里最小的非零 max|off| 是 <b>1.00×10⁻⁵</b>（AIMD）、QM 6.96×10⁻⁵、TN 3.06×10⁻⁴，距 8.2×10⁻¹¹ 的停止线还差六个数量级 ⇒ <b>这条限制今天没有咬人</b>，它是"改喂小单位矩阵就静默失效"的地雷，不是现行故障。覆盖边界要说清：AIMD 第 14 章跑了 6 秒没结束、记为未量；ML 的默认档根本不经过这个内核（0 次调用）。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note" style="margin-top:12px;color:#c8d6f2;font-size:.82rem"><strong>怎么读偏差：</strong>10⁻⁵ 及以下通常是算法/收敛差（可测试消灭）；10⁻² 量级若是能量对实验，往往是模型近似（HF 无相关、基组残缺）——那是要"花钱升级方法/基组"的信号，不是代码错了。本页两次"翻车改预期"（第 18 章 α 偏高、第 16 章 ωₑ）都归进了物理账，正是这门课最想教的判断力。</div>
+    </section>
+
+    <section class="topic-next"><div><div class="eyebrow">如何复核</div><h2>每个数都能在浏览器里当场再算一遍</h2><p>账本里的数字不是截图，是打开对应章节、按"运行/单步"就会重算的活值。想核对某一行，去那一章拨到对应参数（多数默认即账本状态）；想自动化核对，仓库 README 记了 Node 无头验证的路子。</p></div><a class="topic-action primary" href="index.html">返回课程目录 →</a></section>
+                                <!--lab-stage-t--><section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE T · 引擎 harness 跑批状态（不算锚点）</div><h2>每一份测试各自跑成了什么样</h2></div><p>这一表登记的是 harness <b>自己给出的东西</b>：退出码、绿红条数、闭合比较条数、用时、重跑命令。它<b>不叫数值锚点</b>——数"N 项锚点"的那把尺（<code>_anchorrows.js</code>）按 class 把这张表排除，因为一行状态不是一个可复算的数，混进去就是把宣称虚增。判定行全部出自全站唯一的打印器 <code>_kitprint.js</code>（装载层 <code>_labkit.js</code> 照页面自己的装配走，控件默认档从该章页面读，不在测试里另抄参数）。</p></div>
+      <div class="software-matrix-wrap"><table class="software-matrix harness-status">
+        <thead><tr><th>章</th><th>harness</th><th>退出码</th><th>绿／红</th><th>闭合比较</th><th>用时</th><th>重跑</th></tr></thead>
+        <tbody>
+          <tr><td>第 0 章</td><td><code>ch00_engine_test.js</code></td><td>0</td><td>11／0</td><td>9</td><td>1 s</td><td><code>node _labtests.js QM 0</code></td></tr>
+          <tr><td>第 1 章</td><td><code>ch01_engine_test.js</code></td><td>0</td><td>12／0</td><td>11</td><td>0 s</td><td><code>node _labtests.js QM 1</code></td></tr>
+          <tr><td>第 2 章</td><td><code>ch02_engine_test.js</code></td><td>0</td><td>11／0</td><td>8</td><td>1 s</td><td><code>node _labtests.js QM 2</code></td></tr>
+          <tr><td>第 3 章</td><td><code>ch03_engine_test.js</code></td><td>0</td><td>11／0</td><td>9</td><td>4 s</td><td><code>node _labtests.js QM 3</code></td></tr>
+          <tr><td>第 4 章</td><td><code>ch04_engine_test.js</code></td><td>0</td><td>10／0</td><td>6</td><td>15 s</td><td><code>node _labtests.js QM 4</code></td></tr>
+          <tr><td>第 5 章</td><td><code>ch05_engine_test.js</code></td><td>0</td><td>11／0</td><td>7</td><td>0 s</td><td><code>node _labtests.js QM 5</code></td></tr>
+          <tr><td>第 6 章</td><td><code>ch06_engine_test.js</code></td><td>0</td><td>19／0</td><td>14</td><td>0 s</td><td><code>node _labtests.js QM 6</code></td></tr>
+          <tr><td>第 7 章</td><td><code>ch07_engine_test.js</code></td><td>0</td><td>16／0</td><td>12</td><td>0 s</td><td><code>node _labtests.js QM 7</code></td></tr>
+          <tr><td>第 8 章</td><td><code>ch08_engine_test.js</code></td><td>0</td><td>11／0</td><td>8</td><td>32 s</td><td><code>node _labtests.js QM 8</code></td></tr>
+          <tr><td>第 9 章</td><td><code>ch09_engine_test.js</code></td><td>0</td><td>12／0</td><td>6</td><td>1 s</td><td><code>node _labtests.js QM 9</code></td></tr>
+          <tr><td>第 10 章</td><td><code>ch10_engine_test.js</code></td><td>0</td><td>13／0</td><td>9</td><td>0 s</td><td><code>node _labtests.js QM 10</code></td></tr>
+          <tr><td>第 11 章</td><td><code>ch11_engine_test.js</code></td><td>0</td><td>13／0</td><td>9</td><td>42 s</td><td><code>node _labtests.js QM 11</code></td></tr>
+          <tr><td>第 12 章</td><td><code>ch12_engine_test.js</code></td><td>0</td><td>6／0</td><td>4</td><td>1 s</td><td><code>node _labtests.js QM 12</code></td></tr>
+          <tr><td>第 13 章</td><td><code>ch13_engine_test.js</code></td><td>0</td><td>5／0</td><td>3</td><td>9 s</td><td><code>node _labtests.js QM 13</code></td></tr>
+          <tr><td>第 14 章</td><td><code>ch14_engine_test.js</code></td><td>0</td><td>6／0</td><td>3</td><td>0 s</td><td><code>node _labtests.js QM 14</code></td></tr>
+          <tr><td>第 15 章</td><td><code>ch15_engine_test.js</code></td><td>0</td><td>6／0</td><td>3</td><td>0 s</td><td><code>node _labtests.js QM 15</code></td></tr>
+          <tr><td>第 16 章</td><td><code>ch16_engine_test.js</code></td><td>0</td><td>5／0</td><td>3</td><td>1 s</td><td><code>node _labtests.js QM 16</code></td></tr>
+          <tr><td>第 17 章</td><td><code>ch17_engine_test.js</code></td><td>0</td><td>5／0</td><td>3</td><td>0 s</td><td><code>node _labtests.js QM 17</code></td></tr>
+          <tr><td>第 18 章</td><td><code>ch18_engine_test.js</code></td><td>0</td><td>6／0</td><td>4</td><td>0 s</td><td><code>node _labtests.js QM 18</code></td></tr>
+          <tr><td>第 19 章</td><td><code>ch19_engine_test.js</code></td><td>0</td><td>5／0</td><td>3</td><td>0 s</td><td><code>node _labtests.js QM 19</code></td></tr>
+          <tr><td>第 20 章</td><td><code>ch20_engine_test.js</code></td><td>0</td><td>6／0</td><td>3</td><td>8 s</td><td><code>node _labtests.js QM 20</code></td></tr>
+          <tr><td>第 21 章</td><td><code>ch21_engine_test.js</code></td><td>0</td><td>5／0</td><td>3</td><td>1 s</td><td><code>node _labtests.js QM 21</code></td></tr>
+          <tr><td>第 22 章</td><td><code>ch22_engine_test.js</code></td><td>0</td><td>6／0</td><td>3</td><td>1 s</td><td><code>node _labtests.js QM 22</code></td></tr>
+          <tr><td>第 23 章</td><td><code>ch23_engine_test.js</code></td><td>0</td><td>5／0</td><td>3</td><td>1 s</td><td><code>node _labtests.js QM 23</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="stage-f" class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">STAGE F · 承重判据（计入锚点）</div><h2>每一章讲义里那句带数值的结论，harness 是怎么判的</h2></div><p>登记口径只有一条：<b>凡 <code>实测｜公认或参照｜绝对差｜判据</code> 四段齐全的闭合比较行一律入表</b>，不需要人挑，也就没有挑与不挑的口味问题。每行的判据与实测都从该章 harness 的标准输出里<b>逐字取回</b>，本页不转述、不改写、不四舍五入——重跑 <code>node _labtests.js QM 章号</code> 后再跑 <code>node _labledger.js QM --write</code>，数字就跟着刷新。两个词的分工是<b>出处</b>：<b>公认</b> = 解析式、定义常量、恒等式的理想值（第三方查得到），<b>参照</b> = 本站自己的参考记录、另一条代码路径、另一档参数——自家的数不许冒充文献的数。"0 对 0"的自证不算锚点：剥掉阈值与期望值之后必须还剩一个非零实测数。本章 harness 另有 <b>61</b> 条判定行是<b>布尔判定</b>（打印器没有为它们打出处字段，例如"单步必须真推进 — 台阶从 4 走到 18"），按上面的口径<b>不登记成锚点</b>——出处说不清的行不配当数值锚点，宁可少这些行。随机源由装载层钉成固定种子（默认种子 = 章号 × 1000 + 7），所以同一份代码连跑两遍必须逐行相同。<br>本轮合计 <b>24 章 / 145 行</b>（第 <span>0、1、2、3、4、5、6、7、8、9、10、11、12、13、14、15、16、17、18、19、20、21、22、23</span> 章）。每一章是一个可折叠的组，收起时只占一行——<b>页高由章数决定，不由行数决定</b>，跳转与通读都因此可用。红行照常登记、不遮掩：整轮跑批状态看 STAGE T，本页只保证"这一行是 harness 自己这么说的"。</p></div>
+      <div class="software-matrix-wrap harness-claims">
+      <details class="claim-group" id="claim-f-c0">
+        <summary><b>第 0 章</b><span class="claim-count">9 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 0 章 · 解析锚 ⟨T⟩ = (k₀²+1/(4σ²))/2</th><td>实测 0.06377551 公认 0.06377551 绝对差 4.09e-10（相对 6.41e-9） 判据 1.000e-8 σ = 1.4，k₀ = 0</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 解析锚 ⟨V⟩ = ½K(x₀²+σ²)</th><td>实测 8.0525 公认 8.0525 绝对差 3.29e-10（相对 4.09e-11） 判据 1.000e-8 K = 0.5，x₀ = 5.5</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 解析锚 ⟨H⟩ = ⟨T⟩+⟨V⟩</th><td>实测 8.116276 公认 8.116276 绝对差 7.93e-11（相对 9.77e-12） 判据 2.000e-8 Δx = 1.4</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 初始 ⟨x⟩ 回到构造位置 x₀</th><td>实测 5.5 公认 5.5 绝对差 6.43e-11（相对 1.17e-11） 判据 1.000e-9</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 初始范数 |∫|ψ|²dx − 1|</th><td>实测 4.441e-16 公认 0.000e+0 绝对差 4.44e-16 判据 1.000e-13 波包按离散和归一</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 300 步后范数偏离 1（split-operator 酉性，判据=舍入累积）</th><td>实测 2.481e-12 公认 0.000e+0 绝对差 2.48e-12 判据 1.000e-10 Δt = 0.01，300 步</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 二阶裂项：drift(Δt)/drift(Δt/2) 应等于 4</th><td>实测 3.999999 公认 4 绝对差 7.31e-7（相对 1.83e-7） 判据 0.02 Δt=0.01 → 1.200e-5，Δt/2 → 3.001e-6</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 页面 ⟨H⟩ 读数与 harness 复算之差（200 步后）</th><td>实测 2.192e-5 参照 0.000e+0 绝对差 2.19e-5 判据 5.000e-5 页面 8.1162 另算 8.1161781</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 0</code></td></tr>
+          <tr><th scope="row">第 0 章 · 页面"能量漂移"读数与 harness 复算之差（200 步后）</th><td>实测 2.004e-6 参照 0.000e+0 绝对差 2.00e-6 判据 5.000e-6 页面 0.001% 另算 1.200e-5</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 0</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c1">
+        <summary><b>第 1 章</b><span class="claim-count">11 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 1 章 · Δx（位置标准差）回到构造宽度 σ</th><td>实测 1 公认 1 绝对差 8.88e-16（相对 8.88e-16） 判据 1.000e-9 σ = 1</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · Δp·Δx = 1/2（高斯使不确定性关系取等）</th><td>实测 0.5 公认 0.5 绝对差 4.44e-16（相对 8.88e-16） 判据 1.000e-9 Δp = 0.500000000，Δx = 1.000000000</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · ⟨p⟩（谱的一阶矩）= k₀</th><td>实测 3 公认 3 绝对差 8.88e-16（相对 2.96e-16） 判据 1.000e-9 k₀ = 3</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 动量空间归一化 Σ|ψ̃|²·dx/n = 1（Parseval）</th><td>实测 1 公认 1 绝对差 1.11e-15（相对 1.11e-15） 判据 1.000e-12</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · ⟨T⟩ = (k₀²+1/(4σ²))/2</th><td>实测 4.625 公认 4.625 绝对差 7.11e-15（相对 1.54e-15） 判据 1.000e-9</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · ⟨x⟩ 回到构造位置 x₀</th><td>实测 -1.816e-17 公认 0.000e+0 绝对差 1.82e-17 判据 1.000e-9 x₀ = 0</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · k 空间谱峰与页面 ⟨p⟩ 读数之差（判据 = 半个 k bin 宽 π/L）</th><td>实测 0.01548698 参照 0.000e+0 绝对差 1.55e-2 判据 0.07853982 谱峰 2.984513 页面读数 3.0 (⟨p⟩=k₀) Δk = 0.1571</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 扫 σ=0.4…2.5 时 |Δx·Δp − 1/2| 的最大值</th><td>实测 5.274e-14 公认 0.000e+0 绝对差 5.27e-14 判据 1.000e-9 六档全测</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · 扫 σ 时 |Δp_实测 − 1/(2σ)| 的最大值</th><td>实测 2.920e-14 公认 0.000e+0 绝对差 2.92e-14 判据 1.000e-9 动量谱二阶矩 vs 解析式</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · k₀ 从 1 到 5.5：Δp 不该变（只有平移）</th><td>实测 2.220e-16 公认 0.000e+0 绝对差 2.22e-16 判据 1.000e-9 Δp(k₀=1)=0.500000000 Δp(k₀=5.5)=0.500000000</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 1</code></td></tr>
+          <tr><th scope="row">第 1 章 · k₀ 从 1 到 5.5：⟨x⟩ 与 Δx 都不该变</th><td>实测 9.098e-17 公认 0.000e+0 绝对差 9.10e-17 判据 1.000e-9</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 1</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c2">
+        <summary><b>第 2 章</b><span class="claim-count">8 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 2 章 · 自由高斯的初始 ⟨T⟩ = 1/(8σ₀²)</th><td>实测 0.125 公认 0.125 绝对差 2.36e-16（相对 1.89e-15） 判据 1.000e-9 σ₀ = 1</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · Δx(t=4) 对解析式 σ₀√(1+(t/2σ₀²)²) = √5</th><td>实测 2.236068 公认 2.236068 绝对差 2.78e-12（相对 1.24e-12） 判据 1.000e-10 harness 复算 2.236067977497，解析 2.236067977500</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · 页面打印的 Δx(t=4) 对同一解析式</th><td>实测 2.236 公认 2.236068 绝对差 6.80e-5（相对 3.04e-5） 判据 0.0005 页面 2.236</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · 页面 Δx(t=4) 读数与 harness 逐字复算之差（参照：另一条代码路径）</th><td>实测 6.798e-5 参照 0.000e+0 绝对差 6.80e-5 判据 0.0005 复算 2.236067977 页面 2.236（打印到 3 位小数，舍入地板 5e-4）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · 页面 Δx(t=8) 读数对解析式 = √17（§3.1 那个数真正对应的时刻）</th><td>实测 4.123 公认 4.123106 绝对差 1.06e-4（相对 2.56e-5） 判据 0.0005 t=8.00 实测 4.123 √17 = 4.123106</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · K=0 档 400 步的能量漂移（V≡0 ⇒ 裂项是恒等式）</th><td>实测 2.485e-12 公认 0.000e+0 绝对差 2.49e-12 判据 1.000e-9 实测最大 2.485e-12</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · K=0 档 400 步后 |范数 − 1|</th><td>实测 2.384e-12 公认 0.000e+0 绝对差 2.38e-12 判据 1.000e-10 酉性</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 2</code></td></tr>
+          <tr><th scope="row">第 2 章 · drift(2Δt)/drift(Δt) = 4（二阶裂项的定义，K=0.5）</th><td>实测 3.999849 公认 4 绝对差 1.51e-4（相对 3.78e-5） 判据 0.02 Δt=0.02 → 1.667e-5，Δt=0.01 → 4.167e-6</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 2</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c3">
+        <summary><b>第 3 章</b><span class="claim-count">9 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 3 章 · 收敛后 ⟨H⟩ 对 E₀ = ω/2 = 0.5（页面读数，Δτ=0.1 档）</th><td>实测 0.50016 公认 0.5 绝对差 1.60e-4（相对 3.20e-4） 判据 0.0005 页面 0.50016 残差 1.600e-4 全部是 Δτ 的裂项偏差</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 页面 ⟨H⟩ 与 harness 复算之差（200 步，Δτ=0.1）</th><td>实测 3.774e-6 参照 0.000e+0 绝对差 3.77e-6 判据 5.000e-6 复算 0.50015623 页面 0.50016</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 收敛后 |范数 − 1|（stepImag 末尾每步归一）</th><td>实测 3.331e-16 公认 0.000e+0 绝对差 3.33e-16 判据 1.000e-13 范数 1.000000000000000</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 收敛后 max|Im ψ|（基态是实函数）</th><td>实测 3.239e-14 公认 0.000e+0 绝对差 3.24e-14 判据 1.000e-10</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 收敛后 Δx 对基态解析值 1/√(2ω)（Δτ=0.01 档）</th><td>实测 0.7079912 公认 0.7071068 绝对差 8.84e-4（相对 1.25e-3） 判据 0.002 实测 0.707991 1/√2 = 0.707107</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 位力定理残差 |⟨T⟩ − ⟨V⟩|（Δτ=0.01 档，⟨T⟩=⟨V⟩=E₀/2）</th><td>实测 0.00125 公认 0.000e+0 绝对差 1.25e-3 判据 0.003 ω = 1，⟨T⟩ = 0.249376，⟨V⟩ = 0.250626</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 每步误差比 → e^{−2(E₁−E₀)Δτ}</th><td>实测 0.8206193 公认 0.8187308 绝对差 1.89e-3（相对 2.31e-3） 判据 0.003 Δτ=0.1：实测 0.820619（8 步平均），闭式 e^{−2Δτ} = 0.818731；若按振幅律 e^{−Δτ} 则是 0.904837</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · bias(Δτ)/bias(Δτ/2) = 4（二阶裂项的定义）</th><td>实测 3.999531 公认 4 绝对差 4.69e-4（相对 1.17e-4） 判据 0.05 Δτ=0.1 → 1.5623e-4，Δτ/2 → 3.9061e-5</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 3</code></td></tr>
+          <tr><th scope="row">第 3 章 · 400 步里 ⟨H⟩ 的最大上升量（应只有舍入级）</th><td>实测 6.661e-16 公认 0.000e+0 绝对差 6.66e-16 判据 1.000e-12 下降 3.8598 Ha</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 3</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c4">
+        <summary><b>第 4 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 4 章 · 无吸收边、400 步后 |∫|ψ|²dx − 1|（含不连续势的 FFT 传播仍酉）</th><td>实测 3.642e-12 公认 0.000e+0 绝对差 3.64e-12 判据 1.000e-11 N=512，盒长 40，Δt=0.012</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · norm_final + absorbed_total = 1（吸收记账恒等式）</th><td>实测 6.015e-12 公认 0.000e+0 绝对差 6.02e-12 判据 1.000e-9 范数 1.427e-8，absorbed 0.9999999857（trans 0.013230 已经含在其中）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 页面 trans 读数与 harness 逐字复算之差（2500 步）</th><td>实测 0.0002300239 参照 0.000e+0 绝对差 2.30e-4 判据 0.0005 复算 0.013230 页面 0.013（打印到 3 位小数，舍入地板 5e-4）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 页面第 4 格 T_解析 与 harness 按教科书闭式之差</th><td>实测 5.447e-6 参照 0.000e+0 绝对差 5.45e-6 判据 5.000e-5 页面 1.4e-3 闭式 1.4054e-3（E=k₀²/2=4.5，V₀=8，a=1.5）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · E=V₀ 档：页面特殊分支读数与通式 lim(E→V₀) 之差</th><td>实测 0.002307746 参照 0.000e+0 绝对差 2.31e-3 判据 0.005 页面 3.1e-1 极限 0.307692 特殊式 1/(1+V₀a²/2) = 0.307692（打印 2 位有效数字，舍入地板 5e-3）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 4</code></td></tr>
+          <tr><th scope="row">第 4 章 · 闭式在 a→0 的无势垒极限：|T−1|（页面第 4 格那条表达式的零宽极限）</th><td>实测 7.105e-14 公认 0.000e+0 绝对差 7.11e-14 判据 1.000e-9</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 4</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c5">
+        <summary><b>第 5 章</b><span class="claim-count">7 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 5 章 · 迹恒等式 ΣHᵢᵢ = ΣEᵢ</th><td>实测 2.160e-12 公认 0.000e+0 绝对差 2.16e-12 判据 1.000e-10 迹 832.599827 条能级和 832.599827</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 本征方程残差 max|(Hc₀)ᵢ − E₀c₀ᵢ|</th><td>实测 5.329e-15 公认 0.000e+0 绝对差 5.33e-15 判据 1.000e-9 E₀ = -3.384276</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 基态向量归一 ‖c₀‖</th><td>实测 1 公认 1 绝对差 2.00e-15（相对 2.00e-15） 判据 1.000e-10</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 前两条本征向量正交 |c₀·c₁|</th><td>实测 8.197e-16 公认 0.000e+0 绝对差 8.20e-16 判据 1.000e-10</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 变分上界：M 增大时 E₀ 的最大上升量</th><td>实测 7.550e-15 公认 0.000e+0 绝对差 7.55e-15 判据 1.000e-12 扫 M = 4…18，λ = 4</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · λ=0 时 E₁ = ½(2π/L)²</th><td>实测 0.1973921 公认 0.1973921 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 L = 10</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 5</code></td></tr>
+          <tr><th scope="row">第 5 章 · 页面 sim 的 E₀ 与 harness 另算的 E₀ 之差</th><td>实测 2.363e-5 参照 0.000e+0 绝对差 2.36e-5 判据 5.000e-5 页面 -3.3843 另算 -3.384276（M = 18）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 5</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c6">
+        <summary><b>第 6 章</b><span class="claim-count">14 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 6 章 · 页面 E_n 读数对 −1/(2n²)</th><td>实测 -0.125 公认 -0.125 绝对差 0.00e+0（相对 0.00e+0） 判据 5.000e-5 n=2，页面 -0.1250</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 页面 E_n+½ 读数对 1/2 − 1/(2n²)（激发能）</th><td>实测 0.375 公认 0.375 绝对差 0.00e+0（相对 0.00e+0） 判据 5.000e-5</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 2p 的 E_n 读数与 2s 相同（简并，公认 −1/8）</th><td>实测 -0.125 公认 -0.125 绝对差 0.00e+0（相对 0.00e+0） 判据 5.000e-5 2s → -0.1250，2p → -0.1250</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · ∫|R₁₀|²r²dr = 1（径向归一化，Simpson 12 万点）</th><td>实测 1 公认 1 绝对差 1.06e-13（相对 1.06e-13） 判据 5.000e-5</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · ∫|R₃₀|²r²dr = 1（同一求积，n=3 尾巴更长）</th><td>实测 0.9999895 公认 1 绝对差 1.05e-5（相对 1.05e-5） 判据 5.000e-5 实测 0.99998951</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 数值积分的 ⟨r⟩₂₁ 对闭式 ½(3·4−2)</th><td>实测 5 公认 5 绝对差 1.50e-13（相对 3.00e-14） 判据 1.000e-5 积分 5.00000000</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 数值积分的 ⟨r⟩₃₀ 对闭式 ½·3·9</th><td>实测 13.5 公认 13.5 绝对差 1.00e-8（相对 7.44e-10） 判据 1.000e-5 积分 13.49999999</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 2s 节点位置对 R₂₀ ∝ (1−r/2)e^{−r/2} 的零点 r=2 a₀</th><td>实测 2.00005 公认 2 绝对差 5.00e-5（相对 2.50e-5） 判据 0.001 扫出 2.000050</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 3s 两个节点位置对闭式根 r=(9±3√3)/2</th><td>实测 5.242e-5 公认 0.000e+0 绝对差 5.24e-5 判据 0.001 闭式 1.901924 / 7.098076 扫出 1.901950 / 7.098050</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 1s 最概然半径 = 1 a₀</th><td>实测 1 公认 1 绝对差 9.38e-14（相对 9.38e-14） 判据 0.001</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 2p（l=n−1）最概然半径 = n² = 4 a₀</th><td>实测 4 公认 4 绝对差 4.02e-12（相对 1.00e-12） 判据 0.001</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 3d（l=n−1）最概然半径 = n² = 9 a₀</th><td>实测 9 公认 9 绝对差 7.64e-12（相对 8.49e-13） 判据 0.001</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 两项递推 vs 引擎定义式求和的最大偏差（参照：同函数两条路径）</th><td>实测 2.842e-14 参照 0.000e+0 绝对差 2.84e-14 判据 1.000e-10 k=3, α=1, x=9.99，量级为浮点求和顺序差</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+          <tr><th scope="row">第 6 章 · 叠加密度回到极大值的周期对 2π/ΔE</th><td>实测 16.7552 公认 16.75516 绝对差 3.92e-5（相对 2.34e-6） 判据 0.005 ΔE = 0.375000 Ha 2π/ΔE = 16.7552 a.u.，实测第二峰 16.7552（P₁=0.541341，P₂=0.045985；讲义 §3.3 写的"约 17.4 a.u."比闭式大 4%）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 6</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c7">
+        <summary><b>第 7 章</b><span class="claim-count">12 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 7 章 · ∫|χ_A|²d³r = 1（ζ=1 的 1s STO 归一化约定）</th><td>实测 1 公认 1 绝对差 7.04e-9（相对 7.04e-9） 判据 1.000e-6 R=2.5，Simpson 900×240</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 重叠积分 ∫χ_Aχ_B d³r 对闭式 e^{−R}(1+R+R²/3)</th><td>实测 1.874e-9 公认 0.000e+0 绝对差 1.87e-9 判据 1.000e-6 数值 0.458307907 闭式 0.458307909</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 吸引积分 ⟨χ_A|1/r_A|χ_B⟩ 对闭式 e^{−R}(1+R)</th><td>实测 3.874e-10 公认 0.000e+0 绝对差 3.87e-10 判据 1.000e-6 数值 0.287297495 闭式 0.287297495</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 吸引积分 ⟨χ_A|−1/r_B|χ_A⟩ 对闭式 e^{−2R}(1+1/R)−1/R</th><td>实测 4.239e-9 公认 0.000e+0 绝对差 4.24e-9 判据 1.000e-6 数值 -0.390566870 闭式 -0.390566874</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 页面 E(σg) 读数与"数值积分版"H、S 组装之差</th><td>实测 2.938e-5 参照 0.000e+0 绝对差 2.94e-5 判据 5.000e-5 页面 -0.5648 数值路径 -0.56482938（R=2.5）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 页面 E(σu) 读数与"数值积分版"H、S 组装之差</th><td>实测 4.221e-5 参照 0.000e+0 绝对差 4.22e-5 判据 5.000e-5 页面 -0.2906 数值路径 -0.29064221</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · Löwdin 正交化本征值与捷径 (H_aa±H_ab)/(1±S) 之差</th><td>实测 4.441e-16 公认 0.000e+0 绝对差 4.44e-16 判据 1.000e-10 正交化 -0.564829386 / -0.290642213，捷径 -0.564829386 / -0.290642213</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 恒等式 E₁E₂ = det H / det S</th><td>实测 1.110e-16 公认 0.000e+0 绝对差 1.11e-16 判据 1.000e-12</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 恒等式 E₁+E₂ = tr(H S⁻¹) = 2(H_aa−S·H_ab)/(1−S²) 的相对残差</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-14 和 -1.655471599 迹 -1.655471599</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 闭式在 R→∞ 的解离极限 E(σg) → −0.5 Ha（氢原子基态）</th><td>实测 -0.5 公认 -0.5 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-8 R=60 → -0.500000000000；页面 R=6 档 6.00 / -0.5091 / -0.4900</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 页面 Rₑ 与 1e-5 加密扫描之差（判据取扫描步长 0.01）</th><td>实测 0.00283 参照 0.000e+0 绝对差 2.83e-3 判据 0.01 页面 2.49 加密 2.49283（E=-0.56483099）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+          <tr><th scope="row">第 7 章 · 页面 Dₑ 与加密扫描 −0.5−E_min 之差</th><td>实测 0.0001690076 参照 0.000e+0 绝对差 1.69e-4 判据 0.001 页面 0.065 加密 0.064831</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 7</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c8">
+        <summary><b>第 8 章</b><span class="claim-count">7 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 8 章 · g=0 档页面 ε 读数与 harness Sturm 二分算的三对角基态之差</th><td>实测 2.881e-6 参照 0.000e+0 绝对差 2.88e-6 判据 5.000e-6 页面 0.38612 二分 0.3861228812（N=64，dx=0.25）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 离散基态 ε 对连续谐振子零点能 ½√k 的偏离（有限差分截断，非引擎 bug）</th><td>实测 0.001175453 公认 0.000e+0 绝对差 1.18e-3 判据 0.002 ½√k = 0.387298 离散 0.386123</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · g=0 时 E = 2ε（Hartree 项恒为 0 的定义式）</th><td>实测 1.000e-5 公认 0.000e+0 绝对差 1.00e-5 判据 2.000e-5 页面 E 0.77225 2ε 0.77224</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 页面 ε 读数与 harness 重跑同一套 SCF 之差（250 次迭代）</th><td>实测 3.834e-6 参照 0.000e+0 绝对差 3.83e-6 判据 0.0001 页面 1.76059 复算 1.76059383 残差 1.78e-7</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 页面总能量读数与"2ε−½J"复算之差</th><td>实测 4.933e-6 参照 0.000e+0 绝对差 4.93e-6 判据 0.0001 页面 2.21587 复算 2.21587493（½J = 1.30531274）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 混合后的 ρ 对 2 的亏空（引擎只对 φ 归一、不对 ρ 重归一，混合把它一路带到收敛）</th><td>实测 2.634e-6 公认 0.000e+0 绝对差 2.63e-6 判据 1.000e-5 Σρdx = 1.9999973661（最后一步的 mix 决定残差）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 8</code></td></tr>
+          <tr><th scope="row">第 8 章 · 最后一次对角化的本征方程残差 max|(Fφ₀)ᵢ − εφ₀ᵢ|（测的是 Jacobi 给的向量）</th><td>实测 2.442e-14 公认 0.000e+0 绝对差 2.44e-14 判据 1.000e-9</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 8</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c9">
+        <summary><b>第 9 章</b><span class="claim-count">6 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 9 章 · 页面 E(HF)=H₁₁ 读数与 harness 重搭的 H₀₀ 之差</th><td>实测 2.603e-5 参照 0.000e+0 绝对差 2.60e-5 判据 5.000e-5 页面 1.2595 重搭 1.25947397</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 9</code></td></tr>
+          <tr><th scope="row">第 9 章 · 页面 E_CI(K=4) 读数与 harness 重搭矩阵对角化之差</th><td>实测 4.559e-5 参照 0.000e+0 绝对差 4.56e-5 判据 5.000e-5 页面 1.1985 重搭 1.19854559</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 9</code></td></tr>
+          <tr><th scope="row">第 9 章 · 恒等式 ΣEᵢ = tr H_CI 的相对残差</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-14 迹 10.574042399 本征值和 10.574042399</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 9</code></td></tr>
+          <tr><th scope="row">第 9 章 · CI 本征方程残差 max|(Hc₀)ᵢ − E₀c₀ᵢ|</th><td>实测 6.661e-16 公认 0.000e+0 绝对差 6.66e-16 判据 1.000e-12 E₀ = 1.19854559</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 9</code></td></tr>
+          <tr><th scope="row">第 9 章 · g=0 的 FCI 极限 = 2ε₀（两个非相互作用电子都进 φ₀；ε₀ 由 Sturm 二分独立求出）</th><td>实测 0.5451 公认 0.545073 绝对差 2.70e-5（相对 4.96e-5） 判据 5.000e-5 页面 E(4) = 0.5451 2ε₀ = 0.54507296 ½√k 的连续值 0.54772256</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 9</code></td></tr>
+          <tr><th scope="row">第 9 章 · g=0 时整条 CI 阶梯都等于 2ε₀（组态之间不耦合，变分空间再大也不降能）</th><td>实测 2.704e-5 公认 0.000e+0 绝对差 2.70e-5 判据 5.000e-5 E(K=1…4) = 0.5451 / 0.5451 / 0.5451 / 0.5451</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 9</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c10">
+        <summary><b>第 10 章</b><span class="claim-count">9 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 10 章 · 恒等式 tr Ĥ = 4c₀ 的相对残差（Pauli 串无迹）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-15 tr = -4.209492983091</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 10</code></td></tr>
+          <tr><th scope="row">第 10 章 · Z 串的矩阵元 ⟨10|Ĥ|10⟩ = c₀−c₁+c₂−c₃（定义：Z 在 |1⟩ 上给 −1）</th><td>实测 -1.836968 公认 -1.836968 绝对差 0.00e+0（相对 0.00e+0） 判据 0.000e+0</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 10</code></td></tr>
+          <tr><th scope="row">第 10 章 · 4×4 本征方程残差 max|(Ĥv₀)ᵢ − E₀v₀ᵢ|（闭式 mean−gap 的那条向量真是本征向量）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 E₀(数值) 对闭式 mean−gap = -1.915370656145</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 10</code></td></tr>
+          <tr><th scope="row">第 10 章 · 页面 E_exact 读数与 harness 张量积+对角化之差</th><td>实测 6.561e-7 参照 0.000e+0 绝对差 6.56e-7 判据 5.000e-6 页面 -1.91537 4×4 -1.915370656</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 10</code></td></tr>
+          <tr><th scope="row">第 10 章 · 页面 θ=0 的能量读数与 ⟨10|Ĥ|10⟩ 闭式之差</th><td>实测 2.009e-6 参照 0.000e+0 绝对差 2.01e-6 判据 5.000e-6 页面 -1.83697 c₀−c₁+c₂−c₃ = -1.836967991（|10⟩ 就是 HF 参考）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 10</code></td></tr>
+          <tr><th scope="row">第 10 章 · 页面 |00⟩/|11⟩ 的表格值 −1.064 与 4×4 对角元之差</th><td>实测 0.00034665 参照 0.000e+0 绝对差 3.47e-4 判据 0.001 对角元 -1.063653 c₀+c₁+c₂+c₃ = -1.063653</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 10</code></td></tr>
+          <tr><th scope="row">第 10 章 · 扫 θ 的最小 E(θ) 与闭式基态之差（判据含 1e-4 网格的二次余量 ½E″·δθ² ≈ 2e-9）</th><td>实测 -1.976e-9 公认 0.000e+0 绝对差 1.98e-9 判据 1.000e-8 min_scan = -1.915370654169 E_exact = -1.915370656145</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 10</code></td></tr>
+          <tr><th scope="row">第 10 章 · 400 步无噪声梯度下降收敛到闭式极小点 θ* = ½·atan2(−t, −(a₁₀−a₀₁)/2)</th><td>实测 -0.2134 公认 -0.2133664 绝对差 3.36e-5（相对 1.58e-4） 判据 0.0001 页面 θ -0.2134 闭式 -0.213366 E(θ*) -1.91537 E_exact -1.91537</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 10</code></td></tr>
+          <tr><th scope="row">第 10 章 · 无噪声档 400 步后落在变分下界上：|E(θ_页面读数) − E_exact|（判据 = θ 只打印 4 位小数的二次余量 ½E″·δθ²）</th><td>实测 1.976e-9 公认 0.000e+0 绝对差 1.98e-9 判据 5.000e-9 θ 读数 -0.2134 E(θ) -1.915370654 E_exact -1.915370656 页面第 4 格 0.00e+0 noise 默认 0</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 10</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c11">
+        <summary><b>第 11 章</b><span class="claim-count">9 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 11 章 · 页面 iter=0 的 E_H 格（= h₀）与 harness Sturm 二分之差</th><td>实测 2.288e-5 参照 0.000e+0 绝对差 2.29e-5 判据 5.000e-5 页面 0.3861 二分 0.3861228812（N=64，dx=0.25，k=0.6）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 11</code></td></tr>
+          <tr><th scope="row">第 11 章 · g=0 校准档：页面 150 步后的 E_H 读数与 Sturm 二分算的 h₀ 之差（SIE 归零的正证）</th><td>实测 2.288e-5 参照 0.000e+0 绝对差 2.29e-5 判据 5.000e-5 页面 0.3861 二分 0.386122881 该档四格 150 | 0.0000 | 0.3861 | 0.0000（第 4 格 SIE 打印 0.0000）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 11</code></td></tr>
+          <tr><th scope="row">第 11 章 · 页面 J 读数与 harness 复算之差（150 次迭代）</th><td>实测 1.886e-5 参照 0.000e+0 绝对差 1.89e-5 判据 5.000e-5 页面 0.7215 复算 0.72148114 |Δρ| = 2.40e-7</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 11</code></td></tr>
+          <tr><th scope="row">第 11 章 · 页面 E_H 读数与复算之差</th><td>实测 3.606e-5 参照 0.000e+0 绝对差 3.61e-5 判据 5.000e-5 页面 0.7648 复算 0.76476394</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 11</code></td></tr>
+          <tr><th scope="row">第 11 章 · 页面 SIE 读数与复算之差</th><td>实测 4.106e-5 参照 0.000e+0 绝对差 4.11e-5 判据 5.000e-5 页面 0.3786 复算 0.37864106</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 11</code></td></tr>
+          <tr><th scope="row">第 11 章 · N=1 的定义：单电子密度 ∫ρdx = 1（判据按混合迭代的电子数亏空给，见报告）</th><td>实测 0.9999972 公认 1 绝对差 2.79e-6（相对 2.79e-6） 判据 1.000e-5 Σρdx = 0.9999972107</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 11</code></td></tr>
+          <tr><th scope="row">第 11 章 · 本征值的严格分解：ε = ⟨φ|ĥ₀|φ⟩ + ⟨φ|V_H[ρ_旧]|φ⟩ ⇒ ε−½J× = ⟨ĥ₀⟩+½J×（残差）</th><td>实测 7.772e-16 公认 0.000e+0 绝对差 7.77e-16 判据 1.000e-10 ⟨ĥ₀⟩ = 0.404022032 J× = 0.721482477；页面 E_H 用的 ½J 是混合后密度的自能（0.360740572），与 J× 差 1.33e-6</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 11</code></td></tr>
+          <tr><th scope="row">第 11 章 · EXX 算符的本征方程残差 max|(ĥ₀+V_H−K̂)φ₀ − h₀φ₀|</th><td>实测 3.913e-13 公认 0.000e+0 绝对差 3.91e-13 判据 1.000e-9 V_H 与 K̂ 是同一算符 ⇒ 整项抵消，残差只剩浮点</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 11</code></td></tr>
+          <tr><th scope="row">第 11 章 · EXX 最低本征值与 Sturm 二分的 h₀ 之差</th><td>实测 8.327e-15 参照 0.000e+0 绝对差 8.33e-15 判据 1.000e-9 EXX 0.386122881175 h₀ 0.386122881174 ½J[ρ₀] = 0.396084</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 11</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c12">
+        <summary><b>第 12 章</b><span class="claim-count">4 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 12 章 · FCI 变分下压：max[FCI(M)-FCI(M-1)]</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 FCI(2)=1.56441 FCI(max)=1.52535</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 12</code></td></tr>
+          <tr><th scope="row">第 12 章 · MP2 相关能每项恒负：max[MP2(M)-MP2(M-1)]</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 MP2(2)=1.56441 MP2(max)=1.49302</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 12</code></td></tr>
+          <tr><th scope="row">第 12 章 · FCI(M=4) 与 FCI(满阶梯) 之差（收敛判据）</th><td>实测 1.000e-5 参照 0.000e+0 绝对差 1.00e-5 判据 2.000e-5 FCI(4)=1.52536 FCI(8)=1.52535</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 12</code></td></tr>
+          <tr><th scope="row">第 12 章 · g=0 时 FCI 与 HF 重合（无相互作用 ⇒ 无相关）</th><td>实测 0.000e+0 参照 0.000e+0 绝对差 0.00e+0 判据 1.000e-6 g=0：HF=0.77225 FCI=0.77225 MP2=0.77225</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 12</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c13">
+        <summary><b>第 13 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 13 章 · g=0 时 KS-DFT 精确：|E_KS-E_FCI|</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 5.000e-6 E_KS=E_FCI=0.77225（无相互作用，KS 循环免拟合）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 13</code></td></tr>
+          <tr><th scope="row">第 13 章 · E_FCI 与泛函参数 λ 无关</th><td>实测 1.52536 参照 1.52536 绝对差 0.00e+0（相对 0.00e+0） 判据 5.000e-6 λ=0.5→E_FCI=1.52536 λ=1→E_FCI=1.52536</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 13</code></td></tr>
+          <tr><th scope="row">第 13 章 · λ=1 抵消全部自能：E_KS(λ=1) 回到 g=0 的值</th><td>实测 0.77225 参照 0.77225 绝对差 0.00e+0（相对 0.00e+0） 判据 5.000e-6 E_KS(λ=1,g=3)=0.77225 E_KS(g=0)=0.77225</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 13</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c14">
+        <summary><b>第 14 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 14 章 · 收缩 AO 归一化：S_00（对角重叠）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-12 S_11=1，S_01=0.659314</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 14</code></td></tr>
+          <tr><th scope="row">第 14 章 · Löwdin 正交恒等式 max|XᵀSX - I|</th><td>实测 6.661e-16 公认 0.000e+0 绝对差 6.66e-16 判据 1.000e-9 本征值 0.3407,1.6593</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 14</code></td></tr>
+          <tr><th scope="row">第 14 章 · harness 直算 E_HF vs 页面默认档读数之差</th><td>实测 3.501e-6 参照 0.000e+0 绝对差 3.50e-6 判据 5.000e-6 直算 -1.116714 页面 -1.11671（Szabo–Ostlund STO-3G ≈ -1.1167）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 14</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c15">
+        <summary><b>第 15 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 15 章 · FCI 变分下界：max[E_FCI-E_RHF]（应为 ≤0 的越界量）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 扫描 R=1.0…6.0，最负缺口见下（ΔE 静 &gt;0）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 15</code></td></tr>
+          <tr><th scope="row">第 15 章 · 大 R 下 FCI 回到 2E_H 正确极限之差</th><td>实测 0.0002384754 参照 0.000e+0 绝对差 2.38e-4 判据 0.0005 E_FCI(R=6)=-0.93340 2E_H=-0.93316</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 15</code></td></tr>
+          <tr><th scope="row">第 15 章 · 页面 E_RHF vs harness 直算（R=1.4）之差</th><td>实测 3.501e-6 参照 0.000e+0 绝对差 3.50e-6 判据 5.000e-6 页面 -1.11671 直算 -1.116714</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 15</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c16">
+        <summary><b>第 16 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 16 章 · 收敛极小点驻条件 |∂E/∂R|</th><td>实测 8.336e-6 公认 0.000e+0 绝对差 8.34e-6 判据 0.0005 Rₑ=1.3493，残差 -8.34e-6</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 16</code></td></tr>
+          <tr><th scope="row">第 16 章 · harness 独立算 ω vs 页面 ωₑ 之差</th><td>实测 0.1856597 参照 0.000e+0 绝对差 1.86e-1 判据 1 直算 7733.19 页面 7733 cm⁻¹（μ=459.038，1 Ha=219474.63 cm⁻¹）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 16</code></td></tr>
+          <tr><th scope="row">第 16 章 · 页面收敛 E vs harness 全局极小能量之差</th><td>实测 5.340e-6 参照 0.000e+0 绝对差 5.34e-6 判据 0.0001 页面 -1.11750 细扫描 -1.11751 Ha</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 16</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c17">
+        <summary><b>第 17 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 17 章 · harness 解析 E₀ vs 页面初始读数之差</th><td>实测 4.847e-5 参照 0.000e+0 绝对差 4.85e-5 判据 0.0001 解析 -0.547452 页面 -0.5475 Ha（θ=-0.79，ρ₊=-1.0000）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 17</code></td></tr>
+          <tr><th scope="row">第 17 章 · 能量守恒：相对漂移 |ΔE/E₀|（理想 0）</th><td>实测 2.900e-10 公认 0.000e+0 绝对差 2.90e-10 判据 0.001 走 40 步后 2.90e-10，讲义标尺 1e-3 以内</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 17</code></td></tr>
+          <tr><th scope="row">第 17 章 · σₓ 本征态布居守恒 max|ρ_L(t)-cos²(π/4)|</th><td>实测 1.110e-16 公认 0.000e+0 绝对差 1.11e-16 判据 0.0005 cos²(π/4)=0.5000，ρ_L 全程读数 0.500–0.500</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 17</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c18">
+        <summary><b>第 18 章</b><span class="claim-count">4 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 18 章 · 同核 H₂ 永久偶极 μ(F=0)（反演对称，理想 0）</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 R=1.35，μ_z(F=0)=0.0e+0（红外静默）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 18</code></td></tr>
+          <tr><th scope="row">第 18 章 · 能量对 F 偶对称 |E(+F)-E(-F)|（理想 0）</th><td>实测 6.661e-16 公认 0.000e+0 绝对差 6.66e-16 判据 1.000e-12 E(±0.02)=-1.1180807</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 18</code></td></tr>
+          <tr><th scope="row">第 18 章 · 偶极对 F 奇对称 |μ(+F)+μ(-F)|（理想 0）</th><td>实测 6.106e-16 公认 0.000e+0 绝对差 6.11e-16 判据 1.000e-12 μ(0.02)=0.057999</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 18</code></td></tr>
+          <tr><th scope="row">第 18 章 · harness 自算 α vs 页面读数之差</th><td>实测 0.0004860257 参照 0.000e+0 绝对差 4.86e-4 判据 0.05 自算 2.9005 页面 2.9 a₀³（R=1.35）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 18</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c19">
+        <summary><b>第 19 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 19 章 · R→∞ 时 E(HeH⁺) 回到 He 原子极限之差</th><td>实测 9.236e-8 参照 0.000e+0 绝对差 9.24e-8 判据 0.0001 E(R=8)=-2.691695 E(He)=-2.691694 Ha</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · Mulliken 电荷加和 qHe+qH = 净电荷 +1（定义恒等式）</th><td>实测 1 公认 1 绝对差 0.00e+0（相对 0.00e+0） 判据 0.005 qHe=0.428 qH=0.572（R=1.50）</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 19</code></td></tr>
+          <tr><th scope="row">第 19 章 · 页面 E_HF vs harness 直算之差（R=1.5）</th><td>实测 2.190e-6 参照 0.000e+0 绝对差 2.19e-6 判据 5.000e-6 页面 -2.86945 直算 -2.869448 Ha</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 19</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c20">
+        <summary><b>第 20 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 20 章 · 嵌套基组变分下压：max[E(n)-E(n-1)]</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-6 E(1)=-0.752631 → E(顶)=-1.128385 Ha</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 20</code></td></tr>
+          <tr><th scope="row">第 20 章 · harness 递归算顶级 E vs 页面读数之差</th><td>实测 3.906e-7 参照 0.000e+0 绝对差 3.91e-7 判据 2.000e-6 递归 -1.128385 页面 -1.128385 Ha（s 极限附近）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 20</code></td></tr>
+          <tr><th scope="row">第 20 章 · harness 递归顶级 Rₑ vs 页面读数之差</th><td>实测 2.219e-5 参照 0.000e+0 绝对差 2.22e-5 判据 0.002 递归 1.3840 页面 1.384 a₀（第 16 章优化器）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 20</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c21">
+        <summary><b>第 21 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 21 章 · 页面 IPv vs harness 直算之差</th><td>实测 5.939e-7 参照 0.000e+0 绝对差 5.94e-7 判据 5.000e-5 页面 0.5782 直算 0.57820 Ha</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 21</code></td></tr>
+          <tr><th scope="row">第 21 章 · 页面 Koopmans(-ε) vs harness -ε_HOMO 之差</th><td>实测 5.939e-7 参照 0.000e+0 绝对差 5.94e-7 判据 5.000e-5 页面 0.5782 直算 0.57820 Ha</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 21</code></td></tr>
+          <tr><th scope="row">第 21 章 · 极小基恒等式 |IPv(ΔSCF)-Koopmans|</th><td>实测 7.772e-16 参照 0.000e+0 绝对差 7.77e-16 判据 1.000e-9 IPv=0.57820 Koopmans=0.57820（同一支 σg 轨道）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 21</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c22">
+        <summary><b>第 22 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 22 章 · 页面 mode0 能量 vs harness 直算之差</th><td>实测 3.501e-6 参照 0.000e+0 绝对差 3.50e-6 判据 5.000e-6 页面 -1.11671 Ha 直算 -1.116714</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 22</code></td></tr>
+          <tr><th scope="row">第 22 章 · 页面"算法差"偏差 vs harness 定义式 |val-ref|/|ref| 之差</th><td>实测 9.425e-10 参照 0.000e+0 绝对差 9.43e-10 判据 3.000e-6 页面 3.00e-5 定义式 3.00e-5（ref=-1.11668）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 22</code></td></tr>
+          <tr><th scope="row">第 22 章 · ch22 mode0 能量 vs ch14 页面默认档 E_HF 之差</th><td>实测 3.501e-6 参照 0.000e+0 绝对差 3.50e-6 判据 5.000e-6 ch14 -1.11671 ch22 直算 -1.11671 Ha（同一 R=1.4/STO-3G）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 22</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      <details class="claim-group" id="claim-f-c23">
+        <summary><b>第 23 章</b><span class="claim-count">3 项判据</span></summary>
+        <table class="software-matrix">
+        <thead><tr><th>判据（harness 原文）</th><th>它给出的实测</th><th>本轮判定 · 出处 · 怎么复现</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 23 章 · FCI 变分下压：max[FCI(M)-FCI(M-1)]</th><td>实测 0.000e+0 公认 0.000e+0 绝对差 0.00e+0 判据 1.000e-12 FCI(2)=1.52679 FCI(16)=1.52535</td><td>✓ 本轮判绿　期望值出处：公认（解析式／定义常量／恒等式）　重跑：<code>node _labtests.js QM 23</code></td></tr>
+          <tr><th scope="row">第 23 章 · E_HF 与基组无关：HF(M=顶) 应等于 HF(M=2)</th><td>实测 1.56441 参照 1.56441 绝对差 0.00e+0（相对 0.00e+0） 判据 1.000e-6 HF=1.56441（M=2 与 M=16 同值 ⇒ 纯方法误差，加基组不动）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 23</code></td></tr>
+          <tr><th scope="row">第 23 章 · ch23 FCI(4) vs ch12 FCI(4)</th><td>实测 1.52536 参照 1.52536 绝对差 0.00e+0（相对 0.00e+0） 判据 2.000e-5 ch23 1.52536 ch12 1.52536（同源模型，跨页核对）</td><td>✓ 本轮判绿　期望值出处：参照（本站另一条路径或另一档参数）　重跑：<code>node _labtests.js QM 23</code></td></tr>
+        </tbody>
+      </table>
+      </details>
+      </div>
+    </section>
+
+
+  </main>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChemLab · 计算化学实验室</title>
+<meta name="description" content="从电子结构、分子模拟到工业流程，沿跨尺度图谱探索算法、软件输入和交互实验。">
+<link rel="stylesheet" href="_portal.css?v=20261220B">
+<link rel="stylesheet" href="_atlas.css?v=20261220D">
+<link rel="stylesheet" href="_theme.css?v=20261220N">
+</head>
+<body class="portal">
+<main>
+  <section class="showcase">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="bound stage-inner">
+      <div class="pitch">
+        <div class="overline">COMPUTATIONAL CHEMISTRY</div>
+        <h1>计算化学实验室</h1>
+        <p>从电子结构到工厂流程，沿着计算结果找下一步。</p>
+        <div class="actions">
+          <a class="start" id="start" href="MD/chapter-01.html?path=1"><span>开始学习</span><i data-icon="right"></i></a>
+          <a class="outline" href="learning-path.html"><i data-icon="route"></i><span>学习路线</span></a>
+        </div>
+      </div>
+      <div class="viewer">
+        <canvas id="molecule" tabindex="0" role="img" aria-label="分子球棍模型，可拖动或用方向键旋转"></canvas>
+        <div class="switcher">
+          <button aria-label="上一个分子" data-icon="leftSmall"></button>
+          <span id="compound" aria-live="polite"></span>
+          <button aria-label="下一个分子" data-icon="rightSmall"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bound" id="atlas" aria-label="跨尺度计算图谱">
+    <header><h2>从微观到宏观</h2><small class="atlas-hint">选择尺度，查看算法和学习章节</small><a href="software.html?lab=IND&amp;case=flash&amp;tool=Aspen%20Plus">Aspen Plus · 闪蒸实验 ↗</a></header>
+    <div class="scale-track" aria-label="选择研究尺度"></div>
+    <div class="scale-detail"></div>
+    <section id="labs" class="scale-books">
+      <div class="books-head">
+        <h2>探索实验室</h2>
+        <div class="books-tabs">
+          <button data-scope="scale" aria-pressed="true">当前尺度</button>
+          <button data-scope="all" aria-pressed="false">全部章节</button>
+          <button data-scope="gallery" aria-pressed="false">实验室总览</button>
+        </div>
+        <input type="search" id="books-search" placeholder="搜索章号、算法或软件" aria-label="搜索全部章节、算法或软件">
+      </div>
+      <div class="books-index"></div>
+      <div class="books-gallery">
+    <div class="section-row">
+      <span class="counts">7 个实验室 · 133 章 + 24 节实操</span><a class="project-all" href="ChemLab-python.zip" download>下载 133 份 Python 练习 ↓</a>
+      <div class="layouts">
+        <button data-icon="grid" aria-label="网格视图" aria-pressed="true"></button>
+        <button data-icon="list" aria-label="列表视图" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div class="extra-courses"><a href="practice.html?unit=PRE00">跨尺度衔接课 ↗</a><a href="practice.html?unit=IND00">工业流程实操 ↗</a></div>
+    <div class="labs">
+      <a class="tile" href="MD/index.html" style="--rgb:73,225,210">
+        <div class="art"><canvas data-lab="MD" aria-hidden="true"></canvas><b>MD</b></div>
+        <div class="summary"><div><h3>分子动力学</h3><i data-icon="right"></i></div>
+          <p>追踪粒子运动，探索力场、系综与自由能。</p><small><i data-icon="book"></i><span>55 章</span></small>
+        </div>
+      </a>
+      <a class="tile" href="QM/index.html" style="--rgb:175,140,255">
+        <div class="art"><canvas data-lab="QM" aria-hidden="true"></canvas><b>QM</b></div>
+        <div class="summary"><div><h3>量子化学</h3><i data-icon="right"></i></div>
+          <p>从波函数出发，计算电子结构与化学键。</p><small><i data-icon="book"></i><span>24 章</span></small>
+        </div>
+      </a>
+      <a class="tile" href="AIMD/index.html" style="--rgb:90,174,255">
+        <div class="art"><canvas data-lab="AIMD" aria-hidden="true"></canvas><b>AIMD</b></div>
+        <div class="summary"><div><h3>第一性原理分子动力学</h3><i data-icon="right"></i></div>
+          <p>实时计算原子受力，模拟化学反应与能量变化。</p><small><i data-icon="book"></i><span>28 章</span></small>
+        </div>
+      </a>
+      <a class="tile" href="MC/index.html" style="--rgb:255,181,97">
+        <div class="art"><canvas data-lab="MC" aria-hidden="true"></canvas><b>MC</b></div>
+        <div class="summary"><div><h3>蒙特卡洛</h3><i data-icon="right"></i></div>
+          <p>用随机采样研究相变、成核与临界现象。</p><small><i data-icon="book"></i><span>9 章</span></small>
+        </div>
+      </a>
+      <a class="tile" href="TN/index.html" style="--rgb:129,162,255">
+        <div class="art"><canvas data-lab="TN" aria-hidden="true"></canvas><b>TN</b></div>
+        <div class="summary"><div><h3>张量网络</h3><i data-icon="right"></i></div>
+          <p>用矩阵乘积态描述多体量子系统。</p><small><i data-icon="book"></i><span>5 章</span></small>
+        </div>
+      </a>
+      <a class="tile" href="ML/index.html" style="--rgb:250,138,181">
+        <div class="art"><canvas data-lab="ML" aria-hidden="true"></canvas><b>ML</b></div>
+        <div class="summary"><div><h3>科学机器学习</h3><i data-icon="right"></i></div>
+          <p>从原子描述符到势能面拟合与主动学习。</p><small><i data-icon="book"></i><span>6 章</span></small>
+        </div>
+      </a>
+      <a class="tile" href="CFD/index.html" style="--rgb:94,203,249">
+        <div class="art"><canvas data-lab="CFD" aria-hidden="true"></canvas><b>CFD</b></div>
+        <div class="summary"><div><h3>计算流体力学</h3><i data-icon="right"></i></div>
+          <p>离散连续方程，模拟流体与波的传播。</p><small><i data-icon="book"></i><span>6 章</span></small>
+        </div>
+      </a>
+    </div>
+      </div>
+    </section>
+  </section>
+  <section id="resources" class="bound">
+    <h2>讲义与资料</h2>
+    <div class="materials">
+      <a href="primer.html"><i data-icon="book"></i><span>预备课 · 单位、对数轴与误差棒</span></a>
+      <a href="讲义/系统讲义.pdf"><i data-icon="file"></i><span>系统讲义 · PDF</span></a>
+      <a href="讲义/系统讲义.docx" download><i data-icon="download"></i><span>下载系统讲义 · Word</span></a>
+    </div>
+    <div class="ledgers"><span>数值验证</span>
+      <a href="MD/anchor-board.html">MD</a>
+      <a href="QM/anchor-board.html">QM</a>
+      <a href="AIMD/anchor-board.html">AIMD</a>
+      <a href="MC/anchor-board.html">MC</a>
+      <a href="TN/anchor-board.html">TN</a>
+      <a href="ML/anchor-board.html">ML</a>
+      <a href="CFD/anchor-board.html">CFD</a>
+    </div>
+  </section>
+  <footer class="bound"><span>ChemLab · 各实验室的数值验证页列出了计算结果与偏差。</span></footer>
+</main>
+<script src="_models.js?v=20261220A"></script>
+<script src="_visuals.js?v=20261220E"></script>
+<script src="_explore.js?v=20261220E"></script><script src="_catalog.js?v=20261220G"></script><script src="_campus.js?v=20261220K"></script><script src="_glossary.js?v=20261220A"></script>
+<script src="_workshop.js?v=20261220D"></script><script src="QM/practice.js?v=20261220D"></script><script src="_atlas.js?v=20261220D"></script><script src="_i18n.js?v=20261220J"></script><script src="_motion.js?v=20261220C"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CFD Lab · 从零开发一个连续介质求解器：守恒、精度与熵</title>
+  <link rel="stylesheet" href="styles.css?v=20261220A">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body>
+  <main class="home-shell">
+    <header class="home-hero">
+      <div class="sister-nav"><a href="../index.html">← 物理引擎实验室</a><span> · <a href="../learning-path.html">零基础导读（按依赖排的路线）</a></span><span>姊妹课程：<a href="../QM/index.html">QM Lab 电子结构</a> · <a href="../AIMD/index.html">AIMD Lab 反应动力学</a> · <a href="../TN/index.html">TN Lab 张量网络</a> · <a href="../MD/index.html">MD Lab 分子模拟</a> · <a href="../ML/index.html">ML Lab 科学机器学习</a> · <a href="../CFD/index.html">CFD Lab 数值流体</a> · <a href="../MC/index.html">MC Lab 蒙特卡洛与统计物理</a>。本站负责连续介质这一维：没有解析解的时候，凭什么信你的场。</span></div>
+      <div class="eyebrow">CFD LAB · CONTINUUM SOLVERS FROM SCRATCH</div>
+      <h1>从零开发一个数值流体引擎：守恒、精度与熵</h1>
+      <p>没有 FFTW，没有 OpenFOAM：复数 FFT、谱导数、2/3 去混叠、RK3、有限体积通量、Riemann 求解器、D2Q9 碰撞-传播全部自己写。每一章都撞一个解析锚——Taylor–Green 涡按 e^{−2νt} 精确衰减、Cole–Hopf 把 Burgers 变成热方程、tanh 剪切层的长波增长率是 k·ΔU/2、浅水 dam-break 的中间态由 Riemann 不变量与 Rankine–Hugoniot 闭式给出。数字不吻合就先怀疑代码，再怀疑教科书。</p>
+    </header>
+    <section class="course-roadmap" aria-label="课程开发路线">
+      <div class="roadmap-heading"><div><div class="eyebrow">COURSE PIPELINE</div><h2>一条从"格式写对了没"到"解允许存在吗"的路线</h2></div><p>第 0 章把不可压约束与导数精度做成恒等式；第 1 章用 Cole–Hopf 给一个不依赖任何格式的参考解；第 2 章去看只有数值解存在的东西（湍流），靠两条守恒律撑住；第 3 章把不稳定性量出来；第 4 章换一套完全不同的机器（介观）去撞同一个 Poiseuille；第 5 章走到双曲系统，那里"守恒"和"正确"第一次分家。</p></div>
+      <div class="roadmap-grid">
+        <a class="roadmap-stage" href="chapter-00.html"><span>A · 第 0 章</span><strong>压力是拉格朗日乘子</strong><small>涡量–流函数把 ∇·u=0 写成恒等式；谱导数 1×10⁻¹⁴ vs 差分 1.3×10⁻²；去混叠一关，Parseval 立刻差 10⁻⁷</small></a>
+        <a class="roadmap-stage" href="chapter-01.html"><span>B · 第 1 章</span><strong>一个非线性项就够</strong><small>Burgers：Cole–Hopf 参考解、阶数实测（1.71 / 3.83）、CFL 两支、膨胀激波被中心通量稳稳留住</small></a>
+        <a class="roadmap-stage" href="chapter-02.html"><span>C · 第 2 章</span><strong>两条守恒律，两个级串</strong><small>二维湍流：能量往大尺度走、拟涡性往小尺度走；E(k)=Z(k)/k² 的壳谱恒等式</small></a>
+        <a class="roadmap-stage" href="chapter-03.html"><span>D · 第 3 章</span><strong>剪切层把能量借给扰动</strong><small>Kelvin–Helmholtz：σ=k·dU/2·F(kδ) 长波极限实测 1.005，总能量一条平线</small></a>
+        <a class="roadmap-stage" href="chapter-04.html"><span>E · 第 4 章</span><strong>介观替代微观</strong><small>D2Q9：ν=(τ−½)/3 反解、抛物线残差 2×10⁻¹⁴、无滑移面落在半格处（改对 op 表之后）</small></a>
+        <a class="roadmap-stage active" href="chapter-05.html"><span>F · 第 5 章</span><strong>激波、熵与干床</strong><small>浅水 Riemann 解二分求中间态；Godunov 在干床处给出 NaN——守恒 ≠ 正确，也 ≠ 可用</small></a>
+        <span class="roadmap-stage planned"><span>G · 第 6-7 章 在建</span><strong>可压缩 Navier–Stokes 与场论桥</strong><small>能量守恒的完整账、激波界面的 Godunov 顺序、以及把谱方法搬到曲面网格上</small></span>
+      </div>
+      <div class="advanced-roadmap"><span>七站一条链路：QM 给势能面，MD 给系综，AIMD 把两者接起来，TN 压缩 Hilbert 空间，ML 用数据代替方程，MC 用随机数造热力学，本站负责连续介质那一头。</span><span><a href="anchor-board.html">课程账本·数值锚点 →</a> <a href="../ML/chapter-01.html">ML：差分误差的 U 形 →</a> <a href="../MD/chapter-13.html">MD：统计误差与自相关 →</a> <a href="../TN/chapter-01.html">TN：截断误差的定理 →</a></span></div>
+    </section>
+    <section class="course-grid" aria-label="课程章节">
+      <a class="course-card featured" href="chapter-00.html"><span>第 0 章</span><h2>压力不是被算出来的</h2><p>不可压条件写成结构，导数写成恒等式。然后面对谱方法唯一的陷阱：乘积会把谱撑出截止之外。</p><b>开始学习 →</b></a>
+      <a class="course-card" href="chapter-01.html"><span>第 1 章</span><h2>参考解不必是数值解</h2><p>Cole–Hopf 把 Burgers 变成热方程；熵条件是一条能被格式违反的物理事实。</p><b>进入激波台 →</b></a>
+      <a class="course-card" href="chapter-02.html"><span>第 2 章</span><h2>没有解析解也要对账</h2><p>湍流：Parseval、E=Z/k²、注入与耗散的符号。惯性区太窄时，斜率只报读数不设门限。</p><b>进入湍流台 →</b></a>
+      <a class="course-card" href="chapter-03.html"><span>第 3 章</span><h2>增长率可以手算</h2><p>Kelvin–Helmholtz：扰动涨一千倍而总能量不动；周期盒子的几何决定了常数是哪个。</p><b>进入稳定性台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-04.html"><span>第 4 章</span><h2>换一套机器</h2><p>玻尔兹曼方程 + BGK 碰撞，粘度从一个松弛时间来。同一道 Poiseuille，两台机器互为对照组。</p><b>进入介观台 →</b></a>
+      <a class="course-card" href="chapter-05.html"><span>第 5 章</span><h2>精确解也会失守</h2><p>浅水 dam-break 的中间态可以闭式写出来——而用精确 Riemann 通量的格式在干床处给出 NaN。</p><b>进入双曲台 →</b></a>
+      <span class="course-card planned"><span>第 6 章 · 在建</span><h2>可压缩与能量账</h2><p>把总能量、动能与内能分开记账；激波熵增与数值加热的分离。</p><b>下一章开工 →</b></span>
+    </section>
+  </main>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script><script src="../_visuals.js?v=20261220E"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

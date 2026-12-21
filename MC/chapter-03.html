@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MC Lab · 有限盒子里量出的指数：三个命中，一个故意失手</title>
+  <link rel="stylesheet" href="styles.css?v=20261006F"><link rel="stylesheet" href="lesson.css?v=20261006F">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body data-chapter="3">
+  <main class="chapter-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">临界现象 · 独立实验页面</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="chapter-title"><div id="chapterEyebrow" class="eyebrow"></div><h1 id="chapterTitle"></h1><p id="chapterIntro"></p></header>
+    <nav id="chapterNav" class="chapter-nav" aria-label="章节导航"></nav>
+    <section class="chapter-layout">
+      <article class="lesson">
+        <div id="lessonBody"></div>
+        <details class="source"><summary>本章使用的引擎代码</summary><pre>共享引擎：engine.js（MC.rng / MC.Lattice / MC.Ring / MC.markovRing / MC.wangLandau）
+本章实验：标度扫描与拟合：engine.js（MC.blockErr / MC.tauInt）+ 本章扫描表</pre></details>
+      </article>
+      <section class="lab">
+        <h2 id="demoTitle"></h2>
+        <div class="toolbar"><button id="runBtn" class="primary">▶ 运行</button><button id="stepBtn">单步</button><button id="resetBtn">重置</button><span id="status" class="status"></span></div>
+        <div class="canvas-wrap"><canvas id="simCanvas" width="900" height="380" role="img" aria-label="Binder 累积量交叉、磁化率峰高与 ⟨|m|⟩ 的有限尺寸标度"></canvas></div>
+        <div class="controls"><div class="control"><label>尺寸个数（L=6,8,10,12,16,20 的前若干） <output id="nlValue"></output></label><input id="nl" type="range" min="2" max="6" step="1" value="5"></div><div class="control"><label>每个尺寸的 β 点数（奇数才含 βc） <output id="nbpValue"></output></label><input id="nbp" type="range" min="3" max="15" step="2" value="9"></div><div class="control"><label>每个 β 点的更新次数 <output id="nupValue"></output></label><input id="nup" type="range" min="200" max="3000" step="100" value="1200"></div><div class="control"><label>β 窗口半宽（中心=βc） <output id="halfValue"></output></label><input id="half" type="range" min="0.01" max="0.1" step="0.005" value="0.04"></div><div class="control"><label>动力学（0 Wolff · 1 Metropolis） <output id="algoValue"></output></label><input id="algo" type="range" min="0" max="1" step="1" value="0"></div></div>
+        <div id="metrics" class="metrics"><div class="metric"><span>γ/ν</span><strong id="m1">—</strong></div><div class="metric"><span>β/ν</span><strong id="m2">—</strong></div><div class="metric"><span>ν：U4 交叉</span><strong id="m3">—</strong></div><div class="metric"><span>反面判据：峰位移动</span><strong id="m4">—</strong></div></div>
+        <canvas id="chartCanvas" width="900" height="170" role="img" aria-label="辅助曲线"></canvas>
+        <p id="labCaption" class="lab-caption"></p>
+      </section>
+    </section>
+  </main>
+  <script src="engine.js?v=20261220D"></script><script src="chapters-a.js?v=20261220A"></script><script src="chapters-b.js?v=20261220A"></script><script src="chapters-c.js?v=20261220A"></script><script src="chapters-d.js?v=20261220A"></script><script src="chapters-e.js?v=20261220A"></script>
+<script src="../_graphics.js?v=20261220B"></script><script src="../_explore.js?v=20261220E"></script><script src="../_guide.js?v=20261220G"></script><script src="../_catalog.js?v=20261220G"></script><script src="../_projects.js?v=20261220B"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

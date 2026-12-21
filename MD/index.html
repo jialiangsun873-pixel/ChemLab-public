@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MD Lab · 从零开发分子动力学引擎</title>
+  <link rel="stylesheet" href="styles.css?v=20260921">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body>
+  <main class="home-shell">
+    <header class="home-hero">
+      <div class="sister-nav"><a href="../index.html">← 物理引擎实验室</a><span> · <a href="../learning-path.html">零基础导读（按依赖排的路线）</a></span><span>七站一条链路：电子结构 → 力与轨迹 → 反应动力学 → 多体波函数 → 用数据代替方程 → 连续介质的场 → 用随机数造系综与临界点。姊妹站：<a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab（科学机器学习）</a> · <a href="../CFD/index.html">CFD Lab 数值流体</a> · <a href="../MC/index.html">MC Lab 蒙特卡洛与统计物理</a></span></div>
+      <div class="eyebrow">MD LAB · FROM FIRST PRINCIPLES</div>
+      <h1>从零开发一个分子动力学引擎</h1>
+      <p>这不是先讲完理论再看动画，而是在软件开发过程中理解 MD：每一章都实现一个小模块、运行一个可验证实验，再用代码和物理量解释它为什么成立。</p>
+    </header>
+    <section class="course-roadmap" aria-label="课程开发路线">
+      <div class="roadmap-heading"><div><div class="eyebrow">COURSE PIPELINE</div><h2>一条从状态更新到研究级扩展的开发路线</h2></div><p>每个阶段都把前一阶段的输出交给下一阶段继续使用；进入章节后，还能看到当前引擎已经累计具备哪些能力。</p></div>
+      <div class="roadmap-grid">
+        <a class="roadmap-stage" href="chapter-00.html"><span>A · 第 0-6 章</span><strong>基础引擎</strong><small>状态、力、积分、周期边界与能量账本</small></a>
+        <a class="roadmap-stage" href="chapter-07.html"><span>B · 第 7-11 章</span><strong>系综与采样</strong><small>NVE、控温、截断、邻居表和轨迹分析</small></a>
+        <a class="roadmap-stage" href="chapter-12.html"><span>C · 第 12-15 章</span><strong>分子力场</strong><small>键、角、二面角、电荷与非键组合</small></a>
+        <a class="roadmap-stage" href="chapter-16.html"><span>D · 第 16-20 章</span><strong>控制与系综</strong><small>Langevin、算法对比、压力和 NPT</small></a>
+        <a class="roadmap-stage" href="chapter-21.html"><span>E · 第 21-23 章</span><strong>约束与数值稳定</strong><small>极小化、SHAKE/RATTLE 与时间步回归</small></a>
+        <a class="roadmap-stage" href="chapter-24.html"><span>F-H · 第 24-31 章</span><strong>长程、分析与自由能</strong><small>PME、统计误差、输运、TI 与 PMF</small></a>
+        <a class="roadmap-stage" href="chapter-32.html"><span>I · 第 32-36 章</span><strong>量子路径扩展</strong><small>Ring Polymer、normal modes、P 收敛、研究级接口与多粒子三维状态</small></a>
+        <a class="roadmap-stage" href="chapter-44.html"><span>已完成 · 第 37-44 章</span><strong>生产级 PIMD、结构表征、金属多体势、输运系数与结课对照</strong><small>质量矩阵、严格 staging、模式热浴参数化、采样报告、软件适配、局部环境描述符、EAM 分项账本、热导率双路对账、与真实软件的交叉验证</small></a>
+        <a class="roadmap-stage active" href="chapter-54.html"><span>已完成 · 第 45-54 章</span><strong>增强采样：采样器接口、阶梯交换、偏置生长、平均力、非平衡功、boost、加权系综、转移矩阵谱与方法交叉验证</strong><small>Metropolis–Hastings、MALA、重要性重加权、τ_int/ESS、井间通量比、REMD 阶梯与往返、hill 历史、时间依赖重加权、well-tempered 自限制沉积、分箱平均力与力收敛判据、Jarzynski/Crooks 功等式、GaMD 的 cumulant 重加权与 ESS 代价、WE 的权重守恒，再到 MSM 的隐含时间尺度、CK 归一检验与 TICA 变分投影——最后把九章放到同一张表上互审</small></a>
+        <a class="roadmap-stage" href="advanced-topics.html"><span>收官 · 换体系</span><strong>把九章判据搬进真实项目</strong><small>先问谁有资格进表，再问谁更准，最后才问谁更快；GROMACS / OpenMM / WESTPA 的接口对照在专题中心</small></a>
+      </div>
+      <div id="advanced-roadmap" class="advanced-roadmap"><span>进阶路线从“一个 bead 数组”继续扩展到量子采样、材料势、增强采样和成品软件接口。</span><span><a href="anchor-board.html">课程账本·数值锚点 →</a> <a href="advanced-topics.html">打开增强采样专题 →</a> <a href="software-workflows.md">查看软件工作流 →</a> </span></div>
+    </section>
+    <section class="course-grid" aria-label="课程章节">
+      <a class="course-card featured" href="chapter-00.html"><span>第 0 章</span><h2>如何使用这门开发型课程</h2><p>认识状态、单步、运行、参数和实验记录。</p><b>开始学习 →</b></a>
+      <a class="course-card" href="chapter-01.html"><span>第 1 章</span><h2>一个粒子如何运动</h2><p>位置、速度、加速度和时间步。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-02.html"><span>第 2 章</span><h2>多个粒子和牛顿第二定律</h2><p>成对作用力与动量守恒。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-03.html"><span>第 3 章</span><h2>Lennard–Jones 势</h2><p>势能曲线、平衡距离和排斥/吸引。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-04.html"><span>第 4 章</span><h2>Velocity Verlet 积分</h2><p>位置、重算力、速度的完整循环。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-05.html"><span>第 5 章</span><h2>周期性边界条件</h2><p>盒子边界与 minimum image convention。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-06.html"><span>第 6 章</span><h2>能量、温度和动量</h2><p>用守恒量判断模拟是否可信。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-07.html"><span>第 7 章</span><h2>NVE 系综</h2><p>孤立系统中的能量守恒。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-08.html"><span>第 8 章</span><h2>恒温器和 NVT 系综</h2><p>为什么以及如何控制温度。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-09.html"><span>第 9 章</span><h2>截断半径</h2><p>减少远距离力计算的成本。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-10.html"><span>第 10 章</span><h2>邻居表</h2><p>从 O(N²) 走向更高效的搜索。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-11.html"><span>第 11 章</span><h2>径向分布函数和均方位移</h2><p>从轨迹提取结构与扩散信息。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-12.html"><span>第 12 章</span><h2>从粒子模型到分子模型</h2><p>谐键把独立粒子连接成简单分子。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-13.html"><span>第 13 章</span><h2>角势与三原子分子</h2><p>用角拓扑表达分子弯曲和多体力。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-14.html"><span>第 14 章</span><h2>二面角与构象旋转</h2><p>四原子链展示 trans、gauche 与扭转势垒。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-15.html"><span>第 15 章</span><h2>库仑相互作用与电荷</h2><p>带电粒子对比 LJ、电荷和组合非键势。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-16.html"><span>第 16 章</span><h2>Langevin 恒温器</h2><p>用摩擦和随机噪声实现更真实的热浴。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-17.html"><span>第 17 章</span><h2>Berendsen 与 Langevin 控温对比</h2><p>比较平滑拉温和随机热浴的采样差异。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-18.html"><span>第 18 章</span><h2>速度分布与 Maxwell-Boltzmann 检验</h2><p>用 vx 直方图检查热浴采样是否可信。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-19.html"><span>第 19 章</span><h2>压力、Virial 与盒子体积</h2><p>从粒子间力计算压力并观察密度效应。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-20.html"><span>第 20 章</span><h2>Berendsen Barostat 与 NPT 控压</h2><p>让盒长响应压力误差，比较固定盒和可变盒。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-21.html"><span>第 21 章</span><h2>能量极小化与坏接触修复</h2><p>比较最陡下降和 FIRE 如何修复坏接触。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-22.html"><span>第 22 章</span><h2>SHAKE/RATTLE 约束与硬键时间步</h2><p>用键长投影解释约束算法如何稳定硬键。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-23.html"><span>第 23 章</span><h2>时间步稳定性与能量漂移地图</h2><p>扫描 Δt，比较 Euler 与 Velocity Verlet 的稳定范围。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-24.html"><span>第 24 章</span><h2>势能平移、Switching 与截断连续性</h2><p>比较硬截断、势能平移和 force switching 在截断点的行为。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-25.html"><span>第 25 章</span><h2>Ewald/PME 长程静电概念模型</h2><p>拆分 real-space 与 reciprocal-space，理解周期体系中的长程库仑作用。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-26.html"><span>第 26 章</span><h2>周期静电边界、净电荷与长程误差收敛</h2><p>比较中性、净电荷和偶极体系，理解中和背景与 PME 网格精度。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-27.html"><span>第 27 章</span><h2>误差条、Block Average 与统计收敛</h2><p>用相关时间序列、block 均值和有效样本数理解统计误差。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-28.html"><span>第 28 章</span><h2>自相关函数、积分平台与输运系数</h2><p>从时间相关函数积分理解扩散、黏度和热导率的统一框架。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-29.html"><span>第 29 章</span><h2>Einstein 关系与 Green-Kubo 对比</h2><p>用同一条速度轨迹比较 MSD 斜率和 VACF 积分。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-30.html"><span>第 30 章</span><h2>热力学积分与自由能路径</h2><p>沿 λ 路径采样平均势能导数，用梯形积分估计自由能差。</p><b>进入章节 →</b></a>
+      <a class="course-card" href="chapter-31.html"><span>第 31 章</span><h2>Umbrella Sampling、PMF 与窗口拼接</h2><p>用多个偏置窗口覆盖反应坐标，并通过 WHAM 风格重加权恢复自由能轮廓。</p><b>进入章节 →</b></a>
+      <a class="course-card next-frontier" href="chapter-32.html"><span>第 32 章</span><h2>PIMD 与 Ring Polymer</h2><p>把一个量子粒子映射成 P 个 bead，拆开物理势能、弹簧能和质心路径。</p><b>进入量子路径实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-33.html"><span>第 33 章 · 新增</span><h2>Normal modes、Staging 与 PIMD 温控</h2><p>把 bead 速度变换到质心与内部模式，观察高频环模并比较三种教学版 thermostat。</p><b>进入模式实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-34.html"><span>第 34 章 · 新增</span><h2>P 收敛与路径积分离散化</h2><p>固定模式控制协议，扫描 bead 数 P，区分路径积分离散化误差与 normal-mode 稳定性。</p><b>进入收敛实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-35.html"><span>第 35 章 · 新增</span><h2>从教学扫描到研究级 PIMD 接口</h2><p>比较 bead、normal modes、staging-like 表示，以及 Internal only、PILE-like、GLE-like 模式热浴。</p><b>进入接口实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-36.html"><span>第 36 章 · 新增</span><h2>多粒子三维 PIMD 状态</h2><p>从一维单粒子 ring polymer 扩展到带质量、三维坐标和质量加权质心的多粒子 bead 状态。</p><b>进入多粒子实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-37.html"><span>第 37 章 · 新增</span><h2>质量矩阵与严格 staging</h2><p>用严格 staging 变换把环弹簧项对角化，比较 bead、normal modes、staging 三种积分空间并对账模式质量。</p><b>进入质量矩阵实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-38.html"><span>第 38 章 · 新增</span><h2>PILE、PILE-L 与 GLE 参数化</h2><p>给模式质量谱接入解析最优阻尼 2ωₖ、两种质心热浴、带记忆变量的 GLE 色噪声和可校验的参数文件。</p><b>进入模式热浴实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-39.html"><span>第 39 章 · 新增</span><h2>研究级采样协议</h2><p>平衡与产出分段、独立种子重复、block/ACF 误差条、P 加倍对照和 checkpoint 断点续跑。</p><b>进入协议实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-40.html"><span>第 40 章 · 新增</span><h2>软件输入/输出适配层</h2><p>同一份 canonical 协议翻译成 GROMACS、NAMD、AMBER、OpenMM、LAMMPS 与 i-PI 的输入文件，用独立解析器读回并核对单位与输出字段。</p><b>进入适配层实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-41.html"><span>第 41 章 · 新增</span><h2>局部环境描述符</h2><p>把每个原子的邻居壳压成定长指纹：径向对称函数、软分箱键角直方图、刚体变换与原子置换下的不变性自检，再用留一最近质心区分体相、表面、空位与畴界。</p><b>进入指纹实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-42.html"><span>第 42 章 · 新增</span><h2>EAM 多体势：能量不再成对可加</h2><p>对势只留排斥，吸引交给嵌入函数 F(ρ)：状态方程给出 a₀、内聚能与可加分项的体模量，空位/间隙/台阶的形成能拆成键账本→刚性格点→弛豫三档，再导出一页能按 1/N_r² 读回自己的参数文件。</p><b>进入多体势实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-43.html"><span>第 43 章 · 新增</span><h2>热导率：同一种热的两种称法</h2><p>给引擎加一个能量流可观测量：逐键功率 s_ij 与 Hardy 流 S。平衡态的 Green–Kubo 自相关、Helfand 位移，和非平衡三明治温度梯度的面流，在同一单位 1/τ_LJ 下称出同一个 κ，外加"注入功率 = 移出功率"的稳态对账。</p><b>进入输运系数实验室 →</b></a>
+      <a class="course-card next-frontier" href="chapter-44.html"><span>第 44 章 · 结课</span><h2>结课对照：和一台真实软件跑同一个实验</h2><p>同一份协议、同一批冻结坐标、同一套单位，交给 OpenMM 的 Reference 平台离线跑一遍：力层比到 10<sup>-12</sup>，能量层分别记账两种时间格点，统计层只按误差棒判重合；最后导出一份含初态校验和、九项账目与已知极限的 <strong>mdlab.experiment/1</strong> 实验记录和 Markdown 报告。</p><b>进入双引擎对账台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-45.html"><span>第 45 章 · 增强采样</span><h2>Metropolis 与详细平衡：采样器是一种可编程的接口</h2><p>目标分布还是第 31 章那口双井，精确答案照样能积分出来。一条 Metropolis–Hastings 规则装下五种采样器（随机游走、MALA、高温+重加权、反号判据、从不拒绝），然后用均值守则、误差棒一致性、井间通量比与逐 bin 形状四本账把它们分开——错的规则会错在事先写好的那一行。</p><b>进入 MCMC 账本台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-46.html"><span>第 46 章 · 增强采样</span><h2>Replica exchange：把一条链复制成一族</h2><p>判据只有一行 Δ=(βᵢ−βⱼ)(Uᵢ−Uⱼ)，温度阶梯与 λ 阶梯在它下面只是两种记账。代价是账本必须拆成两套：身份查"每一级还是不是自己那个温度的玻尔兹曼分布"，效率查接受率、梯空间访问、完整往返与冷级翻墙率——因为<strong>把判据换号之后，效率读数反而更好看</strong>。</p><b>进入阶梯交换台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-47.html"><span>第 47 章 · 增强采样</span><h2>Metadynamics：往自由能面上填沙子</h2><p>每 K 步在 CV 当前位置沉积一个小高斯，去过的地方被抬起来，稀有区就不再只由 e<sup>−F/T</sup> 决定。账本分成三组：<strong>覆盖</strong>（三条区域到没到过）、<strong>生长</strong>（V 是否长成 −F 的影子）、<strong>重建</strong>（用 exp(+V/T) 减回去之后对不对）——不减偏置的那条曲线很稳，稳的是 F+V。</p><b>进入偏置生长台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-48.html"><span>第 48 章 · 增强采样</span><h2>Well-Tempered Metadynamics：给偏置装刹车</h2><p>hill 高度乘一个自限制因子 e<sup>−V/ΔT</sup>，偏置越高、后落的 hill 越小：V 不再线性发散，而是收敛到 −(γ−1)/γ·(F−C)。于是"偏置长成了什么形状"变成一条<strong>可以拟合、可以证伪</strong>的解析承诺——斜率该等于 (γ−1)/γ；而权重 e<sup>+V/T</sup> 有界，Kish 有效样本从第 47 章的 7.7% 回到 18.6%。</p><b>进入自限制沉积台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-49.html"><span>第 49 章 · 增强采样</span><h2>ABF：不填井，直接测坡</h2><p>把 CV 轴切成 168 个箱子，每箱累计平均力 ⟨−dU/dx⟩，再把它当偏置力的梯度用掉：坡被抵消后采样在 CV 上接近平直，于是 <strong>F=−V 当场成立</strong>，不需要"堆够长再减回去"的渐近极限。代价也当场兑现——ABF 只抵消<em>测到</em>的坡，箱子没去过，图上就是一段平直空白。账本因此多了两章没有的行：逐箱力对解析值的 <strong>3σ</strong> 偏差，与前半段/后半段的<strong>力漂移</strong>。</p><b>进入分箱平均力台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-50.html"><span>第 50 章 · 增强采样</span><h2>非平衡功：一条不等式与两条等式</h2><p>用移动谐振阱把 CV 从 λ_A 拖到 λ_B，每条轨迹记下自己的功。同一个 ΔF 于是有三条路：<strong>⟨W⟩≥ΔF</strong>（第二定律，慢到准静态才取等号）、<strong>⟨e<sup>−W/T</sup>⟩=e<sup>−ΔF/T</sup></strong>（Jarzynski，任意速度成立、但被尾部轨迹主导）、<strong>P<sub>F</sub>(W)/P<sub>R</sub>(−W)=e<sup>(W−ΔF)/T</sup></strong>（Crooks，交叉点就是 ΔF）。再加上与功无关的准静态 TI 作第二意见——八行账本分别盯着它们。</p><b>进入非平衡功台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-51.html"><span>第 51 章 · 增强采样</span><h2>GaMD：把整块低势能区抬起来，再按权重放回去</h2><p>不挑 CV、不带历史：一次性给 V=K(V_thr−Ũ)^n 把低势能区抬平，采样走 U+V，事后按 e^(V/T) 折回正则系综。三张账单各自成判据——<strong>朴素平均偏一个 ⟨V⟩</strong>、<strong>二阶 cumulant 只是近似</strong>（默认工作点离解析 Δ 差 0.02~0.18kT，一阶差 0.39~0.68kT）、<strong>权重把有效样本吃掉</strong>（ESS/N 40%，boost 再猛就塌到 1%）。最阴的一屏是重加权只做一阶：八行里只有归一化那一行抓得住它。</p><b>打开实验页面 →</b></a>
+      <a class="course-card next-frontier" href="chapter-52.html"><span>第 52 章 · 增强采样</span><h2>Weighted Ensemble：不改能量，只改谁能被继续走下去</h2><p>把 CV 轴切成 12 个箱、每箱配额 6 个 walker，每 8 步按权重劈半克隆 / 按权重合并——<strong>Σw 恒不变 ⇒ 权重比就是玻尔兹曼比</strong>。于是稀有箱常年有代表在走动，而偏爱全靠权重减回去。三本账各管一段：配额（多少箱养满了）、守恒（Σw 逐次漂移 ≤1e-12）、通量（双向命中相等 + k̂ 对一维 Smoluchowski ⟨τ⟩⁻¹）。默认工作点八个种子 8/8 全绿：L1 0.020~0.069、垒顶箱权重比 0.73~1.63、速率比 0.70~0.94。</p><b>打开实验页面 →</b></a>
+      <a class="course-card next-frontier" href="chapter-53.html"><span>第 53 章 · 增强采样</span><h2>MSM 与 TICA：把箱换成转移矩阵，把轨迹换成谱</h2><p>同一套等宽箱，第 52 章用它决定<strong>谁的算力</strong>，本章用它定义<strong>谁的状态</strong>：数出 C(τ)<sub>ij</sub>、对称化强制细致平衡、相似变换成实对称阵求谱，慢本征值换成时间尺度 t=−τ/ln λ。全程不存轨迹，只留一个环形缓冲。默认工作点（12 态 × lag 40 × 12 条链 = 144 万帧）八个种子 8/8 全绿：对称残差 0、π-L1 0.0043~0.0244、CK 按逐元抽样误差归一后 χ=0.77~0.97（零假设就是 1）。最贵的两课是<strong>ITAT 平坦只证明自洽、不证明速率对</strong>（τ=10→320 起伏 6%，而箱与步级两条独立路线仍差 6%），以及<strong>把特征写成 [1,x,x²,x³] 会让 TICA 冒出 λ=661</strong>——真凶是特征向量按行取出（VᵀSV 而非 VSVᵀ），而 MSM 一路全绿，只有用到向量的那一半会喊疼。</p><b>打开实验页面 →</b></a>
+      <a class="course-card next-frontier" href="chapter-54.html"><span>第 54 章 · 增强采样</span><h2>方法选择与交叉验证：让前面九章回答同一个问题</h2><p>不引入新采样器：<strong>六条腿直接调用第 45/46/48/49/52/53 章的内核</strong>，同一口井、同一个随机流、同样的名义步数，去量同一个 ΔA=−T·ln(m_B/m_A)。裁判不来自任何一条腿——第 47 章的配分函数在 CV 网格上积出左右质量。默认工作点参考值 0.4606 ε=3.07kT，六条腿 3 条有资格进表、2 条与参考相差 ≤3σ、两两最打架 2.0σ；<strong>ABF 点估计最贴参考（+0.1σ）却因棒太宽被逐出</strong>，well-tempered 的棒只有 0.004 ε 于是 z=−21——它欠的是平台化，不是抽样。八种子 × 四种比较口径共 32 组，账本<em>逐行</em>与声明一致。</p><b>打开方法比较台 →</b></a>
+      <a class="course-card next-frontier" href="advanced-topics.html"><span>专题中心</span><h2>增强采样与 MD 软件工作流</h2><p>从 Umbrella 接到 Metadynamics、ABF、SMD、GaMD、Weighted Ensemble 与 MSM，并比较 GROMACS、NAMD、AMBER、OpenMM、LAMMPS 与 i-PI。</p><b>进入专题中心 →</b></a>
+      <a class="course-card" href="software-workflows.md"><span>成品软件对比</span><h2>同一协议如何落到不同引擎</h2><p>用统一字段对照状态、势能、积分器、系综、增强采样接口和输出分析。</p><b>查看工作流对照 →</b></a>
+    </section>
+  </main>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script><script src="../_visuals.js?v=20261220E"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

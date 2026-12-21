@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML Lab · 从零开发科学机器学习引擎：梯度、守恒与概率</title>
+  <link rel="stylesheet" href="styles.css?v=20261220A">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body>
+  <main class="home-shell">
+    <header class="home-hero">
+      <div class="sister-nav"><a href="../index.html">← 物理引擎实验室</a><span> · <a href="../learning-path.html">零基础导读（按依赖排的路线）</a></span><span>姊妹课程：<a href="../QM/index.html">QM Lab 电子结构</a> · <a href="../AIMD/index.html">AIMD Lab 反应动力学</a> · <a href="../TN/index.html">TN Lab 张量网络</a> · <a href="../MD/index.html">MD Lab 分子模拟</a> · <a href="../CFD/index.html">CFD Lab 数值流体</a> · <a href="../MC/index.html">MC Lab 蒙特卡洛与统计物理</a>。本站负责"用数据代替方程"这一维：学出来的东西凭什么可信。</span></div>
+      <div class="eyebrow">ML LAB · SCIENTIFIC MACHINE LEARNING FROM SCRATCH</div>
+      <h1>从零开发一个科学机器学习引擎：梯度、守恒与概率</h1>
+      <p>从求导、拟合势能到生成样本，逐步检验模型的预测。训练集和留出集都只有有限样本，损失都可能低于总体熵。</p>
+    </header>
+    <section class="course-roadmap" aria-label="课程开发路线">
+      <div class="roadmap-heading"><div><div class="eyebrow">COURSE PIPELINE</div><h2>一条从"能不能拟合"到"凭什么可信"的路线</h2></div><p>第 0 章先把"拟合能力"和"正确性"切开；第 1 章造出可信的梯度；第 2 章用它学势能面并让分子动力学来验收；第 3 章把泛化写成两条可查的单调性；第 4、5 章分别在时间与概率两侧，把物理结构写进参数化，让守恒成为恒等式而不是损失项。</p></div>
+      <div class="roadmap-grid">
+        <a class="roadmap-stage" href="chapter-00.html"><span>A · 第 0 章</span><strong>拟合能力 ≠ 正确性</strong><small>Runge 现象、Vandermonde 崩溃、5 个节点 253 参数的记忆：三种答案的三本账</small></a>
+        <a class="roadmap-stage" href="chapter-01.html"><span>B · 第 1 章</span><strong>三种导数对账</strong><small>差分 U 形（+2 / −1 两支）、对偶数 vs 磁带、P=193 参数梯度全查</small></a>
+        <a class="roadmap-stage" href="chapter-02.html"><span>C · 第 2 章</span><strong>学习势能面</strong><small>学能量微分得力 vs 学力积分得力 vs 两个独立网络：MD 漂移比当场裁决</small></a>
+        <a class="roadmap-stage" href="chapter-03.html"><span>D · 第 3 章</span><strong>泛化、外推与闭式基线</strong><small>训练/域内/外推三条误差；嵌套单调性与 ‖w‖ 单调性当自检</small></a>
+        <a class="roadmap-stage" href="chapter-04.html"><span>E · 第 4 章</span><strong>辛神经网络</strong><small>同一教师两种学生：det J ≡ 1 是恒等式，通用映射把相体积吹胀 2 倍</small></a>
+        <a class="roadmap-stage active" href="chapter-05.html"><span>F · 第 5 章</span><strong>正规化流与熵下限</strong><small>∫p=1、μ=0/ρ=0 的解析熵锚、总体平均 NLL ≥ H，样本估计可低于 H</small></a>
+        <span class="roadmap-stage planned"><span>G · 第 6-7 章 在建</span><strong>主动学习与等变势</strong><small>不确定性驱动的数据采集、对称性约束（平移/旋转/置换等变）、DM21 式的多保真度阶梯</small></span>
+      </div>
+      <div class="advanced-roadmap"><span>七站一条链路：QM 给能量，AIMD 给轨迹，TN 给多体波函数的压缩，CFD 给连续介质的场，MC 给统计物理的采样与误差棒，本站给"用数据代替方程之后怎么验收"。</span><span><a href="anchor-board.html">课程账本·数值锚点 →</a> <a href="../AIMD/chapter-03.html">AIMD：力的三本账 →</a> <a href="../TN/chapter-02.html">TN：截断误差的定理 →</a> <a href="../QM/chapter-09.html">QM：CI 与活性空间 →</a></span></div>
+    </section>
+    <section class="course-grid" aria-label="课程章节">
+      <a class="course-card featured" href="chapter-00.html"><span>第 0 章</span><h2>同一条数据，三种答案</h2><p>精确穿过所有节点的插值，端点错到真值峰值的 60 倍。这是全站的引理。</p><b>开始学习 →</b></a>
+      <a class="course-card" href="chapter-01.html"><span>第 1 章</span><h2>三种导数对账</h2><p>差分永远到不了机器精度；反向模式一次遍历拿全 P 个梯度。两条 AD 通路互差 10⁻¹⁵。</p><b>进入微分台 →</b></a>
+      <a class="course-card" href="chapter-02.html"><span>第 2 章</span><h2>力 = −dV/dq</h2><p>四种构造放进同一个 Verlet 环：漂移比 4 还是 1，当场判自洽。</p><b>进入势能面台 →</b></a>
+      <a class="course-card" href="chapter-03.html"><span>第 3 章</span><h2>学习曲线与外推灾难</h2><p>两条定理当自检：训练误差随复杂度不增、‖w‖ 随 λ 不增。</p><b>进入泛化台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-04.html"><span>第 4 章</span><h2>辛神经网络</h2><p>拟合得一样好，一个保面积一个不保。守恒要写进参数化，而不是写进损失。</p><b>进入积分器台 →</b></a>
+      <a class="course-card" href="chapter-05.html"><span>第 5 章</span><h2>正规化流与熵</h2><p>归一化是恒等式，熵是下限，样本 NLL 会骗人——三个锚一起看。</p><b>进入生成台 →</b></a>
+      <span class="course-card planned"><span>第 6 章 · 在建</span><h2>主动学习与不确定性</h2><p>采集函数、集成方差与"哪里该再算一次电子结构"：把第 3 章的外推误差变成数据。</p><b>下一章开工 →</b></span>
+    </section>
+  </main>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script><script src="../_visuals.js?v=20261220E"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

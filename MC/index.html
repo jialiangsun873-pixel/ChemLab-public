@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MC Lab · 从零开发一个蒙特卡洛引擎：随机数、细致平衡、临界点与采样器体检</title>
+  <link rel="stylesheet" href="styles.css?v=20261006F">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body>
+  <main class="home-shell">
+    <header class="home-hero">
+      <div class="sister-nav"><a href="../index.html">← 物理引擎实验室</a><span> · <a href="../learning-path.html">零基础导读（按依赖排的路线）</a></span><span>姊妹课程：<a href="../QM/index.html">QM Lab 电子结构</a> · <a href="../AIMD/index.html">AIMD Lab 反应动力学</a> · <a href="../TN/index.html">TN Lab 张量网络</a> · <a href="../ML/index.html">ML Lab 科学机器学习</a> · <a href="../CFD/index.html">CFD Lab 数值流体</a> · <a href="../MD/index.html">MD Lab 分子模拟</a>。本站负责"用随机数造统计物理"这一维：先证明手里的数能用，再证明链的稳态是想要的分布，最后才谈测到的物理。</span></div>
+      <div class="eyebrow">MC LAB · MONTE CARLO &amp; STATISTICAL PHYSICS FROM SCRATCH</div>
+      <h1>从零开发一个蒙特卡洛引擎：随机数、细致平衡与临界点</h1>
+      <p>没有 numpy，没有 ALPS：mulberry32、极化法 Box–Muller、χ² 与 CLT、一维环的 2^L 全举与转移矩阵谱、二维 Ising 的 Metropolis 与 Wolff、Fortuin–Kasteleyn 团簇、Wang–Landau 与重加权、平均场 Potts 的 q^N 精确态密度、自避行走的 c_N 全举与 pivot/reptation/Rosenbluth 三算法体检、固定边界盒里 g(E₀,M) 的全举与临界核，全部自己写。每一章都撞一条硬锚：一维环的 g(E)=2·C(L,k) 与 Perron λ₁=1、细致平衡的逐能级等式、Kramers–Wannier 的 βc、Onsager 的 1/8、1−e^{−2βc}=2−√2、以及共存点闭式 T*=(q−2)/[2(q−1)ln(q−1)]、恒在 x=1/2 的鞍点、还有格点等周闭式 ΔE_min(a)=4J⌈2√a⌉ 与盒内共存场 h_coex=4J/(L−2)。样本会骗人，恒等式不会——所以本页每个数字都注明它是在多少步采样上量出来的。</p>
+    </header>
+    <section class="course-roadmap" aria-label="课程开发路线">
+      <div class="roadmap-heading"><div><div class="eyebrow">COURSE PIPELINE</div><h2>一条从"这数随机吗"到"两个 ⟨E⟩ 同时成立"的路线</h2></div><p>第 0 章把随机数本身放上检验台（一维检验分不出的好坏，用三维整数关系抓出来）；第 1 章把"收敛"写成一个可逐能级审问的等式，并用 2^L 转移矩阵的谱给弛豫时间定标；第 2 章在唯一能全举的二维尺寸上与枚举对表；第 3 章把 L 当成第二把尺子量四个指数；第 4 章用 FK 恒等式与动力学指数检查"快"是不是白快；第 5 章换掉权重，一次行走换一整个温度轴；第 6 章把裁判换成"不算就能得到"的精确态密度，于是第一次看见同一条链在同一个 β 上给出两个稳定值；第 7 章把裁判换成"能数出来"的 c_N，三种标准采样器在同一个精确 ⟨R²⟩ 前各自交底——覆盖 100 % 轨道的偏 10 %，漏 27 % 轨道的偏 0.6 %；第 8 章把亚稳态关进一个还能全枚举的盒子里，于是临界核的高度、核的尺寸与亚稳寿命第一次由同一个 g(E₀,M) 一起交出——势垒预报速率的斜率，指前因子量出来是 26 次尝试。</p></div>
+      <div class="roadmap-grid">
+        <a class="roadmap-stage" href="chapter-00.html"><span>A · 第 0 章</span><strong>随机数必须可被审问</strong><small>χ²=94.2（99±14）、桶计数 Var/Mean=0.9511、CLT 差 0.46 %；RANDU 一维全过，三维只给 15 个值</small></a>
+        <a class="roadmap-stage" href="chapter-01.html"><span>B · 第 1 章</span><strong>细致平衡是一条等式</strong><small>ln ĝ+βE 回到 ln g：TV 0.14 % / 漏 0 级；贪心版偏差 0.000 却漏 5 级；τ_int 对 λ₂ 谱隙</small></a>
+        <a class="roadmap-stage" href="chapter-02.html"><span>C · 第 2 章</span><strong>L=4 是最后的解析阵地</strong><small>2¹⁶ 个态全举：⟨E⟩/N 差 1.9×10⁻³、Cv/N 差 3.4×10⁻³；Wolff 与 Metropolis 互证到 3×10⁻³</small></a>
+        <a class="roadmap-stage" href="chapter-03.html"><span>D · 第 3 章</span><strong>把 L 当成第二把尺子</strong><small>γ/ν=1.74~1.81、⟨|m|⟩L^{1/8} 漂移 &lt;3 %、U4 交叉回 βc 到 2×10⁻³；故意留一个失败判据</small></a>
+        <a class="roadmap-stage" href="chapter-04.html"><span>E · 第 4 章</span><strong>几何化采样与两笔慢化账</strong><small>FK 恒等式差 2 %；1−e^{−2βc}=2−√2 到 10⁻¹⁵；z(|m|)=2.19 对 0.49，带符号 m 再翻 15 倍</small></a>
+        <a class="roadmap-stage" href="chapter-05.html"><span>F · 第 5 章</span><strong>采态密度，不是采分布</strong><small>ln g 对齐后偏差 0.119（跨度 9.24）；一份 g 重加权 9 个温度：⟨E⟩ 差 0.0375、Cv 差 0.051</small></a>
+        <a class="roadmap-stage" href="chapter-06.html"><span>G · 第 6 章</span><strong>同一个 β 给两个 ⟨E⟩</strong><small>闭式共存点、鞍点恒在 x=½、精确 g(B) 对 q^N 暴力枚举到 10⁻¹⁵；q=26 处序占比 1.000 对 0.000 而精确系综 0.45；同算力下 9 链回表没赢过单链</small></a>
+                <a class="roadmap-stage" href="chapter-07.html"><span>H · 第 7 章</span><strong>能数出来的裁判</strong><small>c_N 全举、mod 4、轨道数 = c_N/4、⟨R²⟩=8/3·41/9·176/25；μ 对已证的 √(2+√2) 偏 1.1×10⁻³（六角格），方格没有闭式 ⇒ 只报读数；ν=0.7464、γ=1.3044</small></a>
+        <a class="roadmap-stage active" href="chapter-08.html"><span>I · 第 8 章</span><strong>山顶高度就是速率的指数</strong><small>17 档基态逐位落在 4J⌈2√a⌉ 上；T=0 山顶命中闭式到 2×10⁻⁴；指前 lnτ−βΔΩ=3.27±0.26 nats；βΔΩ=11.2 处采样与枚举系综差 130σ（⟨E₀⟩ 差 2295σ）</small></a>
+      </div>
+      <div class="advanced-roadmap"><span>七站一条链路：QM 给势能面，MD 给系综与统计误差，AIMD 把两者接起来，TN 压缩 Hilbert 空间，ML 用数据代替方程，CFD 处理连续介质，本站负责"用随机数造热力学"这一头。</span><span><a href="anchor-board.html">课程账本·数值锚点 →</a> <a href="../MD/chapter-13.html">MD：自相关与误差棒 →</a> <a href="../TN/chapter-02.html">TN：转移矩阵与谱隙 →</a> <a href="../CFD/chapter-04.html">CFD：介观随机播种 →</a></span></div>
+    </section>
+    <section class="course-grid" aria-label="课程章节">
+      <a class="course-card featured" href="chapter-00.html"><span>第 0 章</span><h2>这数随机吗</h2><p>一维 χ² 通不过的只有 RANDU 的三维结构，通得过的反而最可疑。周期、生日碰撞、极化法的配对缓存、CLT——四台仪器一起开。</p><b>开始学习 →</b></a>
+      <a class="course-card" href="chapter-01.html"><span>第 1 章</span><h2>稳态可以逐能级审</h2><p>细致平衡给出的不是"跑久了就对了"，而是 ln ĝ+βE = ln g − ln Z。小盒子还能把 2^L×2^L 转移矩阵整块写出来。</p><b>进入链式台 →</b></a>
+      <a class="course-card" href="chapter-02.html"><span>第 2 章</span><h2>能全举时就全举</h2><p>二维 Ising 在 L=4 上有解析参考；L≥6 只剩"两种动力学互相同意"。能量的 mod-4 结构能毁掉一整类算法。</p><b>进入格点台 →</b></a>
+      <a class="course-card" href="chapter-03.html"><span>第 3 章</span><h2>指数要问两遍</h2><p>χ 峰高给出 γ/ν、Binder 累积量交叉给出 βc、⟨|m|⟩ 的振幅判据给出 β/ν；而峰位移动这条路当场失手。</p><b>进入标度台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-04.html"><span>第 4 章</span><h2>把翻转交给连通性</h2><p>Wolff 簇、FK 恒等式与自对偶键概率。同一张格点上，"慢"与"到不了"是两笔账，得分开记。</p><b>进入团簇台 →</b></a>
+      <a class="course-card" href="chapter-05.html"><span>第 5 章</span><h2>一次行走换一张相图</h2><p>Wang–Landau 采的是 1/g(E)。扁直方图、拒绝也加 ln f、可达能级表——三处细节决定它是收敛还是停在原地。</p><b>进入熵台 →</b></a>
+      <a class="course-card" href="chapter-06.html"><span>第 6 章</span><h2>两相各守一个 ⟨E⟩</h2><p>平均场 Potts 让你把 g(B) 精确枚举、把共存点写成闭式。于是"跑够了"与"采对了"第一次可以被分开证明——而同算力的回火并没有赢。</p><b>进入共存台 →</b></a>
+      <a class="course-card" href="chapter-07.html"><span>第 7 章</span><h2>把三种采样器拉出来对质</h2><p>自避行走能精确枚举：c_N、轨道数 = c_N/4、⟨R²⟩ 的分数值。pivot 漏 27 % 轨道只偏 0.6 %，reptation 覆盖 100 % 却偏 10 %。</p><b>进入链条台 →</b></a>
+      <a class="course-card next-frontier" href="chapter-08.html"><span>第 8 章</span><h2>亚稳态还剩多少时间</h2><p>把边界钉死，盒子就还能全枚举：临界核是约束剖面的山顶，壁能走格点等周问题。山顶报指数、指前报常数，而链条失守时误差是 2295 个 σ。</p><b>进入成核台 →</b></a>
+    </section>
+  </main>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_workshop.js?v=20261220D"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script><script src="../_visuals.js?v=20261220E"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>

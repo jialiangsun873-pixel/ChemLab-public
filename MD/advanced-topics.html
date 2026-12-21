@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MD Lab · 增强采样与软件工作流</title>
+  <link rel="stylesheet" href="styles.css?v=20260921">
+<link rel="stylesheet" href="../_theme.css?v=20261220N"></head>
+<body>
+  <main class="topic-shell">
+    <div class="topbar"><a href="index.html">← 课程目录</a><span class="eyebrow">ADVANCED WORKFLOW MAP</span><span class="sister"><a href="../index.html">实验室门户</a> · <a href="../MD/index.html">MD Lab</a> · <a href="../QM/index.html">QM Lab</a> · <a href="../AIMD/index.html">AIMD Lab</a> · <a href="../TN/index.html">TN Lab</a> · <a href="../ML/index.html">ML Lab</a> · <a href="../CFD/index.html">CFD Lab</a> · <a href="../MC/index.html">MC Lab</a></span></div>
+    <header class="topic-hero">
+      <div>
+        <div class="eyebrow">第 45–54 章 · 增强采样 × 成品软件</div>
+        <h1>让难以访问的相空间真正被采到</h1>
+        <p>增强采样不是“把 MD 跑得更快”，而是通过偏置、复制、重加权或路径分解，让原本被势垒挡住的状态获得统计覆盖。每一种算法都必须同时回答三个工程问题：怎样采样，怎样恢复无偏结果，怎样证明已经收敛。</p>
+      </div>
+      <div class="topic-hero-actions">
+        
+        <a class="topic-action" href="software-workflows.md">阅读软件工作流对照</a>
+      </div>
+    </header>
+
+    <section class="topic-principles" aria-label="增强采样核心原则">
+      <div><span>01</span><strong>先定义瓶颈</strong><p>是势垒高、反应坐标选错、时间尺度太长，还是轨迹之间高度相关？</p></div>
+      <div><span>02</span><strong>再选择采样器</strong><p>偏置势、温度复制、平均力、非平衡拉伸和路径分裂解决的是不同问题。</p></div>
+      <div><span>03</span><strong>最后验证重建</strong><p>接受率、重叠、有效样本数、回访率、PMF 稳定性和重复实验必须进入报告。</p></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">ALGORITHM LANE</div><h2>增强采样算法地图</h2></div><p>按数据结构和验证方式组织，而不是按名词堆叠。Umbrella 是当前第 31 章的起点。</p></div>
+      <div class="topic-filters" role="group" aria-label="筛选增强采样主题">
+        <button class="topic-filter active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="topic-filter" data-filter="free-energy" aria-pressed="false">自由能</button>
+        <button class="topic-filter" data-filter="replica" aria-pressed="false">复制与温度</button>
+        <button class="topic-filter" data-filter="trajectory" aria-pressed="false">轨迹决策</button>
+      </div>
+      <div class="algorithm-lane">
+        <article class="topic-panel algorithm-card" data-category="free-energy">
+          <div class="topic-index">31 → 45</div><h3>Umbrella → MCMC 与详细平衡</h3>
+          <p class="topic-lead">先把已有的窗口采样拆成可复用的 Metropolis 采样器，明确接受率和详细平衡。</p>
+          <dl><dt>新增对象</dt><dd><code>Sampler</code>、提议分布、接受/拒绝记录</dd><dt>关键参数</dt><dd>步长、目标分布、burn-in、接受率</dd><dt>验证指标</dt><dd>平衡前后分布、接受率、独立样本数</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="replica">
+          <div class="topic-index">46</div><h3>REMD / Hamiltonian Replica Exchange</h3>
+          <p class="topic-lead">让多个相邻状态交换构型，使高温或软势能帮助低温体系越过势垒。</p>
+          <dl><dt>新增对象</dt><dd><code>ReplicaSet</code>、交换调度器、交换判据</dd><dt>关键参数</dt><dd>温度 ladder、交换间隔、邻接拓扑</dd><dt>验证指标</dt><dd>交换接受率、replica round trip、温度访问直方图</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="free-energy">
+          <div class="topic-index">47</div><h3>Metadynamics</h3>
+          <p class="topic-lead">沿集体变量不断沉积小的高斯偏置，填平已经访问过的自由能谷。</p>
+          <dl><dt>新增对象</dt><dd><code>CollectiveVariable</code>、hill history、bias grid</dd><dt>关键参数</dt><dd>hill height、宽度、沉积间隔、CV 周期性</dd><dt>验证指标</dt><dd>偏置增长率、CV 覆盖、自由能重建稳定性</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="free-energy">
+          <div class="topic-index">48</div><h3>Well-Tempered Metadynamics</h3>
+          <p class="topic-lead">让偏置沉积随时间减弱，最终逼近有限偏置并可重加权得到自由能。</p>
+          <dl><dt>新增对象</dt><dd>有效偏置温度、时间依赖权重、重加权器</dd><dt>关键参数</dt><dd>bias factor、CV 网格、hill width、温度</dd><dt>验证指标</dt><dd>偏置平台、多个时间截面的 FES 对照</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="free-energy">
+          <div class="topic-index">49</div><h3>ABF / Adaptive Biasing Force</h3>
+          <p class="topic-lead">估计集体变量方向上的平均力，再施加反向偏置，适合连接 PMF 与平均力。</p>
+          <dl><dt>新增对象</dt><dd>CV 梯度、force bin、平均力累计器</dd><dt>关键参数</dt><dd>bin width、最小样本数、force cap、边界</dd><dt>验证指标</dt><dd>平均力曲线、PMF 积分、bin 覆盖率</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="trajectory">
+          <div class="topic-index">50</div><h3>SMD → Jarzynski / Crooks</h3>
+          <p class="topic-lead">用多条非平衡拉伸轨迹估计自由能，重点学习耗散、路径方向和尾部样本。</p>
+          <dl><dt>新增对象</dt><dd>time-dependent restraint、work accumulator、path ensemble</dd><dt>关键参数</dt><dd>拉伸速度、路径长度、重复数、正/反向协议</dd><dt>验证指标</dt><dd>功分布、累积指数平均、正反向交叉点</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="trajectory">
+          <div class="topic-index">51</div><h3>GaMD / Accelerated MD</h3>
+          <p class="topic-lead">整体抬高低势能区域，减少深势阱停留，并通过权重重建原始统计。</p>
+          <dl><dt>新增对象</dt><dd>boost potential、阈值能量、cumulant reweighting</dd><dt>关键参数</dt><dd>能量阈值、boost 强度、双 boost 策略</dd><dt>验证指标</dt><dd>boost 分布、重加权有效样本数、重复轨迹一致性</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="trajectory">
+          <div class="topic-index">52 → 53</div><h3>Weighted Ensemble + Adaptive Sampling</h3>
+          <p class="topic-lead">把轨迹分成带权重的 bins，反复复制稀有路径，再用 MSM/TICA 学习慢变量和状态转移。</p>
+          <dl><dt>新增对象</dt><dd>trajectory bank、walker weight、resampler、MSM/TICA</dd><dt>关键参数</dt><dd>binning、目标 walker 数、重采样间隔、lag time</dd><dt>验证指标</dt><dd>状态占据、转移矩阵、implied timescale、回访率</dd></dl>
+        </article>
+        <article class="topic-panel algorithm-card" data-category="replica">
+          <div class="topic-index">54</div><h3>组合、选择与交叉验证</h3>
+          <p class="topic-lead">用同一个双井或小肽体系比较方法，不把“看起来探索更广”误认为“自由能更准确”。</p>
+          <dl><dt>新增对象</dt><dd>统一结果 schema、诊断面板、方法选择矩阵</dd><dt>关键参数</dt><dd>目标量、CV、成本、重加权稳定性、重复数</dd><dt>验证指标</dt><dd>独立重复、时间切片、不同方法 PMF 交叉对照</dd></dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="section-heading"><div><div class="eyebrow">SOFTWARE LANE</div><h2>同一协议如何落到不同 MD 软件</h2></div><p>先看概念字段，再看命令语法。真正要比较的是对象边界、力场生态、采样接口和输出契约。</p></div>
+      <div class="software-matrix-wrap">
+        <table class="software-matrix">
+          <thead><tr><th>软件</th><th>核心对象</th><th>最适合放进课程的实践</th><th>增强采样入口</th><th>输出与分析</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">GROMACS</th><td><code>.mdp</code>、<code>.top</code>、坐标/轨迹</td><td>NVT/NPT、PME、约束、蛋白水盒</td><td>pull code、umbrella、PLUMED</td><td>energy、RMSD、RDF、轨迹工具链</td></tr>
+            <tr><th scope="row">NAMD</th><td>配置脚本、PSF/PDB、Colvars</td><td>大体系、生物膜、并行扩展</td><td>Colvars、metadynamics、ABF、SMD</td><td>标准输出、DCD、Colvars 数据</td></tr>
+            <tr><th scope="row">AMBER</th><td><code>prmtop</code>、<code>inpcrd</code>、sander/pmemd</td><td>蛋白配体、TI/FEP、MM-PBSA</td><td>软核 TI/FEP、umbrella、PLUMED</td><td>能量、自由能、cpptraj、后处理</td></tr>
+            <tr><th scope="row">OpenMM</th><td><code>System</code>、<code>Force</code>、<code>Integrator</code>、<code>Simulation</code></td><td>原型开发、API 教学、自定义力项</td><td>自定义 bias、REMD、PLUMED、Python 控制</td><td>State、Reporter、NumPy/Python 分析</td></tr>
+            <tr><th scope="row">LAMMPS</th><td><code>pair_style</code>、<code>fix</code>、<code>compute</code></td><td>材料、金属、聚合物、热导率</td><td>多个 fix、COLVARS、偏置和非平衡驱动</td><td>compute、dump、热流、Green-Kubo</td></tr>
+            <tr><th scope="row">i-PI</th><td>客户端/驱动器、socket 协议、PIMD beads</td><td>路径积分与外部势能驱动器解耦</td><td>多 bead、GLE、不同外部 MD/ML 势</td><td>路径、能量、模式与统计报告</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="topic-section two-column-topic">
+      <div>
+        <div class="eyebrow">COURSE PLACEMENT</div><h2>它们分别接在哪里？</h2>
+        <div class="placement-list">
+          <div><b>第 31 章之后</b><span>Umbrella → MCMC、Metadynamics、ABF、SMD/Jarzynski</span></div>
+          <div><b>第 16–20 章之后</b><span>REMD 需要成熟的 thermostat、温度统计和 replica 状态管理。</span></div>
+          <div><b>第 27–29 章之后</b><span>Weighted Ensemble、MSM、TICA 需要相关时间、误差和轨迹分析基础。</span></div>
+          <div><b>第 37–40 章之后</b><span>PIMD 与增强采样分成两条轴，最后再做组合，不提前混写。</span></div>
+        </div>
+      </div>
+      <div class="topic-panel decision-panel">
+        <div class="eyebrow">选择起点</div><h3>先问你想测什么</h3>
+        <table class="decision-table"><tbody>
+          <tr><th>一条反应坐标的 PMF</th><td>Umbrella / ABF / Metadynamics</td></tr>
+          <tr><th>多个构象之间换相</th><td>REMD / Hamiltonian exchange</td></tr>
+          <tr><th>稀有事件和首达时间</th><td>Weighted Ensemble / Adaptive Sampling</td></tr>
+          <tr><th>非平衡过程的 ΔF</th><td>SMD + Jarzynski / Crooks</td></tr>
+          <tr><th>量子核效应</th><td>PIMD，之后再讨论 bias 或 replica 组合</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <section class="topic-next"><div><div class="eyebrow">NEXT BUILD</div><h2>下一步按同一小体系做五套输入</h2><p>从二维双井教学模型出发，迁移到 OpenMM/GROMACS；再把水或小肽放进 NAMD/AMBER，把 EAM 与热导率放进 LAMMPS，把 PIMD 接到 i-PI。每一步都保存参数、随机种子、轨迹和诊断。</p></div><a class="topic-action primary" href="index.html#advanced-roadmap">返回课程路线</a></section>
+  </main>
+  <script>
+    const filters = [...document.querySelectorAll('.topic-filter')];
+    const cards = [...document.querySelectorAll('.algorithm-card')];
+    filters.forEach((button) => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filters.forEach((item) => { item.classList.toggle('active', item === button); item.setAttribute('aria-pressed', String(item === button)); });
+      cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
+    }));
+  </script>
+<script src="../_catalog.js?v=20261220G"></script><script src="../_campus.js?v=20261220K"></script><script src="../_glossary.js?v=20261220A"></script>
+<script src="../_i18n.js?v=20261220J"></script><script src="../_motion.js?v=20261220C"></script></body>
+</html>
